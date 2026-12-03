@@ -1,0 +1,591 @@
+/* ─────────────────────────────────────────────────────────────
+   CSS KHUSUS SINGLE PAGE / SINGLE POST BLOG
+   Griya Alfath Group — Editorial & SEO Optimized Typography
+   Standar: Elegan, Nyaman Dibaca, High-Conversion WhatsApp
+   ───────────────────────────────────────────────────────────── */
+
+/* Container Utama Halaman Artikel Tunggal */
+.single-post-wrapper {
+  background-color: #f8fafc;
+  min-height: 100vh;
+  padding-bottom: 5rem;
+}
+
+.single-post-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* Navigasi Breadcrumbs */
+.single-post-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.single-post-breadcrumb a {
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.single-post-breadcrumb a:hover {
+  color: #d97706;
+}
+
+.single-post-breadcrumb .separator {
+  color: #cbd5e1;
+}
+
+.single-post-breadcrumb .current {
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+/* Header & Judul Artikel */
+.single-post-header {
+  margin-bottom: 2rem;
+}
+
+.single-post-badge {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #b45309;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.single-post-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.28;
+  color: #0f172a;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .single-post-title {
+    font-size: 1.65rem;
+    line-height: 1.35;
+  }
+}
+
+/* Meta Informasi Penulis & Tanggal */
+.single-post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.single-post-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.single-post-author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 2px 4px rgba(217, 119, 6, 0.2);
+}
+
+.single-post-author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.single-post-author-name {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.single-post-author-role {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.single-post-details {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.single-post-details span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Featured Image Banner */
+.single-post-featured-image {
+  margin: 1.75rem 0 2.5rem;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  background-color: #e2e8f0;
+}
+
+.single-post-featured-image img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+
+.single-post-image-caption {
+  padding: 0.65rem 1rem;
+  font-size: 0.8rem;
+  color: #64748b;
+  text-align: center;
+  background-color: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Badan Artikel (Typography Body) */
+.single-post-content {
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #334155;
+  line-height: 1.85;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 640px) {
+  .single-post-content {
+    padding: 1.5rem 1rem;
+    font-size: 0.98rem;
+  }
+}
+
+/* Paragraf Lead (Pembuka Utama) */
+.single-post-lead {
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #1e293b;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px dashed #e2e8f0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Headings di Dalam Artikel */
+.single-post-content h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 2.5rem 0 1rem;
+  padding-left: 0.85rem;
+  border-left: 4px solid #d97706;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.single-post-content h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 1.85rem 0 0.85rem;
+  line-height: 1.4;
+}
+
+.single-post-content p {
+  margin-bottom: 1.4rem;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Box Daftar Isi (Table of Contents) */
+.single-post-toc {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0 2.25rem;
+}
+
+.single-post-toc-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.single-post-toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.single-post-toc li {
+  margin-bottom: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.single-post-toc a {
+  color: #0369a1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.single-post-toc a:hover {
+  color: #d97706;
+  text-decoration: underline;
+}
+
+/* Box Kutipan Ahli / Blockquote */
+.single-post-quote {
+  position: relative;
+  margin: 2rem 0;
+  padding: 1.5rem 1.75rem 1.5rem 2.25rem;
+  background-color: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  font-size: 1.08rem;
+  color: #92400e;
+  line-height: 1.75;
+}
+
+.single-post-quote-author {
+  display: block;
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #78350f;
+  margin-top: 0.75rem;
+  text-align: right;
+}
+
+/* Kotak Callout / Alert Informatif */
+.single-post-callout {
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.single-post-callout-tip {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.single-post-callout-warning {
+  background-color: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+}
+
+.single-post-callout-note {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.single-post-callout-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.single-post-callout-text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+.single-post-callout-text strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+/* Tabel Data Komparasi di Dalam Artikel */
+.single-post-table-container {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.single-post-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.single-post-table th {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+}
+
+.single-post-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+.single-post-table tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.single-post-table tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* Inline WhatsApp Conversion Box */
+.single-post-cta-box {
+  margin: 3rem 0;
+  padding: 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.single-post-cta-box::after {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.single-post-cta-badge {
+  display: inline-block;
+  background-color: #d97706;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.single-post-cta-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.single-post-cta-desc {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.single-post-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: #25d366;
+  color: #ffffff;
+  padding: 0.85rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  width: fit-content;
+}
+
+.single-post-cta-button:hover {
+  background-color: #1ebd5b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+}
+
+/* Author Box di Bawah Artikel */
+.single-post-author-box {
+  margin-top: 3rem;
+  padding: 1.75rem;
+  border-radius: 14px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .single-post-author-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.single-post-author-box-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f172a, #334155);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.single-post-author-box-text h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.single-post-author-box-text p {
+  font-size: 0.88rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+  text-align: justify;
+}
+
+/* Navigasi Artikel Terkait */
+.single-post-related {
+  margin-top: 4rem;
+}
+
+.single-post-related-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1.5rem;
+}
+
+.single-post-related-grid {
+  gap: var(--grid-gap, 1.5rem);
+  width: 100%;
+}
+
+.single-post-related-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.single-post-related-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 18px -3px rgba(15, 23, 42, 0.08);
+}
+
+.single-post-related-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.single-post-related-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.single-post-related-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.single-post-related-date {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: auto;
+}
+
+/* Paginasi & Back Button Styling */
+.single-post-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.single-post-back-btn:hover {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}

@@ -1,0 +1,26 @@
+{
+  "name": "plafon-pvc-solo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Company Profile Website for Plafon PVC Solo (Unit Griya Alfath)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:client": "vite",
+    "dev:server": "node server/index.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "ingest": "node scripts/ingest-assets.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.6",
+    "express": "^5.2.1",
+    "lucide-react": "^1.53.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sharp": "^0.35.5",
+    "vite": "^8.3.3"
+  }
+}

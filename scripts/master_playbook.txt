@@ -1,0 +1,88 @@
+﻿
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000001">MASTER STRATEGIC PLAYBOOK: GRIYA ALFATH GROUP
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000002">Enterprise Scalability & Digital Domination Manual
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000003">Dokumen: Panduan Eksekusi Strategis & Operasional
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000004">Edisi: Enterprise Scalability (v3.0)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000005">Klasifikasi: CONFIDENTIAL - Internal Management Only
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000006">1. PENDAHULUAN: THE SCALABILITY MINDSET
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000007">Griya Alfath Group bukan lagi sekadar kontraktor lokal. Kita adalah perusahaan teknologi konstruksi yang memiliki Sistem Replikasi Pasar.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000008">Playbook ini adalah "Sistem Operasi" (OS) perusahaan. Tujuannya bukan hanya mengajarkan cara memasang plafon, tetapi mengajarkan cara menguasai pasar kota baru dalam waktu <3 bulan menggunakan kombinasi Digital Intelligence dan Operational Excellence.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000009">Prinsip Utama:
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000000A">Data First: Kita tidak menebak pasar, kita membaca data (Search Volume).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000000B">System Dependent: Bisnis berjalan berdasarkan SOP, bukan berdasarkan "orang sakti".
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000000C">Trust as Currency: Aset terbesar kita adalah kepercayaan (Garansi & Legalitas), bukan sekadar harga murah.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000000D">2. THE GROWTH ENGINE: "OCTOPUS STRATEGY" (GURITA MARKETING)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000000E">Ini adalah Intellectual Property (Aset Intelektual) utama Griya Alfath. Strategi ini dirancang untuk menangkap seluruh spektrum permintaan pasar digital.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000000F">2.1 The Head (Pusat Komando)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000010">Website (griyaalfath.com):
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000011">Bukan sekadar brosur, tapi Portal Solusi.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000012">Harus berfungsi sebagai Single Source of Truth untuk validasi kredibilitas (Menampilkan Legalitas, SNI, Tim Manajemen).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000013">Fungsi Enterprise: Mengonversi trafik dingin (pencari info) menjadi prospek hangat (Leads WA).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000014">2.2 The Tentacles (Saluran Akuisisi Berbasis Tier)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000015">Berdasarkan Data Keyword Intelligence, kita membagi serangan menjadi 3 level:
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000016">Tentakel 1: The Money Makers (High Intent - Conversion)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000017">Target: Orang yang siap beli jasa sekarang.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000018">Keywords: "Jasa pasang plafon PVC", "Jasa Wall Moulding", "Kontraktor Interior".
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000019">Aksi: Halaman Landing Page khusus per jasa dengan tombol WA yang agresif & Testimoni.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000001A">Tentakel 2: The Traffic Magnets (High Volume - Awareness)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000001B">Target: Orang yang sedang riset material.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000001C">Keywords: "Atap UPVC" (50rb pencarian/bulan), "Harga Bajaringan", "Galvalum Pasir".
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000001D">Aksi: Halaman Katalog Produk yang mengedukasi bahwa "Material Bagus butuh Pemasang Bagus". Cross-sell ke jasa.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000001E">Tentakel 3: The Authority Builders (Education - Trust)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000001F">Target: Orang yang ragu soal harga dan teknis.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000020">Keywords: "Upah pasang per meter", "Variasi plafon minimalis" (Tren naik 900%).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000021">Aksi: Artikel Blog mendalam (Whitepaper style) yang transparan soal harga dan risiko salah pilih tukang.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000022">3. OPERATIONAL EXCELLENCE: THE HUB MODEL
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000023">Untuk skala nasional, kita tidak membuka "Toko Kecil", kita membuka Regional Hubs.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000024">3.1 Struktur Hub Regional (Cabang)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000025">Setiap ekspansi ke kota baru (misal: Surabaya/Bandung) harus memiliki struktur minimal:
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000026">Branch Manager: Fokus pada Profit & Loss dan Hubungan Mitra B2B.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000027">Field Supervisor (QC): Pengendali mutu teknis lapangan (Bukan mandor biasa, tapi Auditor Kualitas).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000028">Logistic Coordinator: Mengatur arus material dari pabrik ke site proyek (Zero Waste Management).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000029">3.2 Supply Chain Efficiency
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000002A">Centralized Procurement: Pembelian material dilakukan terpusat oleh Holding (GA Supply Chain) langsung ke pabrik untuk mendapatkan harga distributor utama.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000002B">Hub & Spoke: Gudang Hub menyimpan Fast Moving Items (Papan PVC motif laku, Hollow). Barang Slow Moving dikirim Just-in-Time dari pusat.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000002C">3.3 Human Capital: "From Tukang to Technician"
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000002D">GA Academy: Setiap tukang baru wajib melewati sertifikasi internal Griya Alfath (Standar Kerapian, Etika di rumah klien, SOP Kebersihan).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000002E">Seragam & Atribut: Teknisi wajib berseragam lengkap (Rompi/Polo Shirt, Helm Proyek). Ini membedakan kita dari pemborong liar.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000002F">4. SALES & CUSTOMER SUCCESS PROTOCOL
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000030">Di level Enterprise, CS (Customer Service) naik kelas menjadi Consultant.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000031">4.1 The Consultative Selling Script
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000032">Jangan hanya jawab harga. Gali kebutuhan.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000033">Customer: "Berapa per meter?"
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000034">Wrong Answer: "150rb gan."
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000035">Enterprise Answer: "Untuk hasil terbaik, boleh tahu untuk ruangan apa Pak? Karena spesifikasi untuk Ruang Tamu dan Teras berbeda. Kami ada 3 grade (Standard/Premium/Luxury). Boleh saya kirim katalog perbandingannya?"
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000036">4.2 Handling Trust Issues (Senjata Utama)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000037">Jika klien membandingkan dengan kompetitor murah:
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000038">"Kami paham ada yang lebih murah. Tapi di Griya Alfath, Bapak mendapatkan Garansi Sertifikat Tertulis 1 Tahun dan Material SNI Asli. Kami lindungi Bapak dari risiko bongkar ulang karena spek banci."
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000039">5. EXPANSION BLUEPRINT (CARA BUKA CABANG BARU)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000003A">Langkah taktis saat Griya Alfath masuk ke kota baru (misal: Semarang):
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000003B">Bulan 1 (Digital Pre-Launch):
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000003C">Buat Halaman Website khusus "Jasa Pasang Plafon Semarang".
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000003D">Buat Google My Business (GMB) virtual/kantor sementara di lokasi strategis.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000003E">Jalankan SEO & Iklan lokal.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000003F">Goal: Kumpulkan Leads SEBELUM stok barang datang.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000040">Bulan 2 (Partnership & Logistics):
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000041">Rekrutmen Mitra Tukang Lokal (Sertifikasi via GA Academy).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000042">Setup Gudang Hub kecil (Transit).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000043">Kirim material Starter Pack dari Pusat.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000044">Bulan 3 (Full Operation):
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000045">Eksekusi leads yang terkumpul di Bulan 1.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000046">Dokumentasikan proyek pertama sebagai portofolio lokal ("Project Griya Alfath Cabang Semarang").
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000047">Goal: Cashflow Positif.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000048">6. MONITORING & GOVERNANCE (KPI KORPORAT)
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000049">Holding memantau kinerja cabang melalui Dashboard Kinerja:
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000004A">6.1 Financial Health
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000004B">Gross Margin: Target margin gabungan (Material + Jasa) > 25%.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000004C">CAC (Customer Acquisition Cost): Biaya iklan dibagi jumlah Closing. Harus makin turun seiring naiknya SEO.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000004D">6.2 Operational Health
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000004E">On-Time Completion Rate: % Proyek selesai tepat waktu (Target: 95%).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="0000004F">Complaint Ratio: Jumlah komplain purna-jual (Target: < 2%).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000050">6.3 Digital Health
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000051">Keyword Dominance: Posisi ranking Google untuk keyword utama di kota target.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000052">Review Score: Rata-rata bintang Google Maps (Target: > 4.8).
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000053">7. PENUTUP
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000054">Playbook ini hidup. Pasar berubah, algoritma Google berubah.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000055">Namun, satu hal yang tetap: Komitmen pada Sistem.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000056">Griya Alfath Group besar bukan karena satu orang hebat, tapi karena sistem hebat yang dijalankan oleh orang-orang disiplin.
+w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w:rsidRDefault="00000000" w:rsidRPr="00000000" w14:paraId="00000057">Use this book to build your legacy.
