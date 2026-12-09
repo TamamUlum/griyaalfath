@@ -10,10 +10,19 @@
     "dev:server": "node server/index.js",
     "build": "vite build",
     "preview": "vite preview",
-    "ingest": "node scripts/ingest-assets.mjs"
+    "ingest": "node scripts/ingest-assets.mjs",
+    "astro:dev": "astro dev",
+    "astro:build": "astro build",
+    "astro:preview": "astro preview",
+    "astro:check": "astro check",
+    "typecheck": "astro check"
   },
   "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/plus-jakarta-sans": "5.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "astro": "7.4.14",
     "cors": "^2.8.6",
     "dotenv": "^18.0.6",
     "express": "^5.2.1",
@@ -22,5 +31,12 @@
     "react-dom": "^19.3.0",
     "sharp": "^0.35.5",
     "vite": "^8.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "typescript": "5.9.3"
   }
 }
