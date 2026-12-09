@@ -1,0 +1,53 @@
+---
+import { FAQ_ITEMS } from '../../data/homepageData';
+import Container from '../foundation/Container.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+---
+
+<Section id="faq" surface="subtle" labelledBy="faq-heading">
+  <Container>
+    <div class="ga-faq-layout">
+      <Stack gap={3}>
+        <Typography variant="eyebrow">Informasi Pengadaan &amp; Konsultasi</Typography>
+        <Typography as="h2" id="faq-heading" variant="h2">
+          Pertanyaan Umum
+        </Typography>
+        <Typography variant="muted" measure>
+          Ringkasan alur pembelian material, kategori produk, dan konsultasi di Griya Alfath tanpa
+          ketentuan harga atau janji layanan yang belum dikonfirmasi.
+        </Typography>
+      </Stack>
+
+      <div class="ga-faq-list">
+        {
+          FAQ_ITEMS.map((item, idx) => (
+            <details class="ga-faq-item" open={idx === 0}>
+              <summary class="ga-faq-summary">
+                <span>{item.question}</span>
+                <span class="ga-faq-summary__icon" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="ga-faq-answer">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</Section>

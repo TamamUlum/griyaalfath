@@ -1,0 +1,183 @@
+---
+import { MAIN_NAV_ITEMS, SITE_CONFIG } from '../../data/siteConfig';
+import Button from '../foundation/Button.astro';
+import MobileNavigation from './MobileNavigation';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="ga-header">
+  <div class="ga-container ga-header__inner">
+    <a href="/" class="ga-brand">
+      <img
+        src={SITE_CONFIG.logo.src}
+        alt=""
+        width={SITE_CONFIG.logo.width}
+        height={SITE_CONFIG.logo.height}
+        class="ga-brand__logo"
+        decoding="async"
+      />
+      <span class="ga-brand__text">
+        <span class="ga-brand__name">{SITE_CONFIG.brandName}</span>
+        <span class="ga-brand__tagline">{SITE_CONFIG.shortTagline}</span>
+      </span>
+      <span class="sr-only"> &mdash; Beranda</span>
+    </a>
+
+    <nav class="ga-nav-desktop" aria-label="Navigasi utama">
+      <ul class="ga-nav-list">
+        {
+          MAIN_NAV_ITEMS.map((item) => {
+            const hasChildren = Boolean(item.children && item.children.length > 0);
+            const isActive =
+              item.href === '/'
+                ? currentPath === '/'
+                : !item.href.includes('#') && currentPath.startsWith(item.href);
+
+            return (
+              <li class="ga-nav-item" data-nav-item={item.id}>
+                {hasChildren ? (
+                  <>
+                    <button
+                      type="button"
+                      class="ga-nav-trigger"
+                      aria-expanded="false"
+                      aria-controls={`mega-${item.id}`}
+                      data-mega-trigger={item.id}
+                    >
+                      <span>{item.label}</span>
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+
+                    <div
+                      id={`mega-${item.id}`}
+                      class:list={[
+                        'ga-mega-panel',
+                        item.children && item.children.length <= 4 && 'ga-mega-panel--narrow',
+                      ]}
+                      data-mega-panel={item.id}
+                      hidden
+                    >
+                      <div class="ga-mega-panel__header">
+                        <span class="ga-eyebrow">{item.label}</span>
+                        <a href={item.href} class="ga-text-sm">
+                          Lihat semua {item.label.toLowerCase()}
+                        </a>
+                      </div>
+                      <ul
+                        class:list={[
+                          'ga-mega-grid',
+                          item.children && item.children.length <= 4 && 'ga-mega-grid--single',
+                        ]}
+                      >
+                        {item.children?.map((child) => (
+                          <li>
+                            <a href={child.href} class="ga-mega-link">
+                              <span class="ga-mega-link__title">{child.label}</span>
+                              {child.description && (
+                                <span class="ga-mega-link__desc">{child.description}</span>
+                              )}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </>
+                ) : (
+                  <a
+                    href={item.href}
+                    class="ga-nav-link"
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="ga-header__actions">
+      <div class="ga-header__desktop-cta">
+        <Button href="/#konsultasi-whatsapp" variant="secondary" size="sm">
+          Minta Penawaran
+        </Button>
+        <Button href={SITE_CONFIG.whatsappHref} variant="whatsapp" size="sm" external>
+          WhatsApp
+        </Button>
+      </div>
+
+      <div class="ga-header__mobile-controls">
+        <MobileNavigation client:media="(max-width: 1023px)" currentPath={currentPath} />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>('[data-mega-trigger]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-mega-panel]');
+
+  function closeAllMenus(returnFocusTo?: HTMLButtonElement | null) {
+    triggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    panels.forEach((panel) => {
+      panel.hidden = true;
+    });
+    if (returnFocusTo) {
+      returnFocusTo.focus();
+    }
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const id = trigger.dataset.megaTrigger;
+      const panel = id ? document.querySelector<HTMLElement>(`[data-mega-panel="${id}"]`) : null;
+      if (!panel) return;
+
+      const isCurrentlyOpen = trigger.getAttribute('aria-expanded') === 'true';
+      closeAllMenus();
+
+      if (!isCurrentlyOpen) {
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+      }
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target?.closest('[data-nav-item]')) {
+      closeAllMenus();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const openTrigger = document.querySelector<HTMLButtonElement>(
+        '[data-mega-trigger][aria-expanded="true"]'
+      );
+      if (openTrigger) {
+        closeAllMenus(openTrigger);
+      }
+    }
+  });
+</script>

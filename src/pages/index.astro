@@ -1,0 +1,75 @@
+---
+import '../styles/homepage.css';
+
+import CategoriesSection from '../components/home/CategoriesSection.astro';
+import ConsultationCtaSection from '../components/home/ConsultationCtaSection.astro';
+import FaqSection from '../components/home/FaqSection.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import InstallationSupportSection from '../components/home/InstallationSupportSection.astro';
+import SeriesHighlightSection from '../components/home/SeriesHighlightSection.astro';
+import ValueStripSection from '../components/home/ValueStripSection.astro';
+import VisualGallerySection from '../components/home/VisualGallerySection.astro';
+import { FAQ_ITEMS, HOMEPAGE_META } from '../data/homepageData';
+import { SITE_CONFIG } from '../data/siteConfig';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/#organization`,
+      name: SITE_CONFIG.brandName,
+      description: SITE_CONFIG.businessTitle,
+      url: `${SITE_CONFIG.canonicalOrigin}/`,
+      logo: new URL(SITE_CONFIG.logo.src, SITE_CONFIG.canonicalOrigin).toString(),
+      telephone: `+${SITE_CONFIG.whatsappE164}`,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/#website`,
+      url: `${SITE_CONFIG.canonicalOrigin}/`,
+      name: SITE_CONFIG.brandName,
+      inLanguage: 'id-ID',
+      publisher: {
+        '@id': `${SITE_CONFIG.canonicalOrigin}/#organization`,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/#faq`,
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={HOMEPAGE_META.title}
+  description={HOMEPAGE_META.description}
+  canonicalPath={HOMEPAGE_META.canonicalPath}
+  ogImage={HOMEPAGE_META.ogImage}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(structuredData)}
+  />
+
+  <HeroSection />
+  <ValueStripSection />
+  <CategoriesSection />
+  <SeriesHighlightSection />
+  <InstallationSupportSection />
+  <VisualGallerySection />
+  <FaqSection />
+  <ConsultationCtaSection />
+</BaseLayout>

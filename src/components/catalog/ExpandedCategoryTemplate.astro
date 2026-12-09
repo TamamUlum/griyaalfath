@@ -1,0 +1,310 @@
+---
+import '../../styles/catalog.css';
+
+import type { ExpandedCategoryPageData } from '../../data/categoryExpansionData';
+import { SITE_CONFIG } from '../../data/siteConfig';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../foundation/Badge.astro';
+import Breadcrumb from '../foundation/Breadcrumb.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+import ProductInquiryBanner from './ProductInquiryBanner.astro';
+import ProductSeriesCard from './ProductSeriesCard.astro';
+
+interface Props {
+  category: ExpandedCategoryPageData;
+}
+
+const { category } = Astro.props;
+const listingSectionId = `daftar-seri-${category.slug}`;
+const heroHeadingId = `${category.slug}-hero-heading`;
+const matrixHeadingId = `${category.slug}-matrix-heading`;
+const listingHeadingId = `${category.slug}-listing-heading`;
+const relatedHeadingId = `${category.slug}-related-heading`;
+const faqHeadingId = `${category.slug}-faq-heading`;
+
+const breadcrumbItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Produk', href: '/produk/' },
+  { label: category.name },
+];
+
+const categoryUrl = `${SITE_CONFIG.canonicalOrigin}${category.canonicalPath}`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${categoryUrl}#collection`,
+      url: categoryUrl,
+      name: category.title,
+      description: category.description,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${categoryUrl}#items`,
+      numberOfItems: category.records.length,
+      itemListElement: category.records.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: `${categoryUrl}#${item.id}`,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${categoryUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Beranda',
+          item: `${SITE_CONFIG.canonicalOrigin}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Produk',
+          item: `${SITE_CONFIG.canonicalOrigin}/produk/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: category.name,
+          item: categoryUrl,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${categoryUrl}#faq`,
+      mainEntity: category.faqEntries.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: entry.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={category.title}
+  description={category.description}
+  canonicalPath={category.canonicalPath}
+  ogImage={category.ogImage}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(structuredData)}
+  />
+
+  <Breadcrumb slot="breadcrumb" items={breadcrumbItems} />
+
+  <Section spacing="compact" labelledBy={heroHeadingId}>
+    <Container>
+      <div class="ga-catalog-hero-split">
+        <Stack gap={4}>
+          <div class="ga-flex-between">
+            <Badge variant="accent">{category.roleBadge}</Badge>
+            <Badge variant="neutral">{SITE_CONFIG.hqLabel}</Badge>
+          </div>
+
+          <Typography as="h1" id={heroHeadingId} variant="display">
+            {category.heroHeading}
+          </Typography>
+
+          <Typography variant="lead" measure>
+            {category.heroLead}
+          </Typography>
+
+          <div class="ga-cta-group">
+            <Button href={`#${listingSectionId}`} variant="primary" size="lg">
+              {category.heroCtaLabel}
+            </Button>
+            <Button href={category.whatsappHref} variant="whatsapp" size="lg" external>
+              Konsultasi {category.name}
+            </Button>
+          </div>
+        </Stack>
+
+        <aside class="ga-catalog-summary-box" aria-label={`Panduan kategori ${category.name}`}>
+          <Badge variant="dark-gold">{category.guideEyebrow}</Badge>
+          <Typography as="h2" variant="h3">
+            {category.guideHeading}
+          </Typography>
+          <Typography variant="body">
+            {category.guideText}
+          </Typography>
+          <div class="ga-catalog-metrics">
+            <div>
+              <span class="ga-catalog-metric__label">Entitas Terverifikasi</span>
+              <span class="ga-catalog-metric__value">{category.records.length} Grup / Seri</span>
+            </div>
+            <div>
+              <span class="ga-catalog-metric__label">Status Harga &amp; Stok</span>
+              <span class="ga-catalog-metric__value">Konfirmasi Sales</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </Container>
+  </Section>
+
+  <Section surface="subtle" spacing="compact" labelledBy={matrixHeadingId}>
+    <Container>
+      <Stack gap={6}>
+        <Stack gap={2}>
+          <Typography variant="eyebrow">{category.specMatrixEyebrow}</Typography>
+          <Typography as="h2" id={matrixHeadingId} variant="h2">
+            {category.specMatrixHeading}
+          </Typography>
+          <Typography variant="muted" measure>
+            {category.specMatrixDescription}
+          </Typography>
+        </Stack>
+
+        <div class="ga-spec-matrix-grid">
+          {
+            category.specHighlights.map((highlight) => (
+              <div class="ga-spec-tile">
+                <span class="ga-spec-tile__label">{highlight.label}</span>
+                <span class="ga-spec-tile__value">{highlight.value}</span>
+                <p class="ga-spec-tile__note">{highlight.note}</p>
+              </div>
+            ))
+          }
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <Section id={listingSectionId} labelledBy={listingHeadingId}>
+    <Container>
+      <Stack gap={6}>
+        <div class="ga-flex-between">
+          <Stack gap={2}>
+            <Typography variant="eyebrow">{category.listingEyebrow}</Typography>
+            <Typography as="h2" id={listingHeadingId} variant="h2">
+              {category.listingHeading}
+            </Typography>
+            <Typography variant="muted" measure>
+              {category.listingDescription}
+            </Typography>
+          </Stack>
+        </div>
+
+        <div class="ga-pvc-listing">
+          {category.records.map((item) => <ProductSeriesCard item={item} />)}
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <Section id={`terkait-${category.slug}`} surface="subtle" labelledBy={relatedHeadingId}>
+    <Container>
+      <Stack gap={6}>
+        <Stack gap={2}>
+          <Typography variant="eyebrow">{category.relatedEyebrow}</Typography>
+          <Typography as="h2" id={relatedHeadingId} variant="h2">
+            {category.relatedHeading}
+          </Typography>
+          <Typography variant="muted" measure>
+            {category.relatedDescription}
+          </Typography>
+        </Stack>
+
+        <div class="ga-related-grid">
+          {
+            category.relatedCategories.map((rel) => (
+              <article
+                class="ga-card ga-card--pad-md"
+                style="justify-content: space-between; gap: var(--space-4);"
+              >
+                <Stack gap={2}>
+                  <Typography as="h3" variant="h4">
+                    {rel.name}
+                  </Typography>
+                  <Typography variant="muted" class="ga-text-sm">
+                    {rel.relationshipReason}
+                  </Typography>
+                </Stack>
+                <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+                  {rel.href ? (
+                    <Button href={rel.href} variant="primary" size="sm" fullWidth>
+                      Buka Katalog {rel.name}
+                    </Button>
+                  ) : null}
+                  <Button href={rel.whatsappHref} variant="secondary" size="sm" fullWidth external>
+                    Tanya {rel.name} via WhatsApp
+                  </Button>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <Section id={`faq-${category.slug}`} labelledBy={faqHeadingId}>
+    <Container>
+      <Stack gap={6}>
+        <Stack gap={2}>
+          <Typography variant="eyebrow">{category.faqEyebrow}</Typography>
+          <Typography as="h2" id={faqHeadingId} variant="h2">
+            {category.faqHeading}
+          </Typography>
+        </Stack>
+
+        <div class="ga-faq-list">
+          {
+            category.faqEntries.map((entry, idx) => (
+              <details class="ga-faq-item" open={idx === 0}>
+                <summary class="ga-faq-summary">
+                  <span>{entry.question}</span>
+                  <span class="ga-faq-summary__icon" aria-hidden="true">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="ga-faq-answer">
+                  <p>{entry.answer}</p>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <ProductInquiryBanner
+    title={category.bannerTitle}
+    description={category.bannerDescription}
+    whatsappHref={category.whatsappHref}
+    ctaLabel={category.bannerCtaLabel}
+    secondaryHref="/produk/"
+    secondaryLabel="Kembali ke Semua Kategori"
+  />
+</BaseLayout>

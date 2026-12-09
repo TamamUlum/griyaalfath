@@ -1,0 +1,32 @@
+---
+interface Props {
+  id?: string;
+  spacing?: 'compact' | 'default' | 'spacious';
+  surface?: 'default' | 'subtle' | 'dark';
+  labelledBy?: string;
+  class?: string;
+}
+
+const {
+  id,
+  spacing = 'default',
+  surface = 'default',
+  labelledBy,
+  class: className = '',
+} = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledBy}
+  class:list={[
+    'ga-section',
+    spacing === 'compact' && 'ga-section--compact',
+    spacing === 'spacious' && 'ga-section--spacious',
+    surface === 'subtle' && 'ga-section--subtle',
+    surface === 'dark' && 'ga-section--dark',
+    className,
+  ]}
+>
+  <slot />
+</section>

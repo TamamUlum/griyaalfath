@@ -1,0 +1,26 @@
+---
+import { VALUE_PILLARS } from '../../data/homepageData';
+import Container from '../foundation/Container.astro';
+import Typography from '../foundation/Typography.astro';
+---
+
+<section id="keunggulan-layanan" class="ga-value-strip" aria-labelledby="value-heading">
+  <Container>
+    <h2 id="value-heading" class="sr-only">Keunggulan Pengadaan Material di Griya Alfath</h2>
+    <div class="ga-value-strip__grid">
+      {
+        VALUE_PILLARS.map((pillar) => (
+          <div class="ga-value-strip__item">
+            <Typography variant="eyebrow">{pillar.code}</Typography>
+            <Typography as="h3" variant="h4">
+              {pillar.title}
+            </Typography>
+            <Typography variant="muted" class="ga-text-sm">
+              {pillar.description}
+            </Typography>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

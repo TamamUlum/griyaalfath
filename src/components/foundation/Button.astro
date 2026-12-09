@@ -1,0 +1,59 @@
+---
+import type { ButtonSize, ButtonVariant } from '../../types/foundation';
+
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  external?: boolean;
+  disabled?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  external = false,
+  disabled = false,
+  ariaLabel,
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  'ga-btn',
+  `ga-btn--${variant}`,
+  size !== 'md' && `ga-btn--${size}`,
+  fullWidth && 'ga-btn--full',
+  className,
+];
+---
+
+{
+  href ? (
+    <a
+      href={disabled ? undefined : href}
+      class:list={classes}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      aria-label={ariaLabel}
+      aria-disabled={disabled ? 'true' : undefined}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type={type}
+      class:list={classes}
+      disabled={disabled}
+      aria-label={ariaLabel}
+    >
+      <slot />
+    </button>
+  )
+}

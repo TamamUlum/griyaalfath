@@ -1,0 +1,96 @@
+---
+import { HERO_DATA } from '../../data/homepageData';
+import Badge from '../foundation/Badge.astro';
+import BentoCard from '../foundation/BentoCard.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+---
+
+<Section spacing="compact" labelledBy="hero-heading">
+  <Container>
+    <Grid variant="bento">
+      <BentoCard
+        as="article"
+        variant="default"
+        padding="lg"
+        desktopSpan={7}
+        tabletSpan={6}
+        class="ga-hero-primary"
+      >
+        <Stack gap={4}>
+          <div class="ga-flex-between">
+            <Badge variant="accent">{HERO_DATA.eyebrow}</Badge>
+            <Badge variant="neutral">{HERO_DATA.hqBadge}</Badge>
+          </div>
+
+          <Typography as="h1" id="hero-heading" variant="display">
+            {HERO_DATA.headline}
+          </Typography>
+
+          <Typography variant="lead" measure>
+            {HERO_DATA.supportingCopy}
+          </Typography>
+
+          <div class="ga-cta-group">
+            <Button href={HERO_DATA.primaryCta.href} variant="primary" size="lg">
+              {HERO_DATA.primaryCta.label}
+            </Button>
+            <Button href={HERO_DATA.secondaryCta.href} variant="whatsapp" size="lg" external>
+              {HERO_DATA.secondaryCta.label}
+            </Button>
+          </div>
+        </Stack>
+
+        <dl class="ga-home-hero__specs" aria-label="Ringkasan layanan Griya Alfath">
+          {
+            HERO_DATA.quickSpecs.map((spec) => (
+              <div class="ga-spec-item">
+                <dt class="ga-spec-item__label">{spec.label}</dt>
+                <dd class="ga-spec-item__value" style="margin: 0;">
+                  {spec.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </BentoCard>
+
+      <BentoCard
+        as="aside"
+        variant="dark"
+        padding="md"
+        desktopSpan={5}
+        tabletSpan={6}
+        class="ga-hero-aside"
+      >
+        <div class="ga-hero-media">
+          <img
+            src={HERO_DATA.heroImage.src}
+            srcset={HERO_DATA.heroImage.srcset}
+            sizes={HERO_DATA.heroImage.sizes}
+            alt={HERO_DATA.heroImage.alt}
+            width={HERO_DATA.heroImage.width}
+            height={HERO_DATA.heroImage.height}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+
+        <Stack gap={2}>
+          <Badge variant="dark-gold">{HERO_DATA.asideHighlight.eyebrow}</Badge>
+          <Typography as="h2" variant="h3">
+            {HERO_DATA.asideHighlight.title}
+          </Typography>
+          <Typography variant="body">
+            {HERO_DATA.asideHighlight.copy}
+          </Typography>
+        </Stack>
+      </BentoCard>
+    </Grid>
+  </Container>
+</Section>

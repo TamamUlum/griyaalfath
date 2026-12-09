@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Griya Alfath — Responsive Bento Grid System
+   Mobile (<768px): 1 col | Tablet (768-1023px): 6 col | Desktop (>=1024px): 12 col
+   ========================================================================== */
+
+.ga-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.ga-container--narrow {
+  max-width: 960px;
+}
+
+.ga-section {
+  padding-block: var(--space-10);
+}
+
+.ga-section--compact {
+  padding-block: var(--space-6);
+}
+
+.ga-section--spacious {
+  padding-block: var(--space-12);
+}
+
+.ga-section--subtle {
+  background-color: var(--color-surface-subtle);
+  border-block: 1px solid var(--color-border);
+}
+
+.ga-section--dark {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-dark);
+}
+
+@media (min-width: 1024px) {
+  .ga-section {
+    padding-block: var(--space-16);
+  }
+
+  .ga-section--compact {
+    padding-block: var(--space-8);
+  }
+
+  .ga-section--spacious {
+    padding-block: var(--space-20);
+  }
+}
+
+/* Flex Stack Helper */
+.ga-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-4));
+  min-width: 0;
+}
+
+.ga-stack--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+/* Generic Responsive Grid */
+.ga-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--bento-gap);
+}
+
+.ga-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .ga-grid--cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ga-grid--cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ga-grid--cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ga-grid--cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ga-grid--cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Primary 12 / 6 / 1 Bento Grid */
+.ga-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bento-gap);
+  align-items: stretch;
+}
+
+.ga-bento > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .ga-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .bento-t-6 {
+    grid-column: span 6;
+  }
+
+  .bento-t-4 {
+    grid-column: span 4;
+  }
+
+  .bento-t-3 {
+    grid-column: span 3;
+  }
+
+  .bento-t-2 {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ga-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .bento-d-12 {
+    grid-column: span 12;
+  }
+
+  .bento-d-8 {
+    grid-column: span 8;
+  }
+
+  .bento-d-7 {
+    grid-column: span 7;
+  }
+
+  .bento-d-6 {
+    grid-column: span 6;
+  }
+
+  .bento-d-5 {
+    grid-column: span 5;
+  }
+
+  .bento-d-4 {
+    grid-column: span 4;
+  }
+
+  .bento-d-3 {
+    grid-column: span 3;
+  }
+}
+
+/* Hero Bento Layout: Mobile stack -> Tablet 6 cols -> Desktop 7+5 top, 4+4+4 trust strip */
+.ga-hero-primary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.ga-hero-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* 8-Category Bento Matrix (Zero Empty Gaps Across Mobile/Tablet/Desktop) */
+.ga-bento-categories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bento-gap);
+}
+
+.ga-bento-categories > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ga-bento-categories {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  /* Cat 1 (Plafon PVC flagship) + Cat 8 span 6; Cats 2..7 form 3 symmetrical pairs (3+3) */
+  .ga-bento-categories > :nth-child(1),
+  .ga-bento-categories > :nth-child(8) {
+    grid-column: span 6;
+  }
+
+  .ga-bento-categories > :nth-child(n + 2):nth-child(-n + 7) {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ga-bento-categories {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  /* Row 1: 6 + 3 + 3 = 12 */
+  .ga-bento-categories > :nth-child(1) {
+    grid-column: span 6;
+  }
+
+  .ga-bento-categories > :nth-child(2),
+  .ga-bento-categories > :nth-child(3) {
+    grid-column: span 3;
+  }
+
+  /* Row 2: 4 + 4 + 4 = 12 */
+  .ga-bento-categories > :nth-child(4),
+  .ga-bento-categories > :nth-child(5),
+  .ga-bento-categories > :nth-child(6) {
+    grid-column: span 4;
+  }
+
+  /* Row 3: 6 + 6 = 12 */
+  .ga-bento-categories > :nth-child(7),
+  .ga-bento-categories > :nth-child(8) {
+    grid-column: span 6;
+  }
+}

@@ -1,0 +1,98 @@
+---
+import type { CatalogSeriesRecord } from '../../types/catalog';
+import Badge from '../foundation/Badge.astro';
+import Button from '../foundation/Button.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+
+interface Props {
+  item: CatalogSeriesRecord;
+}
+
+const { item } = Astro.props;
+const [primaryImage, ...secondaryImages] = item.images;
+---
+
+<article class="ga-product-card" id={item.id}>
+  <div class="ga-product-card__media-col">
+    <div class="ga-product-card__main-frame">
+      <img
+        src={primaryImage.src}
+        srcset={primaryImage.srcset}
+        sizes={primaryImage.sizes}
+        alt={primaryImage.alt}
+        width={primaryImage.width}
+        height={primaryImage.height}
+        data-fit={primaryImage.fit}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    {
+      secondaryImages.length > 0 && (
+        <div class="ga-product-card__sub-frame">
+          {secondaryImages.map((img) => (
+            <div class="ga-product-card__sub-tile">
+              <img
+                src={img.src}
+                srcset={img.srcset}
+                sizes={img.sizes}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <div class="ga-product-card__content">
+    <Stack gap={3}>
+      <div class="ga-flex-between">
+        <Badge variant={item.brandVerification === 'verified' ? 'brand' : 'accent'}>
+          {item.brandVerification === 'verified' ? 'Seri Merek Terkonfirmasi' : 'Kode Seri / Sampel'}
+        </Badge>
+        <Badge variant="neutral">{item.brandLabel}</Badge>
+      </div>
+
+      <Typography as="h3" variant="h3">
+        {item.name}
+      </Typography>
+
+      <Typography variant="body" measure>
+        {item.summary}
+      </Typography>
+
+      <Typography variant="muted" class="ga-text-sm" measure>
+        {item.description}
+      </Typography>
+
+      <dl class="ga-attr-list" aria-label={`Spesifikasi terverifikasi untuk ${item.name}`}>
+        {
+          item.attributes.map((attr) => (
+            <div class="ga-attr-row">
+              <dt>{attr.label}</dt>
+              <dd>{attr.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Stack>
+
+    <div class="ga-product-card__footer">
+      <div class="ga-price-fallback">
+        <span class="ga-price-fallback__label">{item.priceDisplay}</span>
+        <span class="ga-price-fallback__sub">{item.stockNotice}</span>
+      </div>
+
+      <Button href={item.whatsappHref} variant="whatsapp" size="md" external>
+        Tanya {item.brandLabel} via WhatsApp
+      </Button>
+    </div>
+  </div>
+</article>

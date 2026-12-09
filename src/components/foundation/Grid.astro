@@ -1,0 +1,22 @@
+---
+interface Props {
+  variant?: 'bento' | 'categories' | 'cols-2' | 'cols-3' | 'cols-4';
+  class?: string;
+}
+
+const { variant = 'bento', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    variant === 'bento' && 'ga-bento',
+    variant === 'categories' && 'ga-bento-categories',
+    (variant === 'cols-2' || variant === 'cols-3' || variant === 'cols-4') && [
+      'ga-grid',
+      `ga-grid--${variant}`,
+    ],
+    className,
+  ]}
+>
+  <slot />
+</div>

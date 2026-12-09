@@ -1,0 +1,274 @@
+---
+import '../../../styles/catalog.css';
+
+import ProductInquiryBanner from '../../../components/catalog/ProductInquiryBanner.astro';
+import ProductSeriesCard from '../../../components/catalog/ProductSeriesCard.astro';
+import Badge from '../../../components/foundation/Badge.astro';
+import Breadcrumb from '../../../components/foundation/Breadcrumb.astro';
+import Button from '../../../components/foundation/Button.astro';
+import Container from '../../../components/foundation/Container.astro';
+import Section from '../../../components/foundation/Section.astro';
+import Stack from '../../../components/foundation/Stack.astro';
+import Typography from '../../../components/foundation/Typography.astro';
+import {
+  PLAFON_PVC_CATALOG_RECORDS,
+  PLAFON_PVC_FAQ,
+  PLAFON_PVC_META,
+  PLAFON_PVC_RELATED_CATEGORIES,
+} from '../../../data/productCatalog';
+import { SITE_CONFIG } from '../../../data/siteConfig';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const breadcrumbItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Produk', href: '/produk/' },
+  { label: 'Plafon PVC' },
+];
+
+const plafonWaHref = `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(
+  'Halo Griya Alfath, saya ingin berkonsultasi mengenai produk plafon PVC.'
+)}`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/produk/plafon-pvc/#collection`,
+      url: `${SITE_CONFIG.canonicalOrigin}/produk/plafon-pvc/`,
+      name: PLAFON_PVC_META.title,
+      description: PLAFON_PVC_META.description,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/produk/plafon-pvc/#items`,
+      numberOfItems: PLAFON_PVC_CATALOG_RECORDS.length,
+      itemListElement: PLAFON_PVC_CATALOG_RECORDS.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: `${SITE_CONFIG.canonicalOrigin}/produk/plafon-pvc/#${item.id}`,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/produk/plafon-pvc/#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Beranda',
+          item: `${SITE_CONFIG.canonicalOrigin}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Produk',
+          item: `${SITE_CONFIG.canonicalOrigin}/produk/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Plafon PVC',
+          item: `${SITE_CONFIG.canonicalOrigin}/produk/plafon-pvc/`,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/produk/plafon-pvc/#faq`,
+      mainEntity: PLAFON_PVC_FAQ.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: entry.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={PLAFON_PVC_META.title}
+  description={PLAFON_PVC_META.description}
+  canonicalPath={PLAFON_PVC_META.canonicalPath}
+  ogImage={PLAFON_PVC_META.ogImage}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(structuredData)}
+  />
+
+  <Breadcrumb slot="breadcrumb" items={breadcrumbItems} />
+
+  <Section spacing="compact" labelledBy="plafon-pvc-hero-heading">
+    <Container>
+      <div class="ga-catalog-hero-split">
+        <Stack gap={4}>
+          <div class="ga-flex-between">
+            <Badge variant="accent">Kategori Material Utama</Badge>
+            <Badge variant="neutral">{SITE_CONFIG.hqLabel}</Badge>
+          </div>
+
+          <Typography as="h1" id="plafon-pvc-hero-heading" variant="display">
+            Katalog Plafon PVC Griya Alfath
+          </Typography>
+
+          <Typography variant="lead" measure>
+            Pilihan papan plafon berbahan polivinil klorida untuk aplikasi langit-langit rumah
+            tinggal, perkantoran, maupun area publik—tersedia untuk pembelian material eceran dan
+            pengadaan proyek.
+          </Typography>
+
+          <div class="ga-cta-group">
+            <Button href="#daftar-seri-plafon" variant="primary" size="lg">
+              Lihat Seri &amp; Sampel Motif
+            </Button>
+            <Button href={plafonWaHref} variant="whatsapp" size="lg" external>
+              Konsultasi Plafon PVC
+            </Button>
+          </div>
+        </Stack>
+
+        <aside class="ga-catalog-summary-box" aria-label="Cakupan data kategori Plafon PVC">
+          <Badge variant="dark-gold">Panduan Pemilih Material</Badge>
+          <Typography as="h2" variant="h3">
+            Memilih Seri Motif &amp; Ketebalan Papan
+          </Typography>
+          <Typography variant="body">
+            Bandingkan varian ketebalan brosur (7 mm vs 8 mm pada seri Alfafon) dan cek ragam kode
+            motif dari katalog Sakura, Lamiwood, serta seri kode AF/IF sebelum konsultasi stok.
+          </Typography>
+          <div class="ga-catalog-metrics">
+            <div>
+              <span class="ga-catalog-metric__label">Entitas Terverifikasi</span>
+              <span class="ga-catalog-metric__value">{PLAFON_PVC_CATALOG_RECORDS.length} Grup / Sampel</span>
+            </div>
+            <div>
+              <span class="ga-catalog-metric__label">Status Harga</span>
+              <span class="ga-catalog-metric__value">Konfirmasi Sales</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="daftar-seri-plafon" surface="subtle" labelledBy="seri-plafon-heading">
+    <Container>
+      <Stack gap={6}>
+        <div class="ga-flex-between">
+          <Stack gap={2}>
+            <Typography variant="eyebrow">Daftar Seri &amp; Kode Tervalidasi</Typography>
+            <Typography as="h2" id="seri-plafon-heading" variant="h2">
+              Koleksi Brosur &amp; Sampel Papan Plafon PVC
+            </Typography>
+            <Typography variant="muted" measure>
+              Seluruh spesifikasi dan kode yang tampil bersumber langsung dari lembar katalog serta
+              foto sampel di gudang tanpa angka harga atau stok tebakan.
+            </Typography>
+          </Stack>
+        </div>
+
+        <div class="ga-pvc-listing">
+          {PLAFON_PVC_CATALOG_RECORDS.map((item) => <ProductSeriesCard item={item} />)}
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <Section id="kategori-terkait" labelledBy="related-heading">
+    <Container>
+      <Stack gap={6}>
+        <Stack gap={2}>
+          <Typography variant="eyebrow">Material Pendukung Pemasangan</Typography>
+          <Typography as="h2" id="related-heading" variant="h2">
+            Kategori yang Berpasangan dengan Plafon PVC
+          </Typography>
+          <Typography variant="muted" measure>
+            Pemasangan langit-langit plafon PVC memerlukan komponen rangka penopang, lis penutup
+            sudut, serta aksesori pengikat yang kompatibel.
+          </Typography>
+        </Stack>
+
+        <div class="ga-related-grid">
+          {
+            PLAFON_PVC_RELATED_CATEGORIES.map((rel) => (
+              <article class="ga-card ga-card--pad-md" style="justify-content: space-between; gap: var(--space-4);">
+                <Stack gap={2}>
+                  <Typography as="h3" variant="h4">
+                    {rel.name}
+                  </Typography>
+                  <Typography variant="muted" class="ga-text-sm">
+                    {rel.relationshipReason}
+                  </Typography>
+                </Stack>
+                <div>
+                  <Button href={rel.whatsappHref} variant="secondary" size="sm" fullWidth external>
+                    Tanya {rel.name} via WhatsApp
+                  </Button>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <Section id="faq-plafon-pvc" surface="subtle" labelledBy="faq-pvc-heading">
+    <Container>
+      <Stack gap={6}>
+        <Stack gap={2}>
+          <Typography variant="eyebrow">Informasi Katalog Plafon PVC</Typography>
+          <Typography as="h2" id="faq-pvc-heading" variant="h2">
+            Pertanyaan yang Sering Ditanyakan
+          </Typography>
+        </Stack>
+
+        <div class="ga-faq-list">
+          {
+            PLAFON_PVC_FAQ.map((entry, idx) => (
+              <details class="ga-faq-item" open={idx === 0}>
+                <summary class="ga-faq-summary">
+                  <span>{entry.question}</span>
+                  <span class="ga-faq-summary__icon" aria-hidden="true">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="ga-faq-answer">
+                  <p>{entry.answer}</p>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <ProductInquiryBanner
+    title="Konsultasikan Kebutuhan Plafon PVC Anda"
+    description="Kirimkan nama seri atau kode motif pilihan (misalnya Alfafon 8 mm, Sakura SP-8001, atau AF 20131) untuk pengecekan ketersediaan stok dan penawaran harga."
+    whatsappHref={plafonWaHref}
+    ctaLabel="Konsultasi Plafon PVC via WhatsApp"
+    secondaryHref="/produk/"
+    secondaryLabel="Kembali ke Semua Kategori"
+  />
+</BaseLayout>

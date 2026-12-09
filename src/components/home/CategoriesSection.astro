@@ -1,0 +1,147 @@
+---
+import { CATEGORY_SHOWCASE } from '../../data/homepageData';
+import Badge from '../foundation/Badge.astro';
+import BentoCard from '../foundation/BentoCard.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+---
+
+<Section id="kategori-material" surface="subtle" labelledBy="kategori-heading">
+  <Container>
+    <Stack gap={6}>
+      <div class="ga-flex-between">
+        <Stack gap={2}>
+          <Typography variant="eyebrow">Arsitektur Produk Griya Alfath</Typography>
+          <Typography as="h2" id="kategori-heading" variant="h2">
+            8 Kategori Material Plafon, Dinding &amp; Rangka
+          </Typography>
+          <Typography variant="muted" measure>
+            Pilih kategori material sesuai kebutuhan renovasi hunian atau pengadaan proyek interior
+            dan atap.
+          </Typography>
+        </Stack>
+        <Badge variant="neutral">Eceran &amp; Proyek</Badge>
+      </div>
+
+      <Grid variant="categories">
+        {
+          CATEGORY_SHOWCASE.map((category, index) => (
+            <BentoCard
+              as="article"
+              variant={index === 0 ? 'highlight' : 'default'}
+              padding="md"
+              interactive
+            >
+              {category.visual ? (
+                <div class="ga-cat-flagship">
+                  <Stack gap={3} style="justify-content: space-between;">
+                    <Stack gap={2}>
+                      <div>
+                        <Badge variant="brand">{category.groupLabel}</Badge>
+                      </div>
+                      <Typography as="h3" variant="h3">
+                        {category.name}
+                      </Typography>
+                      <Typography variant="muted" class="ga-text-sm">
+                        {category.shortDesc}
+                      </Typography>
+                    </Stack>
+                    <div class="ga-cat-actions">
+                      {
+                        category.isLiveRoute ? (
+                          <>
+                            <a href={category.navHref} class="ga-cat-link">
+                              Lihat Katalog {category.name} &rarr;
+                            </a>
+                            <a
+                              href={category.whatsappHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="ga-cat-link ga-cat-link--muted"
+                            >
+                              Konsultasi WA
+                            </a>
+                          </>
+                        ) : (
+                          <a
+                            href={category.whatsappHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="ga-cat-link"
+                          >
+                            Tanyakan {category.name} via WhatsApp &rarr;
+                          </a>
+                        )
+                      }
+                    </div>
+                  </Stack>
+
+                  <div class="ga-cat-flagship__thumb">
+                    <img
+                      src={category.visual.src}
+                      srcset={category.visual.srcset}
+                      sizes={category.visual.sizes}
+                      alt={category.visual.alt}
+                      width={category.visual.width}
+                      height={category.visual.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <Stack gap={3} style="flex: 1 1 auto; justify-content: space-between;">
+                  <Stack gap={2}>
+                    <div>
+                      <Badge variant={category.priority === 'core' ? 'accent' : 'neutral'}>
+                        {category.groupLabel}
+                      </Badge>
+                    </div>
+                    <Typography as="h3" variant="h3">
+                      {category.name}
+                    </Typography>
+                    <Typography variant="muted" class="ga-text-sm">
+                      {category.shortDesc}
+                    </Typography>
+                  </Stack>
+
+                  <div class="ga-cat-actions">
+                    {
+                      category.isLiveRoute ? (
+                        <>
+                          <a href={category.navHref} class="ga-cat-link">
+                            Lihat Katalog {category.name} &rarr;
+                          </a>
+                          <a
+                            href={category.whatsappHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="ga-cat-link ga-cat-link--muted"
+                          >
+                            Konsultasi WA
+                          </a>
+                        </>
+                      ) : (
+                        <a
+                          href={category.whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="ga-cat-link"
+                        >
+                          Tanyakan {category.name} via WhatsApp &rarr;
+                        </a>
+                      )
+                    }
+                  </div>
+                </Stack>
+              )}
+            </BentoCard>
+          ))
+        }
+      </Grid>
+    </Stack>
+  </Container>
+</Section>

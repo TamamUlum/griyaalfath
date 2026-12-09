@@ -1,0 +1,14 @@
+---
+import type { BadgeVariant } from '../../types/foundation';
+
+interface Props {
+  variant?: BadgeVariant;
+  class?: string;
+}
+
+const { variant = 'neutral', class: className = '' } = Astro.props;
+---
+
+<span class:list={['ga-badge', `ga-badge--${variant}`, className]}>
+  <slot />
+</span>

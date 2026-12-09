@@ -1,0 +1,41 @@
+---
+import { FINAL_CTA_DATA } from '../../data/homepageData';
+import BentoCard from '../foundation/BentoCard.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+---
+
+<Section id="konsultasi-whatsapp" labelledBy="konsultasi-heading">
+  <Container>
+    <Grid variant="bento">
+      <BentoCard variant="dark" padding="lg" desktopSpan={12} tabletSpan={6}>
+        <Stack gap={4}>
+          <Typography variant="eyebrow-dark">{FINAL_CTA_DATA.eyebrow}</Typography>
+          <Typography as="h2" id="konsultasi-heading" variant="h2">
+            {FINAL_CTA_DATA.title}
+          </Typography>
+          <Typography variant="body" measure>
+            {FINAL_CTA_DATA.description}
+          </Typography>
+          <div class="ga-cta-group">
+            <Button
+              href={FINAL_CTA_DATA.primaryCtaHref}
+              variant="whatsapp"
+              size="lg"
+              external
+            >
+              {FINAL_CTA_DATA.primaryCtaLabel}
+            </Button>
+            <Button href="#kategori-material" variant="ghost-dark" size="lg">
+              Lihat Kembali Kategori Material
+            </Button>
+          </div>
+        </Stack>
+      </BentoCard>
+    </Grid>
+  </Container>
+</Section>

@@ -1,0 +1,68 @@
+---
+import { FOOTER_COLUMNS, SITE_CONFIG } from '../../data/siteConfig';
+import Button from '../foundation/Button.astro';
+---
+
+<footer class="ga-footer">
+  <div class="ga-container">
+    <div class="ga-footer__main">
+      <div>
+        <h2 class="ga-footer__heading">{SITE_CONFIG.brandName}</h2>
+        <p class="ga-footer__text ga-measure">
+          {SITE_CONFIG.businessTitle} untuk kebutuhan hunian maupun proyek konstruksi di area{' '}
+          {SITE_CONFIG.serviceRegion}. Layanan pemasangan tersedia sebagai dukungan pelengkap.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="ga-footer__heading">Kategori Material</h2>
+        <ul class="ga-footer__list">
+          {
+            FOOTER_COLUMNS.materialLinks.map((link) => (
+              <li>
+                <a href={link.href} class="ga-footer__link">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="ga-footer__heading">Navigasi</h2>
+        <ul class="ga-footer__list">
+          {
+            FOOTER_COLUMNS.companyLinks.map((link) => (
+              <li>
+                <a href={link.href} class="ga-footer__link">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="ga-footer__heading">Operasional &amp; Konsultasi</h2>
+        <p class="ga-footer__text" style="margin-bottom: var(--space-4);">
+          Pusat Operasional: <strong>{SITE_CONFIG.hqLabel}</strong>
+          <br />
+          WhatsApp Resmi: <strong>{SITE_CONFIG.whatsappDisplay}</strong>
+        </p>
+        <Button href={SITE_CONFIG.whatsappHref} variant="whatsapp" size="sm" external>
+          Hubungi WhatsApp
+        </Button>
+      </div>
+    </div>
+
+    <div class="ga-footer__bottom">
+      <p style="color: inherit;">
+        &copy; {new Date().getFullYear()} {SITE_CONFIG.brandName} &mdash;{' '}
+        {SITE_CONFIG.businessTitle}.
+      </p>
+      <p style="color: inherit;">Domain Resmi: griyaalfath.com</p>
+    </div>
+  </div>
+</footer>

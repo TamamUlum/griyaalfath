@@ -1,0 +1,77 @@
+---
+import { INSTALLATION_SUPPORT_DATA } from '../../data/homepageData';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+---
+
+<Section id="layanan-pemasangan" surface="subtle" labelledBy="layanan-heading">
+  <Container>
+    <div class="ga-install-split">
+      <figure class="ga-install-figure">
+        <img
+          src={INSTALLATION_SUPPORT_DATA.image.src}
+          srcset={INSTALLATION_SUPPORT_DATA.image.srcset}
+          sizes={INSTALLATION_SUPPORT_DATA.image.sizes}
+          alt={INSTALLATION_SUPPORT_DATA.image.alt}
+          width={INSTALLATION_SUPPORT_DATA.image.width}
+          height={INSTALLATION_SUPPORT_DATA.image.height}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{INSTALLATION_SUPPORT_DATA.imageCaption}</figcaption>
+      </figure>
+
+      <Stack gap={6}>
+        <Stack gap={3}>
+          <Typography variant="eyebrow">{INSTALLATION_SUPPORT_DATA.eyebrow}</Typography>
+          <Typography as="h2" id="layanan-heading" variant="h2">
+            {INSTALLATION_SUPPORT_DATA.title}
+          </Typography>
+          <Typography variant="body" measure>
+            {INSTALLATION_SUPPORT_DATA.lead}
+          </Typography>
+        </Stack>
+
+        <div class="ga-scope-list">
+          {
+            INSTALLATION_SUPPORT_DATA.scopes.map((scope) => (
+              <div class="ga-scope-item">
+                <span class="ga-scope-item__marker" aria-hidden="true" />
+                <Stack gap={2} style="--stack-gap: var(--space-1);">
+                  <Typography as="h3" variant="h4">
+                    {scope.title}
+                  </Typography>
+                  <Typography variant="muted" class="ga-text-sm">
+                    {scope.summary}
+                  </Typography>
+                </Stack>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="ga-cta-group">
+          <Button
+            href={INSTALLATION_SUPPORT_DATA.ctaMaterialOnly.href}
+            variant="primary"
+            size="md"
+            external
+          >
+            {INSTALLATION_SUPPORT_DATA.ctaMaterialOnly.label}
+          </Button>
+          <Button
+            href={INSTALLATION_SUPPORT_DATA.ctaWithInstall.href}
+            variant="secondary"
+            size="md"
+            external
+          >
+            {INSTALLATION_SUPPORT_DATA.ctaWithInstall.label}
+          </Button>
+        </div>
+      </Stack>
+    </div>
+  </Container>
+</Section>

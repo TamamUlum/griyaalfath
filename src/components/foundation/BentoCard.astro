@@ -1,0 +1,42 @@
+---
+import type { BentoSpan, SurfaceVariant } from '../../types/foundation';
+
+interface Props {
+  as?: 'div' | 'article' | 'section' | 'aside';
+  variant?: SurfaceVariant;
+  padding?: 'sm' | 'md' | 'lg';
+  radius?: 'md' | 'lg';
+  interactive?: boolean;
+  desktopSpan?: BentoSpan;
+  tabletSpan?: 2 | 3 | 4 | 6;
+  class?: string;
+}
+
+const {
+  as = 'div',
+  variant = 'default',
+  padding = 'md',
+  radius = 'lg',
+  interactive = false,
+  desktopSpan,
+  tabletSpan,
+  class: className = '',
+} = Astro.props;
+
+const Tag = as;
+---
+
+<Tag
+  class:list={[
+    'ga-card',
+    variant !== 'default' && `ga-card--${variant}`,
+    `ga-card--pad-${padding}`,
+    radius === 'md' && 'ga-card--radius-md',
+    interactive && 'ga-card--interactive',
+    desktopSpan && `bento-d-${desktopSpan}`,
+    tabletSpan && `bento-t-${tabletSpan}`,
+    className,
+  ]}
+>
+  <slot />
+</Tag>

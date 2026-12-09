@@ -1,0 +1,73 @@
+---
+import type { CatalogCategoryRecord } from '../../types/catalog';
+import Badge from '../foundation/Badge.astro';
+import Button from '../foundation/Button.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+
+interface Props {
+  category: CatalogCategoryRecord;
+}
+
+const { category } = Astro.props;
+---
+
+<article
+  id={category.id}
+  class:list={['ga-cat-dir-card', category.isLiveRoute && 'ga-cat-dir-card--live']}
+>
+  <div class="ga-cat-dir-card__media">
+    <img
+      src={category.image.src}
+      srcset={category.image.srcset}
+      sizes={category.image.sizes}
+      alt={category.image.alt}
+      width={category.image.width}
+      height={category.image.height}
+      data-fit={category.image.fit}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="ga-cat-dir-card__body">
+    <Stack gap={2}>
+      <div class="ga-flex-between">
+        <Badge variant={category.isLiveRoute ? 'brand' : 'neutral'}>
+          {category.groupLabel}
+        </Badge>
+        {category.isLiveRoute ? (
+          <Badge variant="accent">Halaman Kategori Aktif</Badge>
+        ) : (
+          <Badge variant="neutral">Data Dalam Kurasi</Badge>
+        )}
+      </div>
+
+      <Typography as="h3" variant="h3">
+        {category.name}
+      </Typography>
+
+      <Typography variant="muted" class="ga-text-sm">
+        {category.shortDescription}
+      </Typography>
+    </Stack>
+
+    <Stack gap={3}>
+      <p class="ga-cat-dir-card__meta">
+        {category.verifiedBrandsNote} ({category.assetCountInInventory} aset terdata)
+      </p>
+
+      <div class="ga-cta-group">
+        {category.isLiveRoute ? (
+          <Button href={category.href} variant="primary" size="sm">
+            Lihat Katalog {category.name} &rarr;
+          </Button>
+        ) : (
+          <Button href={category.whatsappHref} variant="secondary" size="sm" external>
+            Konsultasi {category.name} via WhatsApp
+          </Button>
+        )}
+      </div>
+    </Stack>
+  </div>
+</article>

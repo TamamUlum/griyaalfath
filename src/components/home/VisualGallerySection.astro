@@ -1,0 +1,67 @@
+---
+import { GALLERY_PHOTOS } from '../../data/homepageData';
+import Badge from '../foundation/Badge.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+---
+
+<Section id="galeri-visual" labelledBy="galeri-heading">
+  <Container>
+    <Stack gap={6}>
+      <div class="ga-flex-between">
+        <Stack gap={2}>
+          <Typography variant="eyebrow">Dokumentasi Material &amp; Pemasangan</Typography>
+          <Typography as="h2" id="galeri-heading" variant="h2">
+            Tampilan Material, Detail Profil &amp; Hasil Pekerjaan
+          </Typography>
+        </Stack>
+        <Typography variant="muted" class="ga-text-sm">
+          Foto aset internal terkurasi
+        </Typography>
+      </div>
+
+      <Grid variant="bento">
+        {
+          GALLERY_PHOTOS.map((item) => (
+            <figure
+              class:list={[
+                'ga-gallery-card',
+                `bento-d-${item.desktopSpan}`,
+                `bento-t-${item.tabletSpan}`,
+              ]}
+              style="margin: 0;"
+            >
+              <div class="ga-gallery-card__media">
+                <img
+                  src={item.image.src}
+                  srcset={item.image.srcset}
+                  sizes={item.image.sizes}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <figcaption class="ga-gallery-card__caption">
+                <div>
+                  <Badge variant="neutral">{item.categoryTag}</Badge>
+                </div>
+                <Typography as="h3" variant="h4">
+                  {item.title}
+                </Typography>
+                <Typography variant="muted" class="ga-text-sm">
+                  {item.caption}
+                </Typography>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </Grid>
+    </Stack>
+  </Container>
+</Section>

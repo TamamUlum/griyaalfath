@@ -1,0 +1,22 @@
+---
+import ExpandedCategoryTemplate from '../../../components/catalog/ExpandedCategoryTemplate.astro';
+import {
+  EXPANDED_CATEGORIES,
+  type ExpandedCategoryPageData,
+} from '../../../data/categoryExpansionData';
+
+export function getStaticPaths() {
+  return EXPANDED_CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: ExpandedCategoryPageData;
+}
+
+const { category } = Astro.props;
+---
+
+<ExpandedCategoryTemplate category={category} />

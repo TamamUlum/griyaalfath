@@ -1,0 +1,33 @@
+---
+interface Props {
+  as?: 'p' | 'span' | 'h1' | 'h2' | 'h3' | 'h4';
+  variant?: 'display' | 'h2' | 'h3' | 'h4' | 'lead' | 'body' | 'muted' | 'eyebrow' | 'eyebrow-dark';
+  measure?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  as = 'p',
+  variant = 'body',
+  measure = false,
+  id,
+  class: className = '',
+} = Astro.props;
+
+const Tag = as;
+---
+
+<Tag
+  id={id}
+  class:list={[
+    variant === 'muted' && 'ga-text-muted',
+    variant === 'eyebrow' && 'ga-eyebrow',
+    variant === 'eyebrow-dark' && ['ga-eyebrow', 'ga-eyebrow--on-dark'],
+    variant === 'lead' && 'ga-text-lg',
+    measure && 'ga-measure',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

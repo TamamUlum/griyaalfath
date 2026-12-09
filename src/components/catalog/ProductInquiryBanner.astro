@@ -1,0 +1,60 @@
+---
+import { SITE_CONFIG } from '../../data/siteConfig';
+import BentoCard from '../foundation/BentoCard.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  whatsappHref: string;
+  ctaLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  eyebrow = 'Konsultasi Material & Pengadaan Proyek',
+  title,
+  description,
+  whatsappHref,
+  ctaLabel,
+  secondaryHref,
+  secondaryLabel,
+} = Astro.props;
+---
+
+<Section id="konsultasi-katalog" labelledBy="konsultasi-katalog-heading">
+  <Container>
+    <Grid variant="bento">
+      <BentoCard variant="dark" padding="lg" desktopSpan={12} tabletSpan={6}>
+        <Stack gap={4}>
+          <Typography variant="eyebrow-dark">{eyebrow}</Typography>
+          <Typography as="h2" id="konsultasi-katalog-heading" variant="h2">
+            {title}
+          </Typography>
+          <Typography variant="body" measure>
+            {description}
+          </Typography>
+          <div class="ga-cta-group">
+            <Button href={whatsappHref} variant="whatsapp" size="lg" external>
+              {ctaLabel} ({SITE_CONFIG.whatsappDisplay})
+            </Button>
+            {
+              secondaryHref && secondaryLabel && (
+                <Button href={secondaryHref} variant="ghost-dark" size="lg">
+                  {secondaryLabel}
+                </Button>
+              )
+            }
+          </div>
+        </Stack>
+      </BentoCard>
+    </Grid>
+  </Container>
+</Section>

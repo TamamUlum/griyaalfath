@@ -1,0 +1,216 @@
+---
+import '../../styles/catalog.css';
+
+import CategoryCard from '../../components/catalog/CategoryCard.astro';
+import ProductInquiryBanner from '../../components/catalog/ProductInquiryBanner.astro';
+import Badge from '../../components/foundation/Badge.astro';
+import Breadcrumb from '../../components/foundation/Breadcrumb.astro';
+import Button from '../../components/foundation/Button.astro';
+import Container from '../../components/foundation/Container.astro';
+import Section from '../../components/foundation/Section.astro';
+import Stack from '../../components/foundation/Stack.astro';
+import Typography from '../../components/foundation/Typography.astro';
+import {
+  CATALOG_CATEGORIES,
+  CATALOG_HUB_META,
+  VERIFIED_SERIES_OVERVIEW,
+} from '../../data/productCatalog';
+import { SITE_CONFIG } from '../../data/siteConfig';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Produk' },
+];
+
+const liveCategoriesCount = CATALOG_CATEGORIES.filter((item) => item.isLiveRoute).length;
+
+const totalInventoryAssets = CATALOG_CATEGORIES.reduce(
+  (acc, item) => acc + item.assetCountInInventory,
+  0
+);
+
+const catalogWaHref = `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(
+  'Halo Griya Alfath, saya ingin berkonsultasi mengenai pilihan kategori material pada katalog produk.'
+)}`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/produk/#collection`,
+      url: `${SITE_CONFIG.canonicalOrigin}/produk/`,
+      name: CATALOG_HUB_META.title,
+      description: CATALOG_HUB_META.description,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/produk/#categories`,
+      numberOfItems: CATALOG_CATEGORIES.length,
+      itemListElement: CATALOG_CATEGORIES.map((category, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: category.name,
+        ...(category.isLiveRoute
+          ? { url: `${SITE_CONFIG.canonicalOrigin}${category.href}` }
+          : {}),
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/produk/#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Beranda',
+          item: `${SITE_CONFIG.canonicalOrigin}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Produk',
+          item: `${SITE_CONFIG.canonicalOrigin}/produk/`,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={CATALOG_HUB_META.title}
+  description={CATALOG_HUB_META.description}
+  canonicalPath={CATALOG_HUB_META.canonicalPath}
+  ogImage={CATALOG_HUB_META.ogImage}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(structuredData)}
+  />
+
+  <Breadcrumb slot="breadcrumb" items={breadcrumbItems} />
+
+  <Section spacing="compact" labelledBy="produk-hero-heading">
+    <Container>
+      <div class="ga-catalog-hero-split">
+        <Stack gap={4}>
+          <div>
+            <Badge variant="accent">Katalog Material Griya Alfath</Badge>
+          </div>
+
+          <Typography as="h1" id="produk-hero-heading" variant="display">
+            Katalog Material Plafon, Dinding &amp; Rangka Bangunan
+          </Typography>
+
+          <Typography variant="lead" measure>
+            Halaman induk produk Griya Alfath menghimpun delapan kategori material yang tervalidasi
+            untuk kebutuhan rumah tinggal maupun pengadaan proyek di Solo Raya.
+          </Typography>
+
+          <div class="ga-cta-group">
+            <Button href="#daftar-kategori" variant="primary" size="lg">
+              Lihat 8 Kategori Material
+            </Button>
+            <Button href="/produk/plafon-pvc/" variant="secondary" size="lg">
+              Buka Katalog Plafon PVC
+            </Button>
+          </div>
+        </Stack>
+
+        <aside class="ga-catalog-summary-box" aria-label="Ringkasan struktur katalog terverifikasi">
+          <Badge variant="dark-gold">{SITE_CONFIG.hqLabel}</Badge>
+          <Typography as="h2" variant="h3">
+            Struktur Katalog Berbasis Data Aktual
+          </Typography>
+          <Typography variant="body">
+            Setiap kategori dan seri yang tampil di sini bersumber langsung dari inventaris brosur
+            serta sampel gudang terkurasi, tanpa klaim stok atau harga rekaan.
+          </Typography>
+
+          <div class="ga-catalog-metrics">
+            <div>
+              <span class="ga-catalog-metric__label">Kategori Halaman Aktif</span>
+              <span class="ga-catalog-metric__value">{liveCategoriesCount} / {CATALOG_CATEGORIES.length} Kategori</span>
+            </div>
+            <div>
+              <span class="ga-catalog-metric__label">Aset Katalog Terdata</span>
+              <span class="ga-catalog-metric__value">{totalInventoryAssets} Aset</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="daftar-kategori" surface="subtle" labelledBy="kategori-list-heading">
+    <Container>
+      <Stack gap={6}>
+        <div class="ga-flex-between">
+          <Stack gap={2}>
+            <Typography variant="eyebrow">Taksonomi Katalog</Typography>
+            <Typography as="h2" id="kategori-list-heading" variant="h2">
+              Delapan Kategori Material Griya Alfath
+            </Typography>
+          </Stack>
+          <Badge variant="accent">{liveCategoriesCount} Kategori Aktif · 1 Dalam Kurasi</Badge>
+        </div>
+
+        <div class="ga-cat-directory-grid">
+          {CATALOG_CATEGORIES.map((category) => <CategoryCard category={category} />)}
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <Section id="seri-terdata" labelledBy="seri-overview-heading">
+    <Container>
+      <Stack gap={6}>
+        <Stack gap={2}>
+          <Typography variant="eyebrow">Audit Entitas Produk &amp; Merek</Typography>
+          <Typography as="h2" id="seri-overview-heading" variant="h2">
+            Ringkasan Seri &amp; Kelompok Kode Teridentifikasi
+          </Typography>
+          <Typography variant="muted" measure>
+            Griya Alfath membedakan secara jelas antara lini merek terkonfirmasi pada brosur dengan
+            kelompok kode motif atau sampel fisik yang masih menunggu konfirmasi pabrikan.
+          </Typography>
+        </Stack>
+
+        <div class="ga-series-overview-grid">
+          {
+            VERIFIED_SERIES_OVERVIEW.map((series) => (
+              <div class="ga-series-overview-item">
+                <div class="ga-flex-between">
+                  <Badge variant="neutral">{series.categoryName}</Badge>
+                </div>
+                <Typography as="h3" variant="h4">
+                  {series.seriesName}
+                </Typography>
+                <Typography variant="muted" class="ga-text-sm">
+                  {series.verificationLabel}
+                </Typography>
+                <Typography variant="body" class="ga-text-sm">
+                  {series.note}
+                </Typography>
+              </div>
+            ))
+          }
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <ProductInquiryBanner
+    title="Butuh Penawaran Harga Eceran atau Proyek?"
+    description="Sampaikan kategori material yang Anda butuhkan melalui WhatsApp resmi Griya Alfath untuk memperoleh konfirmasi harga terkini dan ketersediaan motif."
+    whatsappHref={catalogWaHref}
+    ctaLabel="Konsultasi Katalog via WhatsApp"
+    secondaryHref="/produk/plafon-pvc/"
+    secondaryLabel="Buka Kategori Plafon PVC"
+  />
+</BaseLayout>
