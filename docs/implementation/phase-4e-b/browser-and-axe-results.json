@@ -1,0 +1,503 @@
+{
+  "httpChecks": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/produk/",
+      "status": 200
+    },
+    {
+      "route": "/produk/plafon-pvc/",
+      "status": 200
+    },
+    {
+      "route": "/produk/aksesoris-plafon/",
+      "status": 200
+    },
+    {
+      "route": "/produk/wall-panel/",
+      "status": 200
+    },
+    {
+      "route": "/produk/wall-moulding/",
+      "status": 200
+    },
+    {
+      "route": "/produk/wpc/",
+      "status": 200
+    },
+    {
+      "route": "/produk/baja-ringan/",
+      "status": 200
+    },
+    {
+      "route": "/produk/galvalum/",
+      "status": 200
+    }
+  ],
+  "gypsumStatus": 404,
+  "sitemapStatus": 200,
+  "sitemapText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://griyaalfath.com/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n  <url>\n    <loc>https://griyaalfath.com/produk/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n  <url>\n    <loc>https://griyaalfath.com/produk/aksesoris-plafon/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://griyaalfath.com/produk/baja-ringan/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://griyaalfath.com/produk/galvalum/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://griyaalfath.com/produk/plafon-pvc/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://griyaalfath.com/produk/wall-moulding/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://griyaalfath.com/produk/wall-panel/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://griyaalfath.com/produk/wpc/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>\n",
+  "robotsStatus": 200,
+  "robotsText": "User-agent: *\nAllow: /\n\nSitemap: https://griyaalfath.com/sitemap.xml\n",
+  "responsiveResults": {
+    "/produk/": [
+      {
+        "viewport": "320x640",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 44,
+        "liveCardLinks": [
+          "/produk/plafon-pvc/",
+          "/produk/aksesoris-plafon/",
+          "/produk/wall-panel/",
+          "/produk/wall-moulding/",
+          "/produk/wpc/",
+          "/produk/baja-ringan/",
+          "/produk/galvalum/"
+        ]
+      },
+      {
+        "viewport": "360x800",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 44,
+        "liveCardLinks": [
+          "/produk/plafon-pvc/",
+          "/produk/aksesoris-plafon/",
+          "/produk/wall-panel/",
+          "/produk/wall-moulding/",
+          "/produk/wpc/",
+          "/produk/baja-ringan/",
+          "/produk/galvalum/"
+        ]
+      },
+      {
+        "viewport": "390x844",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 44,
+        "liveCardLinks": [
+          "/produk/plafon-pvc/",
+          "/produk/aksesoris-plafon/",
+          "/produk/wall-panel/",
+          "/produk/wall-moulding/",
+          "/produk/wpc/",
+          "/produk/baja-ringan/",
+          "/produk/galvalum/"
+        ]
+      },
+      {
+        "viewport": "768x1024",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 44,
+        "liveCardLinks": [
+          "/produk/plafon-pvc/",
+          "/produk/aksesoris-plafon/",
+          "/produk/wall-panel/",
+          "/produk/wall-moulding/",
+          "/produk/wpc/",
+          "/produk/baja-ringan/",
+          "/produk/galvalum/"
+        ]
+      },
+      {
+        "viewport": "1024x768",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 92,
+        "liveCardLinks": [
+          "/produk/plafon-pvc/",
+          "/produk/aksesoris-plafon/",
+          "/produk/wall-panel/",
+          "/produk/wall-moulding/",
+          "/produk/wpc/",
+          "/produk/baja-ringan/",
+          "/produk/galvalum/"
+        ]
+      },
+      {
+        "viewport": "1280x800",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 106,
+        "liveCardLinks": [
+          "/produk/plafon-pvc/",
+          "/produk/aksesoris-plafon/",
+          "/produk/wall-panel/",
+          "/produk/wall-moulding/",
+          "/produk/wpc/",
+          "/produk/baja-ringan/",
+          "/produk/galvalum/"
+        ]
+      },
+      {
+        "viewport": "1920x1080",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 106,
+        "liveCardLinks": [
+          "/produk/plafon-pvc/",
+          "/produk/aksesoris-plafon/",
+          "/produk/wall-panel/",
+          "/produk/wall-moulding/",
+          "/produk/wpc/",
+          "/produk/baja-ringan/",
+          "/produk/galvalum/"
+        ]
+      }
+    ],
+    "/": [
+      {
+        "viewport": "320x640",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 44,
+        "liveCardLinks": []
+      },
+      {
+        "viewport": "360x800",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 44,
+        "liveCardLinks": []
+      },
+      {
+        "viewport": "390x844",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 44,
+        "liveCardLinks": []
+      },
+      {
+        "viewport": "768x1024",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 44,
+        "liveCardLinks": []
+      },
+      {
+        "viewport": "1024x768",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 92,
+        "liveCardLinks": []
+      },
+      {
+        "viewport": "1280x800",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 106,
+        "liveCardLinks": []
+      },
+      {
+        "viewport": "1920x1080",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minBtnH": 44,
+        "minBtnW": 106,
+        "liveCardLinks": []
+      }
+    ]
+  },
+  "navSyncCheck": {
+    "openAfterClick": true,
+    "closedAfterEsc": true,
+    "megaLinks": [
+      "/produk/",
+      "/produk/plafon-pvc/",
+      "/produk/aksesoris-plafon/",
+      "/produk/wall-panel/",
+      "/produk/wall-moulding/",
+      "/produk/wpc/",
+      "/produk/#cat-gypsum",
+      "/produk/baja-ringan/",
+      "/produk/galvalum/"
+    ],
+    "footerLinks": [
+      "/produk/plafon-pvc/",
+      "/produk/aksesoris-plafon/",
+      "/produk/wall-panel/",
+      "/produk/wall-moulding/",
+      "/produk/wpc/",
+      "/produk/#cat-gypsum",
+      "/produk/baja-ringan/",
+      "/produk/galvalum/",
+      "/produk/",
+      "/produk/#seri-terdata",
+      "/#layanan-pemasangan",
+      "/#galeri-visual",
+      "/#faq",
+      "/#konsultasi-whatsapp"
+    ]
+  },
+  "mobileDrawerCheck": {
+    "opened": true,
+    "sublinks": [
+      "/produk/plafon-pvc/",
+      "/produk/aksesoris-plafon/",
+      "/produk/wall-panel/",
+      "/produk/wall-moulding/",
+      "/produk/wpc/",
+      "/produk/#cat-gypsum",
+      "/produk/baja-ringan/",
+      "/produk/galvalum/"
+    ],
+    "ctaHref": "/#konsultasi-whatsapp",
+    "closedAfterEsc": true
+  },
+  "axeReports": [
+    {
+      "route": "/",
+      "canonical": "https://griyaalfath.com/",
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "FAQPage"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/",
+      "canonical": "https://griyaalfath.com/produk/",
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 39,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 40,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/plafon-pvc/",
+      "canonical": "https://griyaalfath.com/produk/plafon-pvc/",
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/aksesoris-plafon/",
+      "canonical": "https://griyaalfath.com/produk/aksesoris-plafon/",
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/wall-panel/",
+      "canonical": "https://griyaalfath.com/produk/wall-panel/",
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/wall-moulding/",
+      "canonical": "https://griyaalfath.com/produk/wall-moulding/",
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/wpc/",
+      "canonical": "https://griyaalfath.com/produk/wpc/",
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/baja-ringan/",
+      "canonical": "https://griyaalfath.com/produk/baja-ringan/",
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/galvalum/",
+      "canonical": "https://griyaalfath.com/produk/galvalum/",
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    }
+  ],
+  "internalLinkStatuses": [
+    {
+      "href": "/",
+      "status": 200
+    },
+    {
+      "href": "/produk/",
+      "status": 200
+    },
+    {
+      "href": "/produk/plafon-pvc/",
+      "status": 200
+    },
+    {
+      "href": "/produk/aksesoris-plafon/",
+      "status": 200
+    },
+    {
+      "href": "/produk/wall-panel/",
+      "status": 200
+    },
+    {
+      "href": "/produk/wall-moulding/",
+      "status": 200
+    },
+    {
+      "href": "/produk/wpc/",
+      "status": 200
+    },
+    {
+      "href": "/produk/baja-ringan/",
+      "status": 200
+    },
+    {
+      "href": "/produk/galvalum/",
+      "status": 200
+    }
+  ],
+  "consoleMessages": [],
+  "exceptions": []
+}

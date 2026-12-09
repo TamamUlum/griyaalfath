@@ -1,0 +1,370 @@
+{
+  "httpChecks": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/produk/",
+      "status": 200
+    },
+    {
+      "route": "/produk/plafon-pvc/",
+      "status": 200
+    },
+    {
+      "route": "/produk/aksesoris-plafon/",
+      "status": 200
+    },
+    {
+      "route": "/produk/wall-panel/",
+      "status": 200
+    },
+    {
+      "route": "/produk/wall-moulding/",
+      "status": 200
+    },
+    {
+      "route": "/produk/wpc/",
+      "status": 200
+    },
+    {
+      "route": "/produk/baja-ringan/",
+      "status": 200
+    },
+    {
+      "route": "/produk/galvalum/",
+      "status": 200
+    }
+  ],
+  "gypsumStatus": 404,
+  "responsiveResults": {
+    "/": [
+      {
+        "viewport": "320x640",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 44,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "360x800",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 44,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "390x844",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 44,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "768x1024",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 44,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "1024x768",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 92,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "1280x800",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 95,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "1920x1080",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 95,
+        "catActionsWrapOk": true
+      }
+    ],
+    "/produk/": [
+      {
+        "viewport": "320x640",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 44,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "360x800",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 44,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "390x844",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 44,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "768x1024",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 44,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "1024x768",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 92,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "1280x800",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 106,
+        "catActionsWrapOk": true
+      },
+      {
+        "viewport": "1920x1080",
+        "overflowX": false,
+        "brokenImgs": 0,
+        "minCtrlH": 44,
+        "minCtrlW": 106,
+        "catActionsWrapOk": true
+      }
+    ]
+  },
+  "homeNavTest": {
+    "activeTagAfterFirstTab": "skip-link",
+    "catLinksCount": 15,
+    "catLinks": [
+      {
+        "text": "Lihat Katalog Plafon PVC →",
+        "href": "/produk/plafon-pvc/"
+      },
+      {
+        "text": "Konsultasi WA",
+        "href": "https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20berkonsultasi%20mengenai%20ketersediaan%20dan%20pilihan%20kategori%20Plafon%20PVC."
+      },
+      {
+        "text": "Lihat Katalog Aksesoris Plafon →",
+        "href": "/produk/aksesoris-plafon/"
+      },
+      {
+        "text": "Konsultasi WA",
+        "href": "https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20berkonsultasi%20mengenai%20ketersediaan%20dan%20pilihan%20kategori%20Aksesoris%20Plafon."
+      },
+      {
+        "text": "Lihat Katalog Wall Panel →",
+        "href": "/produk/wall-panel/"
+      },
+      {
+        "text": "Konsultasi WA",
+        "href": "https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20berkonsultasi%20mengenai%20ketersediaan%20dan%20pilihan%20kategori%20Wall%20Panel."
+      },
+      {
+        "text": "Lihat Katalog Wall Moulding →",
+        "href": "/produk/wall-moulding/"
+      },
+      {
+        "text": "Konsultasi WA",
+        "href": "https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20berkonsultasi%20mengenai%20ketersediaan%20dan%20pilihan%20kategori%20Wall%20Moulding."
+      },
+      {
+        "text": "Lihat Katalog WPC →",
+        "href": "/produk/wpc/"
+      },
+      {
+        "text": "Konsultasi WA",
+        "href": "https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20berkonsultasi%20mengenai%20ketersediaan%20dan%20pilihan%20kategori%20WPC."
+      },
+      {
+        "text": "Tanyakan Gypsum via WhatsApp →",
+        "href": "https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20berkonsultasi%20mengenai%20ketersediaan%20dan%20pilihan%20kategori%20Gypsum."
+      },
+      {
+        "text": "Lihat Katalog Baja Ringan →",
+        "href": "/produk/baja-ringan/"
+      },
+      {
+        "text": "Konsultasi WA",
+        "href": "https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20berkonsultasi%20mengenai%20ketersediaan%20dan%20pilihan%20kategori%20Baja%20Ringan."
+      },
+      {
+        "text": "Lihat Katalog Galvalum →",
+        "href": "/produk/galvalum/"
+      },
+      {
+        "text": "Konsultasi WA",
+        "href": "https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20berkonsultasi%20mengenai%20ketersediaan%20dan%20pilihan%20kategori%20Galvalum."
+      }
+    ],
+    "megaOpen": true,
+    "megaClosedOnEsc": true
+  },
+  "mobileNavTest": {
+    "open": true,
+    "closedOnEsc": true
+  },
+  "axeReports": [
+    {
+      "route": "/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 39,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 40,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/plafon-pvc/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/aksesoris-plafon/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/wall-panel/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/wall-moulding/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/wpc/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/baja-ringan/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    },
+    {
+      "route": "/produk/galvalum/",
+      "axeDesktop": {
+        "violationsCount": 0,
+        "passesCount": 42,
+        "incompleteCount": 0,
+        "violations": []
+      },
+      "axeMobile": {
+        "violationsCount": 0,
+        "passesCount": 43,
+        "incompleteCount": 0,
+        "violations": []
+      }
+    }
+  ],
+  "consoleMessages": [],
+  "exceptions": []
+}

@@ -1,0 +1,396 @@
+{
+  "catalogReport": {
+    "path": "/produk/",
+    "viewportMetrics": [
+      {
+        "viewport": "320x640",
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 9,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 44,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 22,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk"
+        ]
+      },
+      {
+        "viewport": "360x800",
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 9,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 44,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 22,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk"
+        ]
+      },
+      {
+        "viewport": "390x844",
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 9,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 44,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 22,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk"
+        ]
+      },
+      {
+        "viewport": "768x1024",
+        "scrollWidth": 753,
+        "innerWidth": 768,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 9,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 44,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 22,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk"
+        ]
+      },
+      {
+        "viewport": "1024x768",
+        "scrollWidth": 1009,
+        "innerWidth": 1024,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 9,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 92,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 22,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk"
+        ]
+      },
+      {
+        "viewport": "1280x800",
+        "scrollWidth": 1265,
+        "innerWidth": 1280,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 9,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 106,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 22,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk"
+        ]
+      },
+      {
+        "viewport": "1920x1080",
+        "scrollWidth": 1905,
+        "innerWidth": 1920,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 9,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 106,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 22,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk"
+        ]
+      }
+    ],
+    "seoPerf": {
+      "title": "Katalog Material Plafon PVC, Wall Panel, WPC & Rangka | Griya Alfath",
+      "description": "Jelajahi 8 kategori material plafon dan interior Griya Alfath: Plafon PVC, Aksesoris Plafon, Wall Panel, Wall Moulding, WPC, Gypsum, Baja Ringan, dan Galvalum.",
+      "canonical": "https://griyaalfath.com/produk/",
+      "lang": "id",
+      "domNodes": 368,
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "loadedScriptsOnDesktop": [],
+      "navTimingMs": {
+        "domInteractive": 70,
+        "loadComplete": 161,
+        "htmlBytes": 36506
+      },
+      "fcpMs": 124
+    },
+    "axeDesktop": {
+      "violationsCount": 0,
+      "passesCount": 39,
+      "incompleteCount": 0,
+      "violations": []
+    },
+    "axeMobile": {
+      "violationsCount": 0,
+      "passesCount": 40,
+      "incompleteCount": 0,
+      "violations": []
+    }
+  },
+  "plafonReport": {
+    "path": "/produk/plafon-pvc/",
+    "viewportMetrics": [
+      {
+        "viewport": "320x640",
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 10,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 44,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 20,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk",
+          "Plafon PVC"
+        ]
+      },
+      {
+        "viewport": "360x800",
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 10,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 44,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 20,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk",
+          "Plafon PVC"
+        ]
+      },
+      {
+        "viewport": "390x844",
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 10,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 44,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 20,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk",
+          "Plafon PVC"
+        ]
+      },
+      {
+        "viewport": "768x1024",
+        "scrollWidth": 753,
+        "innerWidth": 768,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 10,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 44,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 20,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk",
+          "Plafon PVC"
+        ]
+      },
+      {
+        "viewport": "1024x768",
+        "scrollWidth": 1009,
+        "innerWidth": 1024,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 10,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 92,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 20,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk",
+          "Plafon PVC"
+        ]
+      },
+      {
+        "viewport": "1280x800",
+        "scrollWidth": 1265,
+        "innerWidth": 1280,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 10,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 106,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 20,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk",
+          "Plafon PVC"
+        ]
+      },
+      {
+        "viewport": "1920x1080",
+        "scrollWidth": 1905,
+        "innerWidth": 1920,
+        "overflowX": false,
+        "clippedCount": 0,
+        "clippedEls": [],
+        "headerOutOfBoundsCount": 0,
+        "imgCount": 10,
+        "brokenImgs": [],
+        "imgsWithoutDims": 0,
+        "minButtonHeight": 44,
+        "minButtonWidth": 106,
+        "buttonsUnder44": [],
+        "h1Count": 1,
+        "headingsCount": 20,
+        "headingSkip": false,
+        "breadcrumbTexts": [
+          "Beranda",
+          "Produk",
+          "Plafon PVC"
+        ]
+      }
+    ],
+    "seoPerf": {
+      "title": "Katalog Plafon PVC (Alfafon, Sakura, Lamiwood & Seri AF) | Griya Alfath",
+      "description": "Daftar seri dan sampel katalog Plafon PVC Griya Alfath berdasarkan data terverifikasi: Alfafon Mini/Plafon/Plus, Sakura SP Series, Lamiwood Laminate, serta seri kode motif AF/IF.",
+      "canonical": "https://griyaalfath.com/produk/plafon-pvc/",
+      "lang": "id",
+      "domNodes": 470,
+      "ldTypes": [
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "loadedScriptsOnDesktop": [],
+      "navTimingMs": {
+        "domInteractive": 72,
+        "loadComplete": 192,
+        "htmlBytes": 47557
+      },
+      "fcpMs": 148
+    },
+    "axeDesktop": {
+      "violationsCount": 0,
+      "passesCount": 42,
+      "incompleteCount": 0,
+      "violations": []
+    },
+    "axeMobile": {
+      "violationsCount": 0,
+      "passesCount": 43,
+      "incompleteCount": 0,
+      "violations": []
+    }
+  },
+  "homepageRegression": {
+    "h1Text": "Material Plafon PVC, Wall Decor & Rangka Interior untuk Rumah hingga Proyek",
+    "overflowX": false
+  },
+  "consoleMessages": [],
+  "exceptions": []
+}

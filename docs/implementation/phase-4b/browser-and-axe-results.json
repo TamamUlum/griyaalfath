@@ -1,0 +1,717 @@
+{
+  "viewportResults": [
+    {
+      "viewport": "320x640",
+      "screenshot": "viewport-320x640.png",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "clippedCount": 0,
+      "clippedEls": [],
+      "headerOutOfBounds": [],
+      "headerHeight": 65,
+      "desktopNavDisplay": "none",
+      "mobileCtrlsDisplay": "flex",
+      "catCount": 8,
+      "seriesCount": 4,
+      "galleryCount": 5,
+      "catLayout": [
+        {
+          "idx": 1,
+          "x": 16,
+          "w": 288,
+          "y": 2267,
+          "h": 460
+        },
+        {
+          "idx": 2,
+          "x": 16,
+          "w": 288,
+          "y": 2740,
+          "h": 232
+        },
+        {
+          "idx": 3,
+          "x": 16,
+          "w": 288,
+          "y": 2984,
+          "h": 209
+        },
+        {
+          "idx": 4,
+          "x": 16,
+          "w": 288,
+          "y": 3204,
+          "h": 210
+        },
+        {
+          "idx": 5,
+          "x": 16,
+          "w": 288,
+          "y": 3427,
+          "h": 209
+        },
+        {
+          "idx": 6,
+          "x": 16,
+          "w": 288,
+          "y": 3647,
+          "h": 230
+        },
+        {
+          "idx": 7,
+          "x": 16,
+          "w": 288,
+          "y": 3890,
+          "h": 210
+        },
+        {
+          "idx": 8,
+          "x": 16,
+          "w": 288,
+          "y": 4112,
+          "h": 230
+        }
+      ],
+      "imgCount": 13,
+      "brokenImgs": [],
+      "imgsWithoutDims": 0,
+      "minButtonHeight": 44,
+      "minButtonWidth": 44,
+      "buttonsUnder44": [],
+      "headingsCount": 36,
+      "h1Count": 1,
+      "headingSkip": false,
+      "loadedFonts": [
+        "Plus Jakarta Sans:600",
+        "Plus Jakarta Sans:700",
+        "Plus Jakarta Sans:800",
+        "Inter:400",
+        "Inter:600",
+        "Inter:700"
+      ]
+    },
+    {
+      "viewport": "360x800",
+      "screenshot": "viewport-360x800.png",
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflowX": false,
+      "clippedCount": 0,
+      "clippedEls": [],
+      "headerOutOfBounds": [],
+      "headerHeight": 65,
+      "desktopNavDisplay": "none",
+      "mobileCtrlsDisplay": "flex",
+      "catCount": 8,
+      "seriesCount": 4,
+      "galleryCount": 5,
+      "catLayout": [
+        {
+          "idx": 1,
+          "x": 16,
+          "w": 328,
+          "y": 2172,
+          "h": 437
+        },
+        {
+          "idx": 2,
+          "x": 16,
+          "w": 328,
+          "y": 2621,
+          "h": 211
+        },
+        {
+          "idx": 3,
+          "x": 16,
+          "w": 328,
+          "y": 2843,
+          "h": 209
+        },
+        {
+          "idx": 4,
+          "x": 16,
+          "w": 328,
+          "y": 3064,
+          "h": 209
+        },
+        {
+          "idx": 5,
+          "x": 16,
+          "w": 328,
+          "y": 3285,
+          "h": 209
+        },
+        {
+          "idx": 6,
+          "x": 16,
+          "w": 328,
+          "y": 3506,
+          "h": 209
+        },
+        {
+          "idx": 7,
+          "x": 16,
+          "w": 328,
+          "y": 3727,
+          "h": 209
+        },
+        {
+          "idx": 8,
+          "x": 16,
+          "w": 328,
+          "y": 3948,
+          "h": 209
+        }
+      ],
+      "imgCount": 13,
+      "brokenImgs": [],
+      "imgsWithoutDims": 0,
+      "minButtonHeight": 44,
+      "minButtonWidth": 44,
+      "buttonsUnder44": [],
+      "headingsCount": 36,
+      "h1Count": 1,
+      "headingSkip": false,
+      "loadedFonts": [
+        "Plus Jakarta Sans:600",
+        "Plus Jakarta Sans:700",
+        "Plus Jakarta Sans:800",
+        "Inter:400",
+        "Inter:600",
+        "Inter:700"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "screenshot": "viewport-390x844.png",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflowX": false,
+      "clippedCount": 0,
+      "clippedEls": [],
+      "headerOutOfBounds": [],
+      "headerHeight": 65,
+      "desktopNavDisplay": "none",
+      "mobileCtrlsDisplay": "flex",
+      "catCount": 8,
+      "seriesCount": 4,
+      "galleryCount": 5,
+      "catLayout": [
+        {
+          "idx": 1,
+          "x": 16,
+          "w": 358,
+          "y": 2110,
+          "h": 437
+        },
+        {
+          "idx": 2,
+          "x": 16,
+          "w": 358,
+          "y": 2559,
+          "h": 209
+        },
+        {
+          "idx": 3,
+          "x": 16,
+          "w": 358,
+          "y": 2780,
+          "h": 209
+        },
+        {
+          "idx": 4,
+          "x": 16,
+          "w": 358,
+          "y": 3001,
+          "h": 209
+        },
+        {
+          "idx": 5,
+          "x": 16,
+          "w": 358,
+          "y": 3222,
+          "h": 209
+        },
+        {
+          "idx": 6,
+          "x": 16,
+          "w": 358,
+          "y": 3444,
+          "h": 209
+        },
+        {
+          "idx": 7,
+          "x": 16,
+          "w": 358,
+          "y": 3665,
+          "h": 209
+        },
+        {
+          "idx": 8,
+          "x": 16,
+          "w": 358,
+          "y": 3886,
+          "h": 209
+        }
+      ],
+      "imgCount": 13,
+      "brokenImgs": [],
+      "imgsWithoutDims": 0,
+      "minButtonHeight": 44,
+      "minButtonWidth": 44,
+      "buttonsUnder44": [],
+      "headingsCount": 36,
+      "h1Count": 1,
+      "headingSkip": false,
+      "loadedFonts": [
+        "Plus Jakarta Sans:600",
+        "Plus Jakarta Sans:700",
+        "Plus Jakarta Sans:800",
+        "Inter:400",
+        "Inter:600",
+        "Inter:700"
+      ]
+    },
+    {
+      "viewport": "768x1024",
+      "screenshot": "viewport-768x1024.png",
+      "innerWidth": 768,
+      "scrollWidth": 753,
+      "overflowX": false,
+      "clippedCount": 0,
+      "clippedEls": [],
+      "headerOutOfBounds": [],
+      "headerHeight": 65,
+      "desktopNavDisplay": "none",
+      "mobileCtrlsDisplay": "flex",
+      "catCount": 8,
+      "seriesCount": 4,
+      "galleryCount": 5,
+      "catLayout": [
+        {
+          "idx": 1,
+          "x": 24,
+          "w": 705,
+          "y": 1711,
+          "h": 254
+        },
+        {
+          "idx": 2,
+          "x": 24,
+          "w": 345,
+          "y": 1981,
+          "h": 211
+        },
+        {
+          "idx": 3,
+          "x": 385,
+          "w": 345,
+          "y": 1981,
+          "h": 211
+        },
+        {
+          "idx": 4,
+          "x": 24,
+          "w": 345,
+          "y": 2209,
+          "h": 211
+        },
+        {
+          "idx": 5,
+          "x": 385,
+          "w": 345,
+          "y": 2209,
+          "h": 211
+        },
+        {
+          "idx": 6,
+          "x": 24,
+          "w": 345,
+          "y": 2436,
+          "h": 211
+        },
+        {
+          "idx": 7,
+          "x": 385,
+          "w": 345,
+          "y": 2436,
+          "h": 211
+        },
+        {
+          "idx": 8,
+          "x": 24,
+          "w": 705,
+          "y": 2663,
+          "h": 190
+        }
+      ],
+      "imgCount": 13,
+      "brokenImgs": [],
+      "imgsWithoutDims": 0,
+      "minButtonHeight": 44,
+      "minButtonWidth": 44,
+      "buttonsUnder44": [],
+      "headingsCount": 36,
+      "h1Count": 1,
+      "headingSkip": false,
+      "loadedFonts": [
+        "Plus Jakarta Sans:600",
+        "Plus Jakarta Sans:700",
+        "Plus Jakarta Sans:800",
+        "Inter:400",
+        "Inter:500",
+        "Inter:600",
+        "Inter:700"
+      ]
+    },
+    {
+      "viewport": "1024x768",
+      "screenshot": "viewport-1024x768.png",
+      "innerWidth": 1024,
+      "scrollWidth": 1009,
+      "overflowX": false,
+      "clippedCount": 0,
+      "clippedEls": [],
+      "headerOutOfBounds": [],
+      "headerHeight": 77,
+      "desktopNavDisplay": "flex",
+      "mobileCtrlsDisplay": "none",
+      "catCount": 8,
+      "seriesCount": 4,
+      "galleryCount": 5,
+      "catLayout": [
+        {
+          "idx": 1,
+          "x": 32,
+          "w": 461,
+          "y": 1311,
+          "h": 273
+        },
+        {
+          "idx": 2,
+          "x": 517,
+          "w": 218,
+          "y": 1311,
+          "h": 273
+        },
+        {
+          "idx": 3,
+          "x": 759,
+          "w": 218,
+          "y": 1311,
+          "h": 273
+        },
+        {
+          "idx": 4,
+          "x": 32,
+          "w": 299,
+          "y": 1608,
+          "h": 214
+        },
+        {
+          "idx": 5,
+          "x": 355,
+          "w": 299,
+          "y": 1608,
+          "h": 214
+        },
+        {
+          "idx": 6,
+          "x": 678,
+          "w": 299,
+          "y": 1608,
+          "h": 214
+        },
+        {
+          "idx": 7,
+          "x": 32,
+          "w": 461,
+          "y": 1846,
+          "h": 213
+        },
+        {
+          "idx": 8,
+          "x": 517,
+          "w": 461,
+          "y": 1846,
+          "h": 213
+        }
+      ],
+      "imgCount": 13,
+      "brokenImgs": [],
+      "imgsWithoutDims": 0,
+      "minButtonHeight": 44,
+      "minButtonWidth": 92,
+      "buttonsUnder44": [],
+      "headingsCount": 36,
+      "h1Count": 1,
+      "headingSkip": false,
+      "loadedFonts": [
+        "Plus Jakarta Sans:600",
+        "Plus Jakarta Sans:700",
+        "Plus Jakarta Sans:800",
+        "Inter:400",
+        "Inter:600",
+        "Inter:700"
+      ]
+    },
+    {
+      "viewport": "1280x800",
+      "screenshot": "viewport-1280x800.png",
+      "innerWidth": 1280,
+      "scrollWidth": 1265,
+      "overflowX": false,
+      "clippedCount": 0,
+      "clippedEls": [],
+      "headerOutOfBounds": [],
+      "headerHeight": 77,
+      "desktopNavDisplay": "flex",
+      "mobileCtrlsDisplay": "none",
+      "catCount": 8,
+      "seriesCount": 4,
+      "galleryCount": 5,
+      "catLayout": [
+        {
+          "idx": 1,
+          "x": 32,
+          "w": 589,
+          "y": 1164,
+          "h": 254
+        },
+        {
+          "idx": 2,
+          "x": 645,
+          "w": 282,
+          "y": 1164,
+          "h": 254
+        },
+        {
+          "idx": 3,
+          "x": 951,
+          "w": 282,
+          "y": 1164,
+          "h": 254
+        },
+        {
+          "idx": 4,
+          "x": 32,
+          "w": 384,
+          "y": 1442,
+          "h": 213
+        },
+        {
+          "idx": 5,
+          "x": 440,
+          "w": 384,
+          "y": 1442,
+          "h": 213
+        },
+        {
+          "idx": 6,
+          "x": 849,
+          "w": 384,
+          "y": 1442,
+          "h": 213
+        },
+        {
+          "idx": 7,
+          "x": 32,
+          "w": 589,
+          "y": 1679,
+          "h": 191
+        },
+        {
+          "idx": 8,
+          "x": 645,
+          "w": 589,
+          "y": 1679,
+          "h": 191
+        }
+      ],
+      "imgCount": 13,
+      "brokenImgs": [],
+      "imgsWithoutDims": 0,
+      "minButtonHeight": 44,
+      "minButtonWidth": 106,
+      "buttonsUnder44": [],
+      "headingsCount": 36,
+      "h1Count": 1,
+      "headingSkip": false,
+      "loadedFonts": [
+        "Plus Jakarta Sans:600",
+        "Plus Jakarta Sans:700",
+        "Plus Jakarta Sans:800",
+        "Inter:400",
+        "Inter:500",
+        "Inter:600",
+        "Inter:700"
+      ]
+    },
+    {
+      "viewport": "1920x1080",
+      "screenshot": "viewport-1920x1080.png",
+      "innerWidth": 1920,
+      "scrollWidth": 1905,
+      "overflowX": false,
+      "clippedCount": 0,
+      "clippedEls": [],
+      "headerOutOfBounds": [],
+      "headerHeight": 77,
+      "desktopNavDisplay": "flex",
+      "mobileCtrlsDisplay": "none",
+      "catCount": 8,
+      "seriesCount": 4,
+      "galleryCount": 5,
+      "catLayout": [
+        {
+          "idx": 1,
+          "x": 345,
+          "w": 596,
+          "y": 1104,
+          "h": 254
+        },
+        {
+          "idx": 2,
+          "x": 965,
+          "w": 286,
+          "y": 1104,
+          "h": 254
+        },
+        {
+          "idx": 3,
+          "x": 1275,
+          "w": 286,
+          "y": 1104,
+          "h": 254
+        },
+        {
+          "idx": 4,
+          "x": 345,
+          "w": 389,
+          "y": 1382,
+          "h": 213
+        },
+        {
+          "idx": 5,
+          "x": 758,
+          "w": 389,
+          "y": 1382,
+          "h": 213
+        },
+        {
+          "idx": 6,
+          "x": 1171,
+          "w": 389,
+          "y": 1382,
+          "h": 213
+        },
+        {
+          "idx": 7,
+          "x": 345,
+          "w": 596,
+          "y": 1619,
+          "h": 191
+        },
+        {
+          "idx": 8,
+          "x": 965,
+          "w": 596,
+          "y": 1619,
+          "h": 191
+        }
+      ],
+      "imgCount": 13,
+      "brokenImgs": [],
+      "imgsWithoutDims": 0,
+      "minButtonHeight": 44,
+      "minButtonWidth": 106,
+      "buttonsUnder44": [],
+      "headingsCount": 36,
+      "h1Count": 1,
+      "headingSkip": false,
+      "loadedFonts": [
+        "Plus Jakarta Sans:600",
+        "Plus Jakarta Sans:700",
+        "Plus Jakarta Sans:800",
+        "Inter:400",
+        "Inter:500",
+        "Inter:600",
+        "Inter:700"
+      ]
+    }
+  ],
+  "desktopSeoPerf": {
+    "title": "Griya Alfath — Supplier & Distributor Plafon PVC & Material Interior Solo Raya",
+    "description": "Supplier dan distributor material plafon PVC, wall panel, WPC, wall moulding, gypsum, baja ringan, dan galvalum dari HQ Delanggu untuk kebutuhan rumah hingga proyek di Solo Raya.",
+    "canonical": "https://griyaalfath.com/",
+    "ogTitle": "Griya Alfath — Supplier & Distributor Plafon PVC & Material Interior Solo Raya",
+    "ogImage": "https://griyaalfath.com/assets/images/hero/plafon-pvc-interior-pemasangan-056-1280w.webp",
+    "twitterCard": "summary_large_image",
+    "lang": "id",
+    "domNodes": 485,
+    "ldTypes": [
+      "Organization",
+      "WebSite",
+      "FAQPage"
+    ],
+    "ldFaqCount": 4,
+    "navTimingMs": {
+      "domInteractive": 55,
+      "domContentLoaded": 55,
+      "loadComplete": 176,
+      "htmlTransferBytes": 48352
+    },
+    "fcpMs": 116,
+    "loadedScriptsOnDesktop": [],
+    "resourceCount": 12
+  },
+  "skipFocusCheck": {
+    "tag": "A",
+    "className": "skip-link",
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "top": 16
+  },
+  "megaMenuAndFaq": {
+    "openedExpanded": "true",
+    "openedHidden": false,
+    "closedExpanded": "false",
+    "closedHidden": true,
+    "focusReturnedToTrigger": true,
+    "faqToggledFromClosedToOpen": true
+  },
+  "mobileDrawer": {
+    "hydratedDialogFound": true,
+    "inBodyPortal": true,
+    "openedOverflow": "hidden",
+    "openedExpanded": "true",
+    "activeInDrawer": true,
+    "closedRemoved": true,
+    "closedOverflow": "",
+    "closedExpanded": "false",
+    "focusReturnedToTrigger": true
+  },
+  "axeDesktop": {
+    "violationsCount": 0,
+    "passesCount": 42,
+    "incompleteCount": 0,
+    "inapplicableCount": 49,
+    "violations": [],
+    "incomplete": []
+  },
+  "axeMobile": {
+    "violationsCount": 0,
+    "passesCount": 43,
+    "incompleteCount": 0,
+    "inapplicableCount": 48,
+    "violations": [],
+    "incomplete": []
+  },
+  "consoleMessages": [],
+  "exceptions": [],
+  "failedRequests": [
+    "net::ERR_ABORTED",
+    "net::ERR_ABORTED"
+  ]
+}
