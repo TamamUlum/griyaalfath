@@ -41,6 +41,11 @@ export const PRODUCT_CATEGORIES: ProductCategoryMeta[] = CANONICAL_CATEGORIES.ma
 
 export const MAIN_NAV_ITEMS: NavItem[] = [
   {
+    id: 'beranda',
+    label: 'Beranda',
+    href: '/',
+  },
+  {
     id: 'produk',
     label: 'Produk',
     href: '/produk/',
@@ -74,11 +79,6 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
     id: 'profile',
     label: 'Profil',
     href: '/profile/',
-  },
-  {
-    id: 'kontak',
-    label: 'Konsultasi',
-    href: '/#konsultasi-whatsapp',
   },
 ];
 
