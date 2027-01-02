@@ -97,7 +97,6 @@ export const griyaProducts: GriyaProductItem[] = [
     summary: 'Panel plafon PVC unggulan Griya Alfath yang memadukan kerapian sambungan interlock, motif modern, dan harga kompetitif untuk hunian maupun proyek.',
     specs: ['Tahan lembap & bebas rayap', 'Laminasi motif kayu, marmer & polos', 'Cocok untuk rumah tinggal & komersial'],
     waText: 'Halo Griya Alfath, saya ingin menanyakan katalog motif dan harga Plafon PVC Tellofon.',
-    catalogPdfUrl: 'https://www.plafonpvcsolo.com/catalog/brosur-alfafon.pdf',
   },
   {
     slug: 'plafon-pvc-lamiwood',
