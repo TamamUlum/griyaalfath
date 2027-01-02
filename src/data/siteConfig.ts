@@ -4,7 +4,7 @@ import { CANONICAL_CATEGORIES } from './categories';
 export const SITE_CONFIG = {
   brandName: 'Griya Alfath',
   businessTitle: 'Supplier & Distributor Material Plafon dan Interior',
-  shortTagline: 'Material Plafon & Interior',
+  shortTagline: 'Material Tepat, Hasil Berkualitas',
   canonicalOrigin: 'https://griyaalfath.com',
   hqLabel: 'Solo Raya (Delanggu · Kartasura · Wonogiri)',
   serviceRegion: 'Solo Raya & sekitarnya',
@@ -14,9 +14,9 @@ export const SITE_CONFIG = {
     'https://wa.me/6282157249454?text=Halo%20Griya%20Alfath%2C%20saya%20ingin%20konsultasi%20kebutuhan%20material%20plafon%20dan%20interior.',
   logo: {
     src: '/assets/images/logo/logo-griya-alfath.webp',
-    alt: 'Logo Griya Alfath — Supplier & Distributor Material Plafon dan Interior',
-    width: 591,
-    height: 591,
+    alt: 'Logo Griya Alfath — Material Tepat, Hasil Berkualitas',
+    width: 515,
+    height: 285,
   },
   heroVisual: {
     src: '/assets/images/company/griya-alfath-profil-pemasangan-048-1280w.webp',

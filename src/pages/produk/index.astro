@@ -7,6 +7,7 @@ import Badge from '../../components/foundation/Badge.astro';
 import Breadcrumb from '../../components/foundation/Breadcrumb.astro';
 import Button from '../../components/foundation/Button.astro';
 import Container from '../../components/foundation/Container.astro';
+import OfficialIcon from '../../components/foundation/OfficialIcon.astro';
 import Section from '../../components/foundation/Section.astro';
 import Stack from '../../components/foundation/Stack.astro';
 import Typography from '../../components/foundation/Typography.astro';
@@ -209,22 +210,38 @@ const structuredData = {
                     {item.summary}
                   </Typography>
                 </div>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                  <Button href={`/produk/${item.slug}/`} variant="secondary" size="sm">
-                    Lihat Detail
-                  </Button>
-                  <Button
+                <div class:list={['ga-prod-buttons', !item.catalogPdfUrl && 'ga-prod-buttons--two']}>
+                  <a href={`/produk/${item.slug}/`} class="ga-prod-btn ga-prod-btn--detail">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span>Detail</span>
+                  </a>
+                  <a
                     href={`https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(item.waText)}`}
-                    variant="whatsapp"
-                    size="sm"
-                    external
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ga-prod-btn ga-prod-btn--whatsapp"
                   >
-                    Tanya Produk
-                  </Button>
+                    <OfficialIcon name="whatsapp" size={16} />
+                    <span>Tanya Produk</span>
+                  </a>
                   {item.catalogPdfUrl && (
-                    <Button href={item.catalogPdfUrl} variant="primary" size="sm" external>
-                      Download Katalog
-                    </Button>
+                    <a
+                      href={item.catalogPdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download
+                      class="ga-prod-btn ga-prod-btn--download"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                      </svg>
+                      <span>Download</span>
+                    </a>
                   )}
                 </div>
               </article>
@@ -289,3 +306,104 @@ const structuredData = {
     secondaryLabel="Plafon PVC"
   />
 </BaseLayout>
+
+<style>
+  .ga-prod-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .ga-prod-buttons--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ga-prod-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 5px;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: clamp(10px, 1vw, 14px);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
+  }
+
+  .ga-prod-btn :global(svg) {
+    width: clamp(12px, 1.2vw, 17px);
+    height: clamp(12px, 1.2vw, 17px);
+    flex-shrink: 0;
+  }
+
+  .ga-prod-btn--detail {
+    background: #ffffff;
+    color: #101D35;
+    border: 1px solid #bdc9dc;
+  }
+
+  .ga-prod-btn--detail:hover {
+    background: #edf2f7;
+  }
+
+  .ga-prod-btn--whatsapp {
+    background: #168342;
+    color: #ffffff;
+    border: 1px solid #168342;
+  }
+
+  .ga-prod-btn--whatsapp:hover {
+    background: #116b35;
+  }
+
+  .ga-prod-btn--download {
+    background: #FF3F01;
+    color: #ffffff;
+    border: 1px solid #FF3F01;
+  }
+
+  .ga-prod-btn--download:hover {
+    background: #E03700;
+  }
+
+  @media (max-width: 1100px) {
+    .ga-prod-buttons {
+      gap: 7px;
+    }
+
+    .ga-prod-btn {
+      font-size: 11px;
+      padding: 8px 3px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ga-prod-buttons {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ga-prod-buttons--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ga-prod-btn {
+      min-height: 44px;
+      padding: 7px 2px;
+      font-size: 10px;
+      gap: 4px;
+    }
+
+    .ga-prod-btn :global(svg) {
+      width: 13px;
+      height: 13px;
+    }
+  }
+</style>

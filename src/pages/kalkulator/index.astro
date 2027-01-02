@@ -56,7 +56,7 @@ const breadcrumbItems = [
     color: #e2e8f0;
   }
   .calc-page-header .ga-eyebrow {
-    color: #e4cc9b;
+    color: #FF3F01;
   }
   .calc-wrapper {
     max-width: 1160px;
@@ -76,7 +76,7 @@ const breadcrumbItems = [
   }
   .calc-card-block {
     background-color: #ffffff;
-    border: 1px solid var(--color-border, #e6e3dc);
+    border: 1px solid var(--color-border, #D8DEE8);
     border-radius: 16px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
@@ -89,8 +89,8 @@ const breadcrumbItems = [
     margin-bottom: 1.25rem;
   }
   .step-badge {
-    background-color: var(--color-accent, #b66d42);
-    color: #ffffff;
+    background-color: var(--color-accent, #FF3F01);
+    color: var(--color-primary, #101D35);
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -104,7 +104,7 @@ const breadcrumbItems = [
   .step-title {
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--color-primary, #202c35);
+    color: var(--color-primary, #101D35);
     margin: 0 0 0.2rem;
   }
   .step-desc {
@@ -117,15 +117,15 @@ const breadcrumbItems = [
     padding: 0.85rem 1rem;
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--color-text-strong, #202c35);
+    color: var(--color-text-strong, #101D35);
     background-color: #ffffff;
-    border: 1.5px solid var(--color-border, #e6e3dc);
+    border: 1.5px solid var(--color-border, #D8DEE8);
     border-radius: 10px;
     cursor: pointer;
   }
   .calc-dropdown:focus {
     outline: none;
-    border-color: var(--color-secondary, #c39a66);
+    border-color: var(--color-secondary, #FF3F01);
   }
   .calc-selected-desc {
     margin: 0.65rem 0 0;
@@ -141,14 +141,14 @@ const breadcrumbItems = [
     align-items: flex-start;
     gap: 0.75rem;
     padding: 0.95rem 1rem;
-    border: 1.5px solid var(--color-border, #e6e3dc);
+    border: 1.5px solid var(--color-border, #D8DEE8);
     border-radius: 12px;
     cursor: pointer;
     background: #fcfbfa;
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
   .pkg-option.is-selected {
-    border-color: var(--color-secondary, #c39a66);
+    border-color: var(--color-secondary, #FF3F01);
     background: #fffaf0;
   }
   .pkg-option-body {
@@ -183,7 +183,7 @@ const breadcrumbItems = [
   }
   .room-item-card {
     background-color: #ffffff;
-    border: 1.5px solid var(--color-border, #e6e3dc);
+    border: 1.5px solid var(--color-border, #D8DEE8);
     border-radius: 12px;
     padding: 1.15rem;
   }
@@ -201,7 +201,7 @@ const breadcrumbItems = [
     flex-grow: 1;
   }
   .room-index-pill {
-    background-color: var(--color-primary, #202c35);
+    background-color: var(--color-primary, #101D35);
     color: #ffffff;
     font-size: 0.75rem;
     font-weight: 700;
@@ -214,9 +214,9 @@ const breadcrumbItems = [
     padding: 0.45rem 0.65rem;
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--color-primary, #202c35);
-    background-color: #f7f6f2;
-    border: 1px solid var(--color-border, #e6e3dc);
+    color: var(--color-primary, #101D35);
+    background-color: #F8FAFC;
+    border: 1px solid var(--color-border, #D8DEE8);
     border-radius: 6px;
   }
   .room-delete-btn {
@@ -257,11 +257,11 @@ const breadcrumbItems = [
   .room-dim-field {
     width: 100%;
     padding: 0.55rem 2.25rem 0.55rem 0.75rem;
-    border: 1.5px solid var(--color-border, #e6e3dc);
+    border: 1.5px solid var(--color-border, #D8DEE8);
     border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 700;
-    color: var(--color-primary, #202c35);
+    color: var(--color-primary, #101D35);
     background-color: #ffffff;
   }
   .unit-tag {
@@ -273,8 +273,8 @@ const breadcrumbItems = [
     pointer-events: none;
   }
   .room-live-pill {
-    background-color: #f7f6f2;
-    border: 1px dashed var(--color-border, #e6e3dc);
+    background-color: #F8FAFC;
+    border: 1px dashed var(--color-border, #D8DEE8);
     border-radius: 6px;
     padding: 0.4rem 0.75rem;
     font-size: 0.8rem;
@@ -290,23 +290,23 @@ const breadcrumbItems = [
     gap: 1rem;
     flex-wrap: wrap;
     padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border, #e6e3dc);
+    border-top: 1px solid var(--color-border, #D8DEE8);
   }
   .btn-add-room {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     font-weight: 700;
-    border: 1.5px solid var(--color-accent, #b66d42);
-    color: var(--color-accent, #b66d42);
+    border: 1.5px solid var(--color-accent, #FF3F01);
+    color: var(--color-accent, #FF3F01);
     background-color: #ffffff;
     padding: 0.55rem 1rem;
     border-radius: 10px;
     cursor: pointer;
   }
   .btn-add-room:hover {
-    background-color: var(--color-accent, #b66d42);
-    color: #ffffff;
+    background-color: var(--color-accent, #FF3F01);
+    color: var(--color-primary, #101D35);
   }
   .add-room-hint {
     font-size: 0.8rem;
@@ -323,7 +323,7 @@ const breadcrumbItems = [
     align-items: center;
     gap: 0.85rem;
     background-color: #ffffff;
-    border: 1px solid var(--color-border, #e6e3dc);
+    border: 1px solid var(--color-border, #D8DEE8);
     padding: 0.85rem 1rem;
     border-radius: 10px;
   }
@@ -353,8 +353,8 @@ const breadcrumbItems = [
     width: 30px;
     height: 30px;
     border-radius: 6px;
-    border: 1px solid var(--color-border, #e6e3dc);
-    background: #f7f6f2;
+    border: 1px solid var(--color-border, #D8DEE8);
+    background: #F8FAFC;
     font-weight: 700;
     cursor: pointer;
   }
@@ -368,7 +368,7 @@ const breadcrumbItems = [
     top: 1.5rem;
   }
   .results-card {
-    background: var(--color-primary, #202c35);
+    background: var(--color-primary, #101D35);
     color: #ffffff;
     border-radius: 16px;
     padding: 1.75rem;
@@ -380,7 +380,7 @@ const breadcrumbItems = [
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--color-secondary, #c39a66);
+    color: var(--color-secondary, #FF3F01);
     font-weight: 700;
   }
   .results-headline {

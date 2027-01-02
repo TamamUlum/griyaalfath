@@ -1,46 +1,68 @@
 /* ==========================================================================
-   Griya Alfath — Design System Tokens (Phase 4A)
-   Direction: Modern Premium Industrial Commerce
+   Griya Alfath — Design System Tokens (Refined Brand Identity)
+   Direction: Navy Rangka · Oranye Alfath · Barlow & Barlow Condensed
    Accessibility: Calibrated for WCAG 2.2 AA contrast ratios
    ========================================================================== */
 
+@font-face {
+  font-family: 'Barlow';
+  src: url('/assets/fonts/barlow-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  src: url('/assets/fonts/barlow-600.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/assets/fonts/barlow-condensed-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   /* Brand Palette */
-  --color-primary: #202C35;
-  --color-primary-hover: #172128;
-  --color-primary-soft: #2D3B46;
-  /* Warm brass: dark-surface text & decorative/icon accent only (NEVER body text on light bg) */
-  --color-secondary: #C39A66;
-  --color-secondary-soft: rgba(195, 154, 102, 0.14);
+  --color-primary: #101D35;
+  --color-primary-hover: #0B1425;
+  --color-primary-soft: #182B49;
+  /* Oranye Alfath: single brand accent */
+  --color-secondary: #FF3F01;
+  --color-secondary-soft: rgba(255, 63, 1, 0.14);
 
   /* Surfaces */
-  --color-bg: #F7F6F2;
+  --color-bg: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #EFECE4;
-  --color-surface-elevated: #FAF9F6;
+  --color-surface-subtle: #F2F4F7;
+  --color-surface-elevated: #F8FAFC;
 
   /* Text Hierarchy */
-  --color-text: #27313A;
-  --color-text-strong: #202C35;
-  --color-text-muted: #575E64;
-  --color-text-on-dark: #F8FAFC;
+  --color-text: #263449;
+  --color-text-strong: #101D35;
+  --color-text-muted: #52607A;
+  --color-text-on-dark: #FFFFFF;
   --color-text-on-dark-muted: #CBD5E1;
 
-  /* Industrial Terracotta Accent */
-  /* Accessible CTA fill & text link color (6.32:1 with #FFFFFF, 5.85:1 on #F7F6F2) */
-  --color-accent: #8F4F2B;
-  --color-accent-hover: #743E20;
-  /* Warm terracotta for decorative strokes, borders & focus borders only */
-  --color-accent-warm: #B66D42;
-  --color-accent-tint: #F7EFEA;
+  /* Oranye Alfath Accent (Navy #101D35 text on #FF3F01 fill = 4.77:1 WCAG AA) */
+  --color-accent: #FF3F01;
+  --color-accent-hover: #E03700;
+  --color-accent-warm: #FF3F01;
+  --color-accent-tint: #FFF1EC;
 
   /* Conversion Channel (WhatsApp) */
   --color-whatsapp: #15803D;
   --color-whatsapp-hover: #166534;
 
   /* Borders & Dividers */
-  --color-border: #E6E3DC;
-  --color-border-strong: #D0CBC0;
+  --color-border: #D8DEE8;
+  --color-border-strong: #BFC8D6;
 
   /* Semantic Status */
   --color-success: #15803D;
@@ -53,8 +75,8 @@
   --color-info-tint: #EFF6FF;
 
   /* Typography Families */
-  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Barlow Condensed', 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
 
   /* Fluid Type Scale */

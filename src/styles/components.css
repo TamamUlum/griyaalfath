@@ -163,13 +163,13 @@
 .ga-btn--primary {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: #FFFFFF;
+  color: var(--color-primary);
 }
 
 .ga-btn--primary:hover {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
-  color: #FFFFFF;
+  color: var(--color-primary);
 }
 
 .ga-btn--dark {
@@ -388,8 +388,8 @@
 }
 
 .ga-brand__logo {
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 30px;
   object-fit: contain;
   border-radius: var(--radius-sm);
   flex-shrink: 0;
@@ -401,8 +401,8 @@
   }
 
   .ga-brand__logo {
-    width: 40px;
-    height: 40px;
+    width: 54px;
+    height: 32px;
   }
 }
 
