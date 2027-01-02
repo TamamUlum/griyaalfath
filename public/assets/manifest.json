@@ -2127,38 +2127,38 @@
         {
           "width": 640,
           "height": 360,
-          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-053-640w.webp",
+          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp",
           "sizeKB": 29.8
         },
         {
           "width": 960,
           "height": 540,
-          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-053-960w.webp",
+          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp",
           "sizeKB": 58.3
         },
         {
           "width": 1280,
           "height": 720,
-          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-053-1280w.webp",
+          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp",
           "sizeKB": 91.2
         },
         {
           "width": 1920,
           "height": 1080,
-          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-053-1920w.webp",
+          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp",
           "sizeKB": 169.2
         },
         {
           "width": 2560,
           "height": 1440,
-          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-053-full.webp",
+          "path": "/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp",
           "sizeKB": 249.6,
           "isFull": true
         }
       ],
-      "srcset": "/assets/images/hero/plafon-pvc-interior-pemasangan-053-640w.webp 640w, /assets/images/hero/plafon-pvc-interior-pemasangan-053-960w.webp 960w, /assets/images/hero/plafon-pvc-interior-pemasangan-053-1280w.webp 1280w, /assets/images/hero/plafon-pvc-interior-pemasangan-053-1920w.webp 1920w",
-      "defaultSrc": "/assets/images/hero/plafon-pvc-interior-pemasangan-053-full.webp",
-      "thumbnail": "/assets/images/hero/plafon-pvc-interior-pemasangan-053-640w.webp"
+      "srcset": "/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp 640w, /assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp 960w, /assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp 1280w, /assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp 1920w",
+      "defaultSrc": "/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp",
+      "thumbnail": "/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp"
     },
     {
       "id": "plafon-pvc-interior-pemasangan-054",

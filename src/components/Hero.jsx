@@ -64,9 +64,7 @@ export default function Hero() {
           <div className="hero-showcase">
             <div className="hero-img-card">
               <img
-                src="/assets/images/hero/plafon-pvc-interior-pemasangan-053-1280w.webp"
-                srcSet="/assets/images/hero/plafon-pvc-interior-pemasangan-053-640w.webp 640w, /assets/images/hero/plafon-pvc-interior-pemasangan-053-960w.webp 960w, /assets/images/hero/plafon-pvc-interior-pemasangan-053-1280w.webp 1280w"
-                sizes="(max-width: 768px) 100vw, 550px"
+                src="/assets/images/hero/plafon-pvc-interior-pemasangan-059-full.webp"
                 alt="Contoh Pemasangan Plafon PVC Drop Ceiling Mewah Solo"
                 width="640"
                 height="480"
