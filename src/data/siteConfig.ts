@@ -71,6 +71,11 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
     href: '/blog/',
   },
   {
+    id: 'profile',
+    label: 'Profil',
+    href: '/profile/',
+  },
+  {
     id: 'kontak',
     label: 'Konsultasi',
     href: '/#konsultasi-whatsapp',
@@ -84,6 +89,7 @@ export const FOOTER_COLUMNS = {
   })),
   companyLinks: [
     { label: 'Semua Katalog Produk', href: '/produk/' },
+    { label: 'Profil Perusahaan', href: '/profile/' },
     { label: 'Galeri & Inspirasi', href: '/gallery/' },
     { label: 'Portofolio Pemasangan', href: '/portofolio/' },
     { label: 'Kalkulator Estimasi', href: '/kalkulator/' },

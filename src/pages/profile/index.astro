@@ -1,0 +1,891 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/foundation/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../data/siteConfig';
+
+const title = 'Profil Griya Alfath | Interior Construction Materials & Solutions';
+const description =
+  'Kenali Griya Alfath, penyedia material konstruksi interior, distribusi produk, dan solusi pemasangan untuk kebutuhan hunian serta proyek di Solo Raya.';
+
+const breadcrumbItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Profil', href: '/profile/' },
+];
+
+const profileWaHref = `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(
+  'Halo Griya Alfath, saya membaca halaman Profil Perusahaan dan ingin berdiskusi mengenai pengadaan material atau kemitraan proyek.'
+)}`;
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/profile/">
+  <Breadcrumb slot="breadcrumb" items={breadcrumbItems} />
+
+  <div class="pfp-page">
+    <section class="pfp-hero">
+      <div class="pfp-container">
+        <div class="pfp-hero-inner">
+          <span class="pfp-eyebrow">Corporate Profile</span>
+          <h1>Building Better <span>Spaces.</span></h1>
+          <p class="pfp-hero-lead">
+            Griya Alfath menghadirkan material dan solusi konstruksi interior melalui penyediaan
+            produk, distribusi, serta layanan pemasangan untuk kebutuhan hunian dan proyek.
+          </p>
+          <div class="pfp-hero-actions">
+            <a class="pfp-button" href="#about">Kenali Kami <span aria-hidden="true">&rarr;</span></a>
+            <a class="pfp-button outline" href="#partnership">Kemitraan</a>
+          </div>
+          <div class="pfp-hero-note">
+            <span><strong>Materials</strong> &amp; Supply</span>
+            <span><strong>Interior</strong> Solutions</span>
+            <span><strong>Trusted</strong> Partnerships</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pfp-section" id="about">
+      <div class="pfp-container pfp-intro-grid">
+        <div class="pfp-intro-visual">
+          <img
+            src="/assets/images/homepage/griya-alfath-gypsum-tentang-kami.webp"
+            alt="Interior hunian modern dengan detail plafon dan pencahayaan"
+            width="1100"
+            height="760"
+            loading="lazy"
+          />
+          <div class="pfp-visual-tag">
+            <strong>Griya Alfath</strong>
+            <span>Interior Construction Materials &amp; Solutions</span>
+          </div>
+        </div>
+        <div class="pfp-intro-copy">
+          <span class="pfp-eyebrow">About Griya Alfath</span>
+          <h2>
+            More Than Materials. <span class="pfp-accent">A Partner</span> in Building Better Spaces.
+          </h2>
+          <p>
+            Griya Alfath merupakan identitas usaha yang berfokus pada penyediaan material bangunan,
+            konstruksi interior, serta solusi kebutuhan plafon dan interior untuk berbagai jenis
+            bangunan.
+          </p>
+          <p>
+            Melalui pengembangan jaringan usaha, distribusi material, dan layanan pemasangan, Griya
+            Alfath berupaya menghadirkan solusi yang terintegrasi untuk memenuhi kebutuhan
+            pelanggan, pelaku usaha, dan mitra proyek.
+          </p>
+          <p>
+            Berawal dari bidang penyediaan material plafon dan kebutuhan interior, kegiatan usaha
+            Griya Alfath berkembang mencakup berbagai kategori produk konstruksi, layanan
+            pemasangan, serta dukungan pengadaan material untuk kebutuhan hunian maupun proyek
+            komersial.
+          </p>
+          <p>
+            Kami percaya bahwa kualitas sebuah bangunan tidak hanya ditentukan oleh material yang
+            digunakan, tetapi juga oleh ketepatan pemilihan produk, kualitas pengerjaan, dan
+            komitmen setiap pihak yang terlibat.
+          </p>
+          <a class="pfp-text-link" href="#business">
+            Jelajahi bidang usaha <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pfp-section soft" id="business">
+      <div class="pfp-container">
+        <div class="pfp-section-head">
+          <span class="pfp-eyebrow">Business Overview</span>
+          <h2>An Integrated Business Ecosystem.</h2>
+          <p>
+            Griya Alfath mengembangkan kegiatan usaha melalui bidang-bidang yang saling mendukung,
+            mulai dari penyediaan material hingga layanan untuk kebutuhan proyek.
+          </p>
+        </div>
+        <div class="pfp-business-grid">
+          <article class="pfp-business-card">
+            <span class="pfp-number">01 / DISTRIBUTION</span>
+            <h3>Material Distribution &amp; Supply</h3>
+            <p>
+              Penyediaan dan distribusi material plafon serta kebutuhan konstruksi interior untuk
+              pelanggan retail, toko material, kontraktor, dan proyek pembangunan.
+            </p>
+            <div class="pfp-card-mark"></div>
+          </article>
+          <article class="pfp-business-card">
+            <span class="pfp-number">02 / MATERIALS</span>
+            <h3>Interior Construction Materials</h3>
+            <p>
+              Berbagai kategori material konstruksi interior, termasuk plafon PVC, UPVC, gypsum,
+              baja ringan, galvalum, dan produk dekoratif pendukung interior.
+            </p>
+            <div class="pfp-card-mark"></div>
+          </article>
+          <article class="pfp-business-card">
+            <span class="pfp-number">03 / APPLICATION</span>
+            <h3>Installation &amp; Application Services</h3>
+            <p>
+              Layanan pemasangan dan aplikasi material konstruksi interior dengan memperhatikan
+              kebutuhan teknis, ketepatan pengukuran, dan kualitas hasil pekerjaan.
+            </p>
+            <div class="pfp-card-mark"></div>
+          </article>
+          <article class="pfp-business-card">
+            <span class="pfp-number">04 / PROCUREMENT</span>
+            <h3>Project Procurement &amp; Supply</h3>
+            <p>
+              Dukungan pengadaan material untuk pembangunan dan renovasi, termasuk konsultasi
+              kebutuhan produk, estimasi material, dan koordinasi distribusi.
+            </p>
+            <div class="pfp-card-mark"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pfp-section" id="products">
+      <div class="pfp-container pfp-product-layout">
+        <div class="pfp-product-photo">
+          <img
+            src="/assets/images/homepage/griya-alfath-aksesoris-wall-panel.webp"
+            alt="Interior modern dengan material finishing dan panel dekoratif"
+            width="1000"
+            height="720"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <div class="pfp-section-head">
+            <span class="pfp-eyebrow">Products &amp; Solutions</span>
+            <h2>Supporting Every Interior Construction Need.</h2>
+            <p>
+              Berbagai kategori produk dan solusi untuk mendukung kebutuhan pembangunan, renovasi,
+              dan penyelesaian interior.
+            </p>
+          </div>
+          <div class="pfp-product-list">
+            <div class="pfp-product-item">
+              <strong>PVC &amp; UPVC Ceiling Systems</strong>
+              <span>Material plafon dan sistem pendukung.</span>
+            </div>
+            <div class="pfp-product-item">
+              <strong>Gypsum Board &amp; Ceiling</strong>
+              <span>Papan gypsum dan material plafon.</span>
+            </div>
+            <div class="pfp-product-item">
+              <strong>Lightweight Steel &amp; Galvalume</strong>
+              <span>Material rangka dan konstruksi pendukung.</span>
+            </div>
+            <div class="pfp-product-item">
+              <strong>Ceiling Accessories</strong>
+              <span>Lis, aksesori, dan perlengkapan pemasangan.</span>
+            </div>
+            <div class="pfp-product-item">
+              <strong>Decorative Wall Panels</strong>
+              <span>Panel dekoratif dan elemen interior.</span>
+            </div>
+            <div class="pfp-product-item">
+              <strong>Interior Finishing Materials</strong>
+              <span>Produk pendukung kebutuhan finishing.</span>
+            </div>
+          </div>
+          <p class="pfp-product-note">
+            Pilihan produk dan ketersediaan material disesuaikan dengan kebutuhan pelanggan serta
+            spesifikasi masing-masing proyek.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pfp-section pfp-network-band" id="network">
+      <div class="pfp-container pfp-network-inner">
+        <div>
+          <span class="pfp-eyebrow">Business Network</span>
+          <h2>Connecting Products, Distribution, and Services.</h2>
+          <p>
+            Pengembangan jaringan operasional merupakan bagian dari upaya Griya Alfath dalam
+            memperluas jangkauan pelayanan dan meningkatkan akses pelanggan terhadap kebutuhan
+            material konstruksi interior.
+          </p>
+          <p>
+            Melalui jaringan toko dan fasilitas distribusi di Delanggu (Klaten), Kartasura
+            (Sukoharjo), serta Bulusulur (Wonogiri), Griya Alfath mendukung kebutuhan pasar di
+            wilayah Solo Raya dan sekitarnya.
+          </p>
+        </div>
+        <div class="pfp-network-points">
+          <div class="pfp-network-point">
+            <b>Retail &amp; Showroom</b>
+            <span>Akses produk dan konsultasi kebutuhan material.</span>
+          </div>
+          <div class="pfp-network-point">
+            <b>Distribution</b>
+            <span>Dukungan penyimpanan dan penyaluran material.</span>
+          </div>
+          <div class="pfp-network-point">
+            <b>Project Supply</b>
+            <span>Koordinasi kebutuhan pengadaan proyek.</span>
+          </div>
+          <div class="pfp-network-point">
+            <b>Business Partners</b>
+            <span>Kolaborasi dengan pelanggan dan mitra usaha.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pfp-section" id="values">
+      <div class="pfp-container">
+        <div class="pfp-section-head">
+          <span class="pfp-eyebrow">Our Values</span>
+          <h2>Principles Behind Every Partnership.</h2>
+          <p>
+            Nilai-nilai yang menjadi landasan dalam membangun hubungan dengan pelanggan, supplier,
+            dan mitra bisnis.
+          </p>
+        </div>
+        <div class="pfp-values-grid">
+          <article class="pfp-value">
+            <span class="pfp-symbol">01</span>
+            <h3>Integrity</h3>
+            <p>Menjunjung kejujuran, transparansi, dan tanggung jawab dalam setiap aktivitas bisnis.</p>
+          </article>
+          <article class="pfp-value">
+            <span class="pfp-symbol">02</span>
+            <h3>Quality</h3>
+            <p>Mengutamakan kualitas produk, ketepatan layanan, dan hasil pekerjaan sesuai kebutuhan.</p>
+          </article>
+          <article class="pfp-value">
+            <span class="pfp-symbol">03</span>
+            <h3>Professionalism</h3>
+            <p>Membangun budaya kerja yang disiplin, kompeten, dan berorientasi pada penyelesaian pekerjaan.</p>
+          </article>
+          <article class="pfp-value">
+            <span class="pfp-symbol">04</span>
+            <h3>Commitment</h3>
+            <p>Menjaga kepercayaan melalui konsistensi pelayanan dan tanggung jawab terhadap kesepakatan.</p>
+          </article>
+          <article class="pfp-value">
+            <span class="pfp-symbol">05</span>
+            <h3>Collaboration</h3>
+            <p>Mengembangkan hubungan jangka panjang yang saling memberikan manfaat.</p>
+          </article>
+          <article class="pfp-value">
+            <span class="pfp-symbol">06</span>
+            <h3>Continuous Growth</h3>
+            <p>Meningkatkan kompetensi, kualitas operasional, dan kemampuan bisnis secara berkelanjutan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pfp-section soft" id="vision">
+      <div class="pfp-container">
+        <div class="pfp-section-head">
+          <span class="pfp-eyebrow">Vision &amp; Mission</span>
+          <h2>Moving Forward with Purpose.</h2>
+        </div>
+        <div class="pfp-vision-grid">
+          <article class="pfp-vision-card featured">
+            <h3>Our Vision</h3>
+            <p>
+              Menjadi perusahaan penyedia dan distributor material konstruksi interior yang
+              terpercaya, profesional, dan berdaya saing melalui pengembangan produk, layanan,
+              serta jaringan distribusi yang berkelanjutan.
+            </p>
+          </article>
+          <article class="pfp-vision-card">
+            <h3>Our Mission</h3>
+            <ol>
+              <li>Menyediakan material konstruksi interior yang berkualitas dan sesuai kebutuhan pasar.</li>
+              <li>Mengembangkan layanan pengadaan dan pemasangan yang profesional.</li>
+              <li>Membangun jaringan distribusi yang efektif dan mudah diakses.</li>
+              <li>Mengembangkan kemitraan dengan supplier, kontraktor, developer, dan pelaku industri.</li>
+              <li>Meningkatkan kualitas SDM, sistem operasional, dan standar pelayanan.</li>
+              <li>Mendorong pertumbuhan usaha yang berkelanjutan dan bertanggung jawab.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pfp-section">
+      <div class="pfp-container pfp-commitment">
+        <div>
+          <span class="pfp-eyebrow">Our Commitment</span>
+          <h2>Building Trust Through Every Detail.</h2>
+          <p>
+            Bagi Griya Alfath, setiap kebutuhan pelanggan merupakan tanggung jawab yang harus
+            ditangani dengan serius.
+          </p>
+          <p>
+            Kami berkomitmen untuk terus mengembangkan kualitas produk, meningkatkan standar
+            pelayanan, memperkuat sistem distribusi, serta membangun hubungan bisnis yang didasarkan
+            pada kepercayaan dan profesionalisme.
+          </p>
+          <p>
+            Setiap proyek memiliki kebutuhan, spesifikasi, dan tantangan yang berbeda. Karena itu,
+            kami berupaya menghadirkan solusi yang relevan dengan kebutuhan setiap pelanggan dan
+            mitra.
+          </p>
+        </div>
+        <div class="pfp-commitment-visual">
+          <img
+            src="/assets/images/homepage/griya-alfath-wall-moulding-interior.webp"
+            alt="Detail interior bangunan modern"
+            width="1100"
+            height="760"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="pfp-cta" id="partnership">
+      <div class="pfp-container pfp-cta-inner">
+        <div>
+          <span class="pfp-eyebrow pfp-eyebrow--light">Business Partnership</span>
+          <h2>Let's Build Better Business Opportunities Together.</h2>
+          <p>
+            Diskusikan kebutuhan pengadaan material, proyek, dan peluang kerja sama bersama Griya
+            Alfath.
+          </p>
+        </div>
+        <div class="pfp-cta-actions">
+          <a class="pfp-button dark" href="/produk/">Lihat Katalog</a>
+          <a class="pfp-button wa" href={profileWaHref} target="_blank" rel="noopener noreferrer">
+            Konsultasi Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .pfp-page {
+    --orange: #e0340a;
+    --orange-dark: #be2a06;
+    --ink: #111111;
+    --charcoal: #262626;
+    --muted: #4b5563;
+    --paper: #ffffff;
+    --soft: #f5f5f5;
+    --line: #e2e4e8;
+    --radius: 22px;
+    --shadow: 0 18px 55px rgba(17, 17, 17, 0.09);
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .pfp-container {
+    width: min(1160px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+  .pfp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--orange-dark);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .pfp-eyebrow::before {
+    content: "";
+    width: 27px;
+    height: 2px;
+    background: currentColor;
+  }
+  .pfp-eyebrow--light {
+    color: #ffffff;
+  }
+  .pfp-section {
+    padding: 88px 0;
+  }
+  .pfp-section.soft {
+    background: var(--soft);
+  }
+  .pfp-section-head {
+    max-width: 700px;
+    margin-bottom: 40px;
+  }
+  .pfp-section-head h2 {
+    margin: 13px 0 14px;
+    font-size: clamp(1.9rem, 3.8vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .pfp-section-head p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 1rem;
+  }
+  .pfp-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--orange);
+    background: var(--orange);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+  }
+  .pfp-button:hover {
+    background: var(--orange-dark);
+    border-color: var(--orange-dark);
+    transform: translateY(-2px);
+  }
+  .pfp-button.outline {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #ffffff;
+  }
+  .pfp-button.outline:hover {
+    background: #ffffff;
+    color: var(--ink);
+    border-color: #ffffff;
+  }
+  .pfp-button.dark {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+  }
+  .pfp-button.dark:hover {
+    background: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+  }
+  .pfp-button.wa {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+  .pfp-button.wa:hover {
+    background: #166534;
+    border-color: #166534;
+  }
+  .pfp-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: #ffffff;
+    min-height: 580px;
+    display: grid;
+    align-items: center;
+  }
+  .pfp-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(8, 8, 8, 0.95) 0%, rgba(8, 8, 8, 0.86) 50%, rgba(8, 8, 8, 0.35) 100%),
+      url("/assets/images/homepage/griya-alfath-hero-interior-plafon.webp") center/cover;
+  }
+  .pfp-hero::after {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(255, 59, 11, 0.28);
+    border-radius: 50%;
+    right: -160px;
+    bottom: -240px;
+    pointer-events: none;
+  }
+  .pfp-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding: 88px 0 96px;
+    max-width: 790px;
+  }
+  .pfp-hero .pfp-eyebrow {
+    color: #ff8566;
+  }
+  .pfp-hero h1 {
+    margin: 20px 0 20px;
+    font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    color: #ffffff;
+  }
+  .pfp-hero h1 span {
+    color: #ff6b45;
+  }
+  .pfp-hero-lead {
+    max-width: 650px;
+    color: #e2e8f0;
+    font-size: clamp(1rem, 1.7vw, 1.15rem);
+    margin: 0 0 30px;
+  }
+  .pfp-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .pfp-hero-note {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    color: #cbd5e1;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .pfp-hero-note strong {
+    color: #ffffff;
+  }
+  .pfp-intro-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .pfp-intro-visual {
+    position: relative;
+    min-height: 450px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #ddd;
+    box-shadow: var(--shadow);
+  }
+  .pfp-intro-visual img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+  }
+  .pfp-visual-tag {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    background: #ffffff;
+    color: var(--ink);
+    padding: 15px 18px;
+    border-left: 4px solid var(--orange);
+    border-radius: 4px 12px 12px 4px;
+    box-shadow: var(--shadow);
+  }
+  .pfp-visual-tag strong {
+    display: block;
+    font-size: 0.95rem;
+  }
+  .pfp-visual-tag span {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  .pfp-intro-copy h2 {
+    margin: 14px 0 18px;
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .pfp-accent {
+    color: var(--orange-dark);
+  }
+  .pfp-intro-copy p {
+    color: var(--charcoal);
+    margin: 0 0 16px;
+  }
+  .pfp-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--orange-dark);
+    font-weight: 800;
+    margin-top: 10px;
+    text-decoration: none;
+  }
+  .pfp-business-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pfp-business-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: 0.25s ease;
+  }
+  .pfp-business-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: rgba(224, 52, 10, 0.4);
+  }
+  .pfp-number {
+    color: var(--orange-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+  .pfp-business-card h3 {
+    margin: 18px 0 10px;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+  .pfp-business-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .pfp-card-mark {
+    width: 42px;
+    height: 4px;
+    background: var(--orange);
+    margin-top: 22px;
+    border-radius: 4px;
+  }
+  .pfp-product-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .pfp-product-photo {
+    height: 460px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #ddd;
+  }
+  .pfp-product-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .pfp-product-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+  .pfp-product-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pfp-product-item strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .pfp-product-item span {
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .pfp-product-note {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 20px;
+  }
+  .pfp-network-band {
+    background: var(--ink);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+  .pfp-network-band .pfp-eyebrow {
+    color: #ff8566;
+  }
+  .pfp-network-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .pfp-network-inner h2 {
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    margin: 15px 0;
+    color: #ffffff;
+  }
+  .pfp-network-inner p {
+    color: #cbd5e1;
+  }
+  .pfp-network-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .pfp-network-point {
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .pfp-network-point b {
+    display: block;
+    color: #ffffff;
+    margin-bottom: 6px;
+    font-size: 0.96rem;
+  }
+  .pfp-network-point span {
+    color: #cbd5e1;
+    font-size: 0.84rem;
+  }
+  .pfp-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pfp-value {
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #ffffff;
+  }
+  .pfp-symbol {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: var(--orange-dark);
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+  }
+  .pfp-value h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .pfp-value p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .pfp-vision-grid {
+    display: grid;
+    grid-template-columns: 3fr 7fr;
+    gap: 18px;
+  }
+  .pfp-vision-card {
+    border-radius: var(--radius);
+    padding: 36px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+  }
+  .pfp-vision-card.featured {
+    background: var(--orange-dark);
+    color: #ffffff;
+    border-color: var(--orange-dark);
+  }
+  .pfp-vision-card h3 {
+    font-size: 1.55rem;
+    margin: 0 0 16px;
+    color: inherit;
+  }
+  .pfp-vision-card p {
+    margin: 0;
+    color: var(--charcoal);
+  }
+  .pfp-vision-card.featured p {
+    color: #ffffff;
+  }
+  .pfp-vision-card ol {
+    padding-left: 20px;
+    margin: 0;
+    color: var(--charcoal);
+  }
+  .pfp-vision-card li {
+    padding: 0 0 10px 5px;
+  }
+  .pfp-commitment {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .pfp-commitment h2 {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    margin: 15px 0;
+    color: var(--ink);
+  }
+  .pfp-commitment p {
+    color: var(--charcoal);
+  }
+  .pfp-commitment-visual {
+    min-height: 360px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #ddd;
+  }
+  .pfp-commitment-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    object-fit: cover;
+    display: block;
+  }
+  .pfp-cta {
+    background: var(--orange-dark);
+    color: #ffffff;
+    padding: 72px 0;
+  }
+  .pfp-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .pfp-cta h2 {
+    max-width: 660px;
+    margin: 12px 0 8px;
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+    line-height: 1.08;
+    color: #ffffff;
+  }
+  .pfp-cta p {
+    margin: 0;
+    color: #fff5f2;
+  }
+  .pfp-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 900px) {
+    .pfp-intro-grid,
+    .pfp-product-layout,
+    .pfp-network-inner,
+    .pfp-commitment {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .pfp-values-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .pfp-section {
+      padding: 68px 0;
+    }
+    .pfp-business-grid,
+    .pfp-product-list,
+    .pfp-vision-grid,
+    .pfp-values-grid,
+    .pfp-network-points {
+      grid-template-columns: 1fr;
+    }
+    .pfp-intro-visual,
+    .pfp-intro-visual img,
+    .pfp-product-photo {
+      min-height: 300px;
+      height: 300px;
+    }
+  }
+</style>
