@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "griyaalfath",
+  "pages_build_output_dir": "./dist-astro",
+  "compatibility_date": "2026-11-01",
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SITE_URL": "https://griyaalfath.com"
+  }
+}

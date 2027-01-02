@@ -1,0 +1,67 @@
+---
+interface TocItem {
+  id: string;
+  text: string;
+  level: number;
+}
+
+interface Props {
+  items: TocItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <nav class="ga-toc-card" aria-label="Daftar Isi">
+    <strong class="ga-toc-card__title">DAFTAR ISI</strong>
+    <ol class="ga-toc-card__list">
+      {items.map((item) => (
+        <li class={item.level === 3 ? 'is-sub' : ''}>
+          <a href={`#${item.id}`}>{item.text}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .ga-toc-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #c39a66;
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 4px 16px rgba(16, 29, 53, 0.04);
+  }
+  .ga-toc-card__title {
+    display: block;
+    color: #101d35;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    margin-bottom: 0.75rem;
+  }
+  .ga-toc-card__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .ga-toc-card__list li.is-sub {
+    padding-left: 0.85rem;
+    font-size: 0.78rem;
+  }
+  .ga-toc-card__list a {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .ga-toc-card__list a:hover {
+    color: #9a7446;
+  }
+</style>

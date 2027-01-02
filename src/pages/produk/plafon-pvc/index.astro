@@ -16,6 +16,7 @@ import {
   PLAFON_PVC_META,
   PLAFON_PVC_RELATED_CATEGORIES,
 } from '../../../data/productCatalog';
+import { griyaProducts } from '../../../data/griyaProducts';
 import { SITE_CONFIG } from '../../../data/siteConfig';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
@@ -127,31 +128,31 @@ const structuredData = {
 
           <div class="ga-cta-group">
             <Button href="#daftar-seri-plafon" variant="primary" size="lg">
-              Lihat Seri &amp; Sampel Motif
+              Lihat Seri
             </Button>
             <Button href={plafonWaHref} variant="whatsapp" size="lg" external>
-              Konsultasi Plafon PVC
+              Konsultasi Sekarang
             </Button>
           </div>
         </Stack>
 
-        <aside class="ga-catalog-summary-box" aria-label="Cakupan data kategori Plafon PVC">
+        <aside class="ga-catalog-summary-box" aria-label="Panduan kategori Plafon PVC">
           <Badge variant="dark-gold">Panduan Pemilih Material</Badge>
           <Typography as="h2" variant="h3">
             Memilih Seri Motif &amp; Ketebalan Papan
           </Typography>
           <Typography variant="body">
-            Bandingkan varian ketebalan brosur (7 mm vs 8 mm pada seri Alfafon) dan cek ragam kode
-            motif dari katalog Sakura, Lamiwood, serta seri kode AF/IF sebelum konsultasi stok.
+            Bandingkan varian ketebalan 7 mm dan 8 mm serta cek ragam kode motif dari katalog
+            Sakura, Lamiwood, dan seri AF/IF sebelum konsultasi kebutuhan Anda.
           </Typography>
           <div class="ga-catalog-metrics">
             <div>
-              <span class="ga-catalog-metric__label">Entitas Terverifikasi</span>
+              <span class="ga-catalog-metric__label">Pilihan Seri</span>
               <span class="ga-catalog-metric__value">{PLAFON_PVC_CATALOG_RECORDS.length} Grup / Sampel</span>
             </div>
             <div>
-              <span class="ga-catalog-metric__label">Status Harga</span>
-              <span class="ga-catalog-metric__value">Konfirmasi Sales</span>
+              <span class="ga-catalog-metric__label">Layanan Pengadaan</span>
+              <span class="ga-catalog-metric__value">Retail &amp; Proyek</span>
             </div>
           </div>
         </aside>
@@ -177,6 +178,45 @@ const structuredData = {
 
         <div class="ga-pvc-listing">
           {PLAFON_PVC_CATALOG_RECORDS.map((item) => <ProductSeriesCard item={item} />)}
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <div style="margin-bottom: 1rem;">
+            <Typography as="h3" variant="h3">
+              Halaman Detail Produk Plafon PVC
+            </Typography>
+          </div>
+          <div class="ga-grid ga-grid--cols-3" style="gap: 1.25rem;">
+            {
+              griyaProducts
+                .filter((p) => p.categorySlug === 'plafon-pvc')
+                .map((item) => (
+                  <article class="ga-card ga-card--pad-md" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.85rem;">
+                    <div>
+                      <Badge variant="neutral">{item.brand}</Badge>
+                      <div style="margin:0.5rem 0 0.35rem;">
+                        <Typography as="h4" variant="h4">
+                          {item.name}
+                        </Typography>
+                      </div>
+                      <Typography variant="muted" class="ga-text-sm">
+                        {item.summary}
+                      </Typography>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                      <Button href={`/produk/${item.slug}/`} variant="secondary" size="sm" fullWidth>
+                        Lihat Detail
+                      </Button>
+                      {item.catalogPdfUrl && (
+                        <Button href={item.catalogPdfUrl} variant="primary" size="sm" fullWidth external>
+                          Download Katalog
+                        </Button>
+                      )}
+                    </div>
+                  </article>
+                ))
+            }
+          </div>
         </div>
       </Stack>
     </Container>
@@ -209,8 +249,8 @@ const structuredData = {
                   </Typography>
                 </Stack>
                 <div>
-                  <Button href={rel.whatsappHref} variant="secondary" size="sm" fullWidth external>
-                    Tanya {rel.name} via WhatsApp
+                  <Button href={rel.whatsappHref} variant="whatsapp" size="sm" fullWidth external>
+                    Tanya Produk
                   </Button>
                 </div>
               </article>
@@ -267,8 +307,8 @@ const structuredData = {
     title="Konsultasikan Kebutuhan Plafon PVC Anda"
     description="Kirimkan nama seri atau kode motif pilihan (misalnya Alfafon 8 mm, Sakura SP-8001, atau AF 20131) untuk pengecekan ketersediaan stok dan penawaran harga."
     whatsappHref={plafonWaHref}
-    ctaLabel="Konsultasi Plafon PVC via WhatsApp"
+    ctaLabel="Konsultasi Sekarang"
     secondaryHref="/produk/"
-    secondaryLabel="Kembali ke Semua Kategori"
+    secondaryLabel="Semua Kategori"
   />
 </BaseLayout>

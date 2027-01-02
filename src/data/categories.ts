@@ -176,9 +176,9 @@ export const CANONICAL_CATEGORIES = [
     groupLabel: CATEGORY_GROUP_LABELS['material-plafon'],
     priority: 'core',
     shortDescription:
-      'Kategori papan gypsum sedang dalam kurasi data produk & SKU; ketersediaan material dapat dikonsultasikan langsung via WhatsApp.',
+      'Papan gypsum untuk kebutuhan plafon rata dan partisi interior; hubungi tim kami untuk cek ketersediaan.',
     verifiedBrandsNote:
-      'Data produk & SKU masih dalam kurasi (terdapat aset cover Jayaboard & peta distribusi umum)',
+      'Tersedia pilihan papan gypsum Jayaboard dan perlengkapan partisi melalui konsultasi langsung',
     assetCountInInventory: 2,
     image: {
       assetId: 'katalog-plafon-pvc-gypsum-036',

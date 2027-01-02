@@ -1,0 +1,98 @@
+---
+import BentoCard from '../foundation/BentoCard.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+
+const packages = [
+  {
+    name: 'Paket Flat Minimalis Biasa',
+    price: 'Rp 185.000 /m²',
+    desc: 'Plafon PVC standar motif pilihan + hollow galvalum + lis dinding + jasa pasang terima jadi.',
+    highlight: false,
+  },
+  {
+    name: 'Paket Drop Ceiling (1 Trap)',
+    price: 'Rp 250.000 /m²',
+    desc: 'Model trap bertingkat 3D (1 trap) + rangka ganda + lis mewah + jalur lampu tersembunyi.',
+    highlight: true,
+  },
+  {
+    name: 'Paket Luxury Drop Ceiling',
+    price: 'Rp 350.000 /m²',
+    desc: 'Model luxury trap bertingkat + lis pigura Janur mewah + instalasi jalur lampu LED strip ambient.',
+    highlight: false,
+  },
+];
+---
+
+<Section id="paket-pemasangan" surface="default" labelledBy="packages-heading">
+  <Container>
+    <Stack gap={6}>
+      <div class="ga-flex-between">
+        <Stack gap={2}>
+          <Typography variant="eyebrow">Opsi Paket Terima Jadi</Typography>
+          <Typography as="h2" id="packages-heading" variant="h2">
+            Pilihan Model &amp; Paket Pemasangan Plafon PVC
+          </Typography>
+          <Typography variant="muted" measure>
+            Estimasi acuan untuk pemasangan terima jadi lengkap, dapat disimulasikan langsung sesuai ukuran ruangan Anda.
+          </Typography>
+        </Stack>
+        <Button href="/kalkulator/" variant="primary" size="md">
+          Hitung Biaya
+        </Button>
+      </div>
+
+      <Grid variant="bento">
+        {packages.map((pkg) => (
+          <BentoCard
+            variant={pkg.highlight ? 'highlight' : 'default'}
+            padding="lg"
+            desktopSpan={4}
+            tabletSpan={6}
+          >
+            <div class="pkg-bento-card">
+              <Stack gap={2}>
+                <Typography as="h3" variant="h3">
+                  {pkg.name}
+                </Typography>
+                <div class="pkg-bento-price">{pkg.price}</div>
+                <Typography variant="muted" class="ga-text-sm">
+                  {pkg.desc}
+                </Typography>
+              </Stack>
+              <div class="pkg-bento-actions">
+                <Button href="/kalkulator/" variant="secondary" size="sm" fullWidth>
+                  Hitung Biaya
+                </Button>
+              </div>
+            </div>
+          </BentoCard>
+        ))}
+      </Grid>
+    </Stack>
+  </Container>
+</Section>
+
+<style>
+  .pkg-bento-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    gap: 1.25rem;
+  }
+  .pkg-bento-price {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--color-accent, #b66d42);
+  }
+  .pkg-bento-actions {
+    margin-top: auto;
+  }
+</style>

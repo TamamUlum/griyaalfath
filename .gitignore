@@ -19,3 +19,17 @@ dist-astro/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+*.tmp
+*.bak
+
+# Tooling caches
+.wrangler/
+.vite/
+.cache/
+
+# Internal migration scripts & prompt/reference notes
+scripts/*.py
+PROMP.txt
+landingpage.txt
+Filosofi warna brand.txt
+Instruksi wajib

@@ -21,7 +21,7 @@ export default function SinglePostView({ post, onBack, onBackHome, onSelectPost 
       // Sinkronisasi Canonical Tag & OpenGraph URL ke /{slug}
       const canonicalEl = document.querySelector('link[rel="canonical"]');
       const originalCanonical = canonicalEl ? canonicalEl.getAttribute('href') : '';
-      const postUrl = `https://plafonpvcsolo.com/${post.slug}`;
+      const postUrl = `https://griyaalfath.com/${post.slug}`;
       if (canonicalEl) {
         canonicalEl.setAttribute('href', postUrl);
       }

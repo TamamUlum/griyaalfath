@@ -146,7 +146,7 @@ export default function MobileDrawer({
                     className="ga-drawer__sublink"
                     onClick={onClose}
                   >
-                    {category.isLiveRoute ? category.name : `${category.name} (Konsultasi)`}
+                    {category.name}
                   </a>
                 </li>
               ))}
@@ -156,11 +156,11 @@ export default function MobileDrawer({
 
         <div className="ga-drawer__footer">
           <a
-            href="/#konsultasi-whatsapp"
+            href="/kalkulator/"
             className="ga-btn ga-btn--primary ga-btn--full"
             onClick={onClose}
           >
-            Minta Penawaran Material
+            Minta Penawaran
           </a>
           <a
             href={SITE_CONFIG.whatsappHref}
@@ -168,7 +168,7 @@ export default function MobileDrawer({
             rel="noopener noreferrer"
             className="ga-btn ga-btn--whatsapp ga-btn--full"
           >
-            WhatsApp {SITE_CONFIG.whatsappDisplay}
+            Konsultasi Sekarang
           </a>
         </div>
       </div>

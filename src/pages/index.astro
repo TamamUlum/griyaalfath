@@ -1,75 +1,198 @@
 ---
-import '../styles/homepage.css';
+import { mapsReviews } from '../data/mapsReviews';
+import rawEmbeds from '../data/socialEmbeds.json';
 
-import CategoriesSection from '../components/home/CategoriesSection.astro';
-import ConsultationCtaSection from '../components/home/ConsultationCtaSection.astro';
-import FaqSection from '../components/home/FaqSection.astro';
-import HeroSection from '../components/home/HeroSection.astro';
-import InstallationSupportSection from '../components/home/InstallationSupportSection.astro';
-import SeriesHighlightSection from '../components/home/SeriesHighlightSection.astro';
-import ValueStripSection from '../components/home/ValueStripSection.astro';
-import VisualGallerySection from '../components/home/VisualGallerySection.astro';
-import { FAQ_ITEMS, HOMEPAGE_META } from '../data/homepageData';
-import { SITE_CONFIG } from '../data/siteConfig';
-import BaseLayout from '../layouts/BaseLayout.astro';
+const carouselReviews = mapsReviews.slice(0, 12);
+const firstReview = carouselReviews[0];
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_CONFIG.canonicalOrigin}/#organization`,
-      name: SITE_CONFIG.brandName,
-      description: SITE_CONFIG.businessTitle,
-      url: `${SITE_CONFIG.canonicalOrigin}/`,
-      logo: new URL(SITE_CONFIG.logo.src, SITE_CONFIG.canonicalOrigin).toString(),
-      telephone: `+${SITE_CONFIG.whatsappE164}`,
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_CONFIG.canonicalOrigin}/#website`,
-      url: `${SITE_CONFIG.canonicalOrigin}/`,
-      name: SITE_CONFIG.brandName,
-      inLanguage: 'id-ID',
-      publisher: {
-        '@id': `${SITE_CONFIG.canonicalOrigin}/#organization`,
-      },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${SITE_CONFIG.canonicalOrigin}/#faq`,
-      mainEntity: FAQ_ITEMS.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    },
-  ],
-};
+const allEmbeds = rawEmbeds as Array<{
+  platform: string;
+  url: string;
+  embedUrl: string;
+  title: string;
+  isVertical: boolean;
+}>;
+const homePortfolioEmbeds = [
+  ...allEmbeds.filter((e) => e.platform === 'youtube').slice(0, 3),
+  ...allEmbeds.filter((e) => e.platform === 'tiktok').slice(0, 3),
+];
 ---
-
-<BaseLayout
-  title={HOMEPAGE_META.title}
-  description={HOMEPAGE_META.description}
-  canonicalPath={HOMEPAGE_META.canonicalPath}
-  ogImage={HOMEPAGE_META.ogImage}
->
-  <script
-    slot="head"
-    type="application/ld+json"
-    is:inline
-    set:html={JSON.stringify(structuredData)}
-  />
-
-  <HeroSection />
-  <ValueStripSection />
-  <CategoriesSection />
-  <SeriesHighlightSection />
-  <InstallationSupportSection />
-  <VisualGallerySection />
-  <FaqSection />
-  <ConsultationCtaSection />
-</BaseLayout>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Griya Alfath | Supplier Plafon PVC & Material Interior Solo Raya</title>
+<meta name="description" content="Griya Alfath supplier dan distributor plafon PVC, wall panel WPC, wall moulding, gypsum, baja ringan, dan galvalum di Solo Raya. Konsultasi kebutuhan material dan opsi pemasangan via WhatsApp.">
+<meta name="theme-color" content="#101d35">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Griya Alfath — Material Plafon & Interior Solo Raya">
+<meta property="og:description" content="Pengadaan material plafon PVC dan interior untuk hunian maupun proyek. Konsultasi via WhatsApp.">
+<link rel="canonical" href="https://griyaalfath.com/">
+<meta property="og:url" content="https://griyaalfath.com/">
+<meta property="og:image" content="https://griyaalfath.com/assets/images/homepage/griya-alfath-gypsum-tentang-kami.webp">
+<link rel="icon" type="image/webp" href="/assets/images/logo/logo-griya-alfath.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style is:inline>
+:root{--navy:#101d35;--navy2:#182b49;--gold:#c7a66a;--gold2:#e4cc9b;--ink:#1c2636;--muted:#525f70;--paper:#f7f7f5;--white:#fff;--line:#e2e5ea;--radius:20px;--shadow:0 18px 50px rgba(16,29,53,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font-family:Poppins,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7}p{text-align:justify;text-justify:inter-word}img{max-width:100%;display:block}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.container{width:min(1160px,calc(100% - 40px));margin:auto}.section{padding:92px 0}.section.soft{background:var(--paper)}.eyebrow{display:inline-flex;gap:10px;align-items:center;color:#9c7b42;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}.eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}.section-head{max-width:700px;margin:0 auto 44px;text-align:center}.section-head .eyebrow:before{display:none}.section-head h2{font-size:clamp(1.8rem,3vw,2.65rem);line-height:1.25;color:var(--navy);margin:12px 0}.section-head p{color:var(--muted);margin:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:8px;font-weight:600;font-size:.9rem;transition:.25s;border:1px solid transparent}.btn.gold{background:var(--gold);color:var(--navy)}.btn.gold:hover{background:var(--gold2);transform:translateY(-2px)}.btn.outline{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}.btn.outline:hover{background:#fff;color:var(--navy)}.btn.navy{background:var(--navy);color:#fff}.btn.navy:hover{background:var(--navy2);transform:translateY(-2px)}
+/* Navigation */.navbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,29,53,.07)}.nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:800;letter-spacing:.4px}.brand-mark{width:42px;height:42px;border-radius:10px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:1.15rem}.brand small{display:block;font-size:.62rem;letter-spacing:1.5px;color:var(--muted);font-weight:500}.nav-links{display:flex;align-items:center;gap:24px;font-size:.82rem;font-weight:500}.nav-links a:not(.btn){transition:color .2s}.nav-links a:not(.btn):hover{color:#a17d40}.nav-links .btn{padding:10px 16px}.hamburger{display:none;background:none;border:0;color:var(--navy);font-size:1.4rem}
+/* Hero */.hero{min-height:650px;position:relative;display:flex;align-items:center;color:#fff;background:var(--navy);overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,18,34,.91) 0%,rgba(9,18,34,.76) 46%,rgba(9,18,34,.22) 100%),url('/assets/images/homepage/griya-alfath-hero-interior-plafon.webp');background-size:cover;background-position:center}
+/* fallback image overlay uses a valid Unsplash image */.hero:before{background-image:linear-gradient(90deg,rgba(9,18,34,.91) 0%,rgba(9,18,34,.72) 48%,rgba(9,18,34,.18) 100%),url('/assets/images/homepage/griya-alfath-hero-interior-plafon.webp')}.hero-content{position:relative;z-index:1;padding:82px 0;max-width:750px}.hero .eyebrow{color:var(--gold2)}.hero h1{font-size:clamp(2.25rem,5.1vw,4.25rem);line-height:1.16;letter-spacing:-1.5px;margin:20px 0}.hero h1 span{color:var(--gold2)}.hero p{max-width:600px;color:rgba(255,255,255,.8);font-size:1rem}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 42px}.stats{display:flex;flex-wrap:wrap;gap:28px}.stat{border-left:2px solid var(--gold);padding-left:14px}.stat strong{display:block;font-size:1.35rem;color:#fff}.stat span{font-size:.75rem;color:rgba(255,255,255,.7)}
+/* Cards */.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.benefit{padding:28px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.28s}.benefit:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#d9c49b}.iconbox{width:48px;height:48px;border-radius:12px;background:#f5efe3;color:#a17d40;display:grid;place-items:center;font-size:1.2rem;margin-bottom:18px}.benefit h3{margin:0 0 8px;color:var(--navy);font-size:1rem}.benefit p{margin:0;color:var(--muted);font-size:.83rem}
+/* product */.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.28s}.product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.product-img{height:210px;overflow:hidden;position:relative;background:#e9e7e1}.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.product:hover .product-img img{transform:scale(1.06)}.product-tag{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);color:var(--navy);font-size:.68rem;font-weight:700;padding:5px 10px;border-radius:20px}.product-body{padding:20px}.product-body h3{font-size:1rem;margin:0 0 8px;color:var(--navy)}.product-body p{font-size:.8rem;color:var(--muted);min-height:56px;margin:0 0 16px}.product-body .btn{width:100%;font-size:.8rem;padding:11px}
+/* project video portfolio */.video-portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.video-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(16,29,53,.05)}.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0f172a}.video-frame.is-vertical{aspect-ratio:9/14}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-between}.video-plat{display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:999px;background:#f0e6d3;color:#101d35;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.video-body h3{margin:0;font-size:.95rem;line-height:1.4;color:var(--navy)}.video-link{font-size:.8rem;font-weight:700;color:#8c6635;text-decoration:none}.video-link:hover{text-decoration:underline}@media(max-width:980px){.video-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.video-portfolio-grid{grid-template-columns:1fr}}
+/* about */.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}.about-image{position:relative}.about-image img{height:500px;width:100%;object-fit:cover;border-radius:18px}.image-note{position:absolute;bottom:22px;left:-20px;background:var(--navy);color:#fff;padding:18px 22px;border-radius:12px;box-shadow:var(--shadow)}.image-note strong{display:block;color:var(--gold2);font-size:1.2rem}.image-note span{font-size:.72rem}.about-copy h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.25;color:var(--navy);margin:14px 0}.about-copy p{color:var(--muted);font-size:.9rem}.check-list{list-style:none;padding:0;margin:24px 0;display:grid;gap:12px}.check-list li{display:flex;gap:12px;font-size:.87rem;font-weight:500}.check-list i{color:#b18d4e;margin-top:5px}
+/* steps */.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}.step{text-align:center;padding:25px 18px}.step-number{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#a17d40;font-size:1.1rem;font-weight:700;margin:0 auto 18px;background:white}.step h3{font-size:.95rem;color:var(--navy);margin:0 0 8px}.step p{font-size:.78rem;color:var(--muted);margin:0}
+/* testimonials */.testimonial-wrap{max-width:760px;margin:auto;position:relative}.testimonial{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 64px;text-align:center;box-shadow:0 8px 30px rgba(16,29,53,.04)}.testimonial-inner{transition:opacity .35s ease,transform .35s ease}.testimonial-inner.is-swiping{opacity:.45;transform:translateX(-10px)}.avatar{width:64px;height:64px;border-radius:50%;background:#f0e6d3;color:#101d35;display:grid;place-items:center;margin:0 auto 12px;font-size:1.3rem;overflow:hidden;border:2px solid #e4cc9b}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.stars{color:#b47b1c;letter-spacing:3px;font-size:.95rem}.testimonial blockquote{margin:16px 0;color:#27313a;font-size:.95rem}.testimonial strong{color:var(--navy)}.testimonial small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}.testimonial-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:50%;color:var(--navy);display:grid;place-items:center;transition:.2s;z-index:2}.testimonial-arrow:hover{background:var(--navy);color:#fff;border-color:var(--navy)}.testimonial-arrow--prev{left:14px}.testimonial-arrow--next{right:14px}.slider-dots{display:flex;justify-content:center;gap:6px;align-items:center;margin-top:16px}.slider-dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;border:0;padding:0;cursor:pointer;transition:.2s}.slider-dot.active{width:20px;border-radius:999px;background:var(--navy)}@media(max-width:600px){.testimonial{padding:28px 48px}.testimonial-arrow{width:34px;height:34px;font-size:.85rem}.testimonial-arrow--prev{left:8px}.testimonial-arrow--next{right:8px}}
+/* FAQ */.faq-list{max-width:850px;margin:auto;display:grid;gap:12px}.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.faq-question{width:100%;padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;text-align:left;font-weight:600;color:var(--navy);font-size:.9rem}.faq-question i{color:#a17d40;transition:transform .25s}.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}.faq-answer p{margin:0;padding:0 22px 20px;color:var(--muted);font-size:.84rem}.faq-item.active .faq-answer{max-height:220px}.faq-item.active .faq-question i{transform:rotate(45deg)}
+/* CTA/footer */.cta{background:linear-gradient(120deg,#101d35,#1c3456);color:#fff;padding:72px 0;position:relative;overflow:hidden}.cta:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(199,166,106,.2);border-radius:50%;right:-100px;top:-130px;box-shadow:0 0 0 45px rgba(199,166,106,.04),0 0 0 90px rgba(199,166,106,.03)}.cta-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:35px}.cta h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.25;margin:0 0 12px}.cta p{color:rgba(255,255,255,.72);max-width:650px;margin:0}.footer{background:#0b1425;color:#fff;padding:60px 0 22px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:35px}.footer .brand{color:#fff}.footer p,.footer li,.footer a:not(.brand){font-size:.78rem;color:#cbd5e1}.footer h4{margin:0 0 18px;color:var(--gold2);font-size:.88rem}.footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}.footer a:hover{color:#fff!important}.contact-line{display:flex;gap:10px;margin:10px 0;color:#e2e8f0;font-size:.78rem}.contact-line i{color:var(--gold2);margin-top:4px}.copyright{border-top:1px solid rgba(255,255,255,.16);margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:#cbd5e1;font-size:.72rem}
+/* floating and modal */.wa-float{position:fixed;right:22px;bottom:22px;z-index:900;width:58px;height:58px;border-radius:50%;background:#20bd67;color:#fff;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 8px 24px rgba(32,189,103,.35);transition:.2s}.wa-float:hover{transform:translateY(-4px)}.back-top{position:fixed;right:26px;bottom:92px;z-index:850;width:42px;height:42px;border:0;border-radius:10px;background:var(--navy);color:#fff;opacity:0;pointer-events:none;transition:.2s}.back-top.show{opacity:1;pointer-events:auto}.lightbox{position:fixed;inset:0;background:rgba(5,10,20,.92);z-index:1200;display:none;align-items:center;justify-content:center;padding:30px}.lightbox.open{display:flex}.lightbox img{max-width:min(100%,1100px);max-height:85vh;object-fit:contain;border-radius:8px}.lightbox-close{position:absolute;right:25px;top:20px;color:white;background:none;border:0;font-size:2rem}.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:980px){.nav-links{gap:14px}.nav-links a{font-size:.75rem}.nav-links .btn{padding:9px 12px}.about-grid{gap:30px}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.section{padding:68px 0}.nav-inner{height:70px}.hamburger{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 22px rgba(0,0,0,.07);flex-direction:column;align-items:stretch;gap:4px}.nav-links.open{display:flex}.nav-links a:not(.btn){padding:10px 12px}.nav-links .btn{margin-top:8px}.hero{min-height:590px}.hero-content{padding:65px 0}.hero h1{letter-spacing:-.7px}.stats{gap:18px}.stat strong{font-size:1.1rem}.stat span{font-size:.68rem}.benefits{grid-template-columns:repeat(2,1fr);gap:12px}.benefit{padding:20px}.product-grid{grid-template-columns:repeat(2,1fr);gap:12px}.product-img{height:155px}.product-body{padding:15px}.product-body p{min-height:78px;font-size:.75rem}.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.gallery-item:nth-child(1){grid-row:span 1}.about-grid{grid-template-columns:1fr}.about-image img{height:350px}.image-note{left:12px}.steps{grid-template-columns:repeat(2,1fr)}.cta-inner{flex-direction:column;align-items:flex-start}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.copyright{flex-direction:column}}
+@media(max-width:430px){.container{width:min(100% - 28px,1160px)}.hero-actions .btn{width:100%}.benefits{grid-template-columns:1fr 1fr}.benefit p{font-size:.76rem}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-img{height:130px}.product-body h3{font-size:.88rem}.product-body p{min-height:92px}.gallery{grid-auto-rows:140px}.steps{gap:8px}.step{padding:18px 8px}.footer-grid{grid-template-columns:1fr}.testimonial{padding:25px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="navbar">
+ <div class="container nav-inner">
+  <a class="brand" href="#home" aria-label="Griya Alfath Beranda"><img src="/assets/images/logo/logo-griya-alfath.webp" alt="Logo Griya Alfath" width="42" height="42" style="border-radius:10px;object-fit:cover;flex-shrink:0"><span>GRIYA ALFATH<small>MATERIAL PLAFON & INTERIOR</small></span></a>
+  <button class="hamburger" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+   <a href="#home">Home</a><a href="#keunggulan">Keunggulan</a><a href="#produk">Produk</a><a href="#portfolio">Portfolio</a><a href="#tentang">Tentang Kami</a><a href="#faq">FAQ</a><a href="/blog/">Artikel &amp; Panduan</a><a class="btn gold" href="#" data-wa="Halo Griya Alfath, saya ingin konsultasi kebutuhan plafon PVC dan material interior."><i class="fa-brands fa-whatsapp"></i> Konsultasi</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="home"><div class="container"><div class="hero-content">
+ <span class="eyebrow">Supplier & Distributor · Solo Raya</span>
+ <h1>Transformasi Hunian Anda dengan <span>Plafon PVC</span> Modern & Elegan</h1>
+ <p>Hadirkan suasana rumah yang lebih mewah, nyaman, dan estetik dengan pilihan plafon PVC serta material interior berkualitas. Pengadaan untuk kebutuhan retail maupun proyek, dengan opsi dukungan pemasangan.</p>
+ <div class="hero-actions"><a class="btn gold" href="#" data-wa="Halo Griya Alfath, saya ingin konsultasi gratis terkait plafon PVC."><i class="fa-brands fa-whatsapp"></i> Konsultasi Gratis</a><a class="btn outline" href="#produk">Lihat Katalog <i class="fa-solid fa-arrow-right"></i></a></div>
+ <div class="stats"><div class="stat"><strong>Retail & B2B</strong><span>Pengadaan eceran dan proyek</span></div><div class="stat"><strong>8 Kategori</strong><span>Material plafon, dinding & rangka</span></div><div class="stat"><strong>Solo Raya</strong><span>Delanggu · Kartasura · Wonogiri</span></div></div>
+ </div></div></section>
+<section class="section" id="keunggulan"><div class="container"><div class="section-head reveal"><span class="eyebrow">Mengapa Griya Alfath</span><h2>Keunggulan Pengadaan Material di Griya Alfath</h2><p>Material dan dukungan yang membantu kebutuhan renovasi rumah serta pengadaan proyek lebih terarah.</p></div>
+<div class="benefits">
+ <article class="benefit reveal"><div class="iconbox"><i class="fa-solid fa-house-chimney"></i></div><h3>Pengadaan Hunian & Proyek</h3><p>Pembelian material per lembar atau volume untuk pemilik rumah, tukang, dan kontraktor interior.</p></article>
+ <article class="benefit reveal"><div class="iconbox"><i class="fa-solid fa-layer-group"></i></div><h3>Kategori Material Lengkap</h3><p>Plafon PVC, aksesoris, wall panel, moulding, WPC, gypsum, baja ringan, hingga galvalum.</p></article>
+ <article class="benefit reveal"><div class="iconbox"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3>Opsi Jasa Pemasangan</h3><p>Material lepas maupun dukungan pengerjaan pemasangan sesuai lingkup dan kebutuhan.</p></article>
+ <article class="benefit reveal"><div class="iconbox"><i class="fa-solid fa-droplet"></i></div><h3>Tahan Lembap</h3><p>Panel PVC cocok untuk kondisi interior yang membutuhkan material tahan lembap.</p></article>
+ <article class="benefit reveal"><div class="iconbox"><i class="fa-solid fa-palette"></i></div><h3>Ragam Motif & Finishing</h3><p>Referensi motif polos, serat kayu, marmer, laminate, dan aksen modern.</p></article>
+ <article class="benefit reveal"><div class="iconbox"><i class="fa-solid fa-truck-fast"></i></div><h3>Jaringan Toko Solo Raya</h3><p>Didukung toko offline di Delanggu (Klaten), Kartasura (Sukoharjo), dan Bulusulur (Wonogiri).</p></article>
+</div></div></section>
+<section class="section soft" id="produk"><div class="container"><div class="section-head reveal"><span class="eyebrow">Katalog Material</span><h2>Temukan Material yang Tepat untuk Ruang Anda</h2><p>Harga, spesifikasi, dan ketersediaan produk dikonfirmasi langsung oleh tim Griya Alfath.</p></div>
+<div class="product-grid">
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-hero-interior-plafon.webp" alt="Interior ruang dengan plafon dan finishing modern"><span class="product-tag">Material Plafon</span></div><div class="product-body"><h3>Plafon PVC</h3><p>Panel berongga dengan pilihan motif polos, kayu, marmer, dan laminate.</p><a class="btn navy" href="#" data-product="Plafon PVC">Tanya Harga <i class="fa-brands fa-whatsapp"></i></a></div></article>
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-aksesoris-wall-panel.webp" alt="Detail interior dekoratif untuk inspirasi aksesoris plafon"><span class="product-tag">Komponen</span></div><div class="product-body"><h3>Aksesoris Plafon</h3><p>Lis sambung, ornamen dudukan lampu, wire mesh, dan baut pengikat.</p><a class="btn navy" href="#" data-product="Aksesoris Plafon">Tanya Harga <i class="fa-brands fa-whatsapp"></i></a></div></article>
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-aksesoris-wall-panel.webp" alt="Inspirasi panel dekorasi dinding interior"><span class="product-tag">Wall Decor</span></div><div class="product-body"><h3>Wall Panel</h3><p>Pelapis dinding interior termasuk wallboard dan JANUR Wallpanel.</p><a class="btn navy" href="#" data-product="Wall Panel">Tanya Harga <i class="fa-brands fa-whatsapp"></i></a></div></article>
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-wall-moulding-interior.webp" alt="Interior rumah dengan aksen profil dinding"><span class="product-tag">Profil Interior</span></div><div class="product-body"><h3>Wall Moulding</h3><p>Profil lis pigura dan lis siku dinding dengan pilihan lebar 3–12 cm.</p><a class="btn navy" href="#" data-product="Wall Moulding">Tanya Harga <i class="fa-brands fa-whatsapp"></i></a></div></article>
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-wpc-panel-kayu.webp" alt="Interior dengan panel bernuansa kayu"><span class="product-tag">Wood Composite</span></div><div class="product-body"><h3>WPC</h3><p>Panel dinding fluted JANUR J-Series, GS15, dan plint dinding.</p><a class="btn navy" href="#" data-product="WPC">Tanya Harga <i class="fa-brands fa-whatsapp"></i></a></div></article>
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-gypsum-tentang-kami.webp" alt="Ruang interior rapi sebagai referensi material gypsum"><span class="product-tag">Konsultasi</span></div><div class="product-body"><h3>Gypsum</h3><p>Kategori dalam kurasi SKU; tanyakan ketersediaan dan kebutuhan kepada tim.</p><a class="btn navy" href="#" data-product="Gypsum">Tanya Produk <i class="fa-brands fa-whatsapp"></i></a></div></article>
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-baja-ringan-hunian.webp" alt="Bangunan hunian sebagai konteks kebutuhan baja ringan"><span class="product-tag">Struktur</span></div><div class="product-body"><h3>Baja Ringan</h3><p>Kanal C75/C80, reng, sistem PEB Kencana, dan kisi hollow.</p><a class="btn navy" href="#" data-product="Baja Ringan">Tanya Harga <i class="fa-brands fa-whatsapp"></i></a></div></article>
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-atap-galvalum-modern.webp" alt="Hunian dengan konstruksi atap modern"><span class="product-tag">Atap</span></div><div class="product-body"><h3>Galvalum</h3><p>Ecoclip, Ecosnap Zinium, genteng metal, dan genteng rocky Kencana.</p><a class="btn navy" href="#" data-product="Galvalum">Tanya Harga <i class="fa-brands fa-whatsapp"></i></a></div></article>
+ <article class="product reveal"><div class="product-img"><img loading="lazy" src="/assets/images/homepage/griya-alfath-paket-pemasangan-plafon.webp" alt="Inspirasi ruang kontemporer untuk paket pemasangan plafon"><span class="product-tag">Opsi Terpasang</span></div><div class="product-body"><h3>Paket Pemasangan</h3><p>Flat minimalis, drop ceiling 1 trap, dan luxury drop ceiling.</p><a class="btn navy" href="#" data-product="Paket Pemasangan Plafon PVC">Tanya Paket <i class="fa-brands fa-whatsapp"></i></a></div></article>
+</div></div></section>
+<section class="section" id="portfolio"><div class="container"><div class="section-head reveal"><span class="eyebrow">Inspirasi &amp; Dokumentasi</span><h2>Dokumentasi Video Resmi Griya Alfath</h2><p>Cuplikan aktivitas gudang, pengiriman material, dan hasil pemasangan nyata dari kanal sosial media resmi Griya Alfath.</p></div>
+<div class="video-portfolio-grid">
+{homePortfolioEmbeds.map((item) => (
+  <article class="video-card reveal">
+    <div class:list={['video-frame', item.isVertical && 'is-vertical']}>
+      <iframe
+        src={item.embedUrl}
+        title={item.title}
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+    <div class="video-body">
+      <span class="video-plat">{item.platform}</span>
+      <h3>{item.title}</h3>
+      <a href={item.url} target="_blank" rel="noopener noreferrer" class="video-link">Lihat Postingan &rarr;</a>
+    </div>
+  </article>
+))}
+</div></div></section>
+<section class="section soft" id="tentang"><div class="container about-grid"><div class="about-image reveal"><img loading="lazy" src="/assets/images/homepage/griya-alfath-gypsum-tentang-kami.webp" alt="Referensi interior rumah modern dengan finishing plafon"><div class="image-note"><strong>Solo Raya</strong><span>Delanggu · Kartasura · Wonogiri</span></div></div><div class="about-copy reveal"><span class="eyebrow">Tentang Griya Alfath</span><h2>Partner Terbaik untuk Kebutuhan Plafon PVC & Material Interior Anda</h2><p>Griya Alfath merupakan supplier dan distributor plafon PVC, wall panel WPC, wall moulding, gypsum, baja ringan, serta galvalum di Solo Raya. Kami melayani pemilik rumah, tukang, dan kontraktor untuk kebutuhan eceran maupun pengadaan proyek.</p><p>Selain pengadaan material, tersedia opsi dukungan jasa pemasangan sesuai kebutuhan dan lingkup pekerjaan.</p><ul class="check-list"><li><i class="fa-solid fa-check-circle"></i> Pilihan material dan seri katalog yang beragam</li><li><i class="fa-solid fa-check-circle"></i> Pengadaan eceran maupun volume proyek</li><li><i class="fa-solid fa-check-circle"></i> Harga dan stok dikonfirmasi secara langsung</li><li><i class="fa-solid fa-check-circle"></i> Dukungan konsultasi serta opsi pemasangan</li><li><i class="fa-solid fa-check-circle"></i> Jaringan operasional Delanggu, Kartasura, Wonogiri</li></ul><a class="btn navy" href="#" data-wa="Halo Griya Alfath, saya ingin berdiskusi tentang kebutuhan material interior.">Hubungi Tim Kami <i class="fa-brands fa-whatsapp"></i></a></div></div></section>
+<section class="section" id="pemesanan"><div class="container"><div class="section-head reveal"><span class="eyebrow">Alur Pemesanan</span><h2>Cara Kerja Pemesanan di Griya Alfath</h2><p>Alur pengadaan yang jelas dari pemilihan motif sampai material diterima atau pemasangan dilakukan.</p></div><div class="steps">
+<div class="step reveal"><div class="step-number">01</div><h3>Hubungi Kami</h3><p>Kirim ukuran ruang, kebutuhan material, atau volume proyek via WhatsApp.</p></div>
+<div class="step reveal"><div class="step-number">02</div><h3>Konsultasi & Pilih Motif</h3><p>Diskusikan jenis panel, motif, komponen, dan kebutuhan rangka.</p></div>
+<div class="step reveal"><div class="step-number">03</div><h3>Dapatkan Penawaran</h3><p>Tim membantu konfirmasi harga, ketersediaan, dan estimasi sesuai kebutuhan.</p></div>
+<div class="step reveal"><div class="step-number">04</div><h3>Pengiriman / Pemasangan</h3><p>Material disiapkan untuk pengiriman; opsi aplikator tersedia bila diperlukan.</p></div>
+</div></div></section>
+<section class="section soft" id="testimoni"><div class="container"><div class="section-head reveal"><span class="eyebrow">Ulasan Pelanggan</span><h2>Kepercayaan Pelanggan &amp; Aplikator</h2><p>Pengalaman nyata pelanggan rumah tangga, aplikator, dan kontraktor yang berbelanja material maupun menggunakan jasa pemasangan Griya Alfath.</p></div><div class="testimonial-wrap reveal" id="testimonialWrap"><div class="testimonial"><button type="button" class="testimonial-arrow testimonial-arrow--prev" id="prevTestimonial" aria-label="Testimoni sebelumnya"><i class="fa-solid fa-arrow-left"></i></button><div class="testimonial-inner" id="testimonial"><div class="avatar"><img src={firstReview.photo} alt={`Foto ${firstReview.name}`} width="64" height="64" loading="lazy" referrerpolicy="no-referrer"></div><div class="stars" aria-label={`Rating ${firstReview.rating} dari 5 bintang`}>{'★'.repeat(firstReview.rating)}</div><blockquote>“{firstReview.text}”</blockquote><strong>{firstReview.name}</strong><small>Ulasan Pelanggan</small></div><button type="button" class="testimonial-arrow testimonial-arrow--next" id="nextTestimonial" aria-label="Testimoni berikutnya"><i class="fa-solid fa-arrow-right"></i></button></div><div class="slider-dots" id="testimonialDots" aria-label="Indikator ulasan"></div></div></div><script type="application/json" id="reviewsData" set:html={JSON.stringify(carouselReviews)} /></section>
+<section class="section" id="faq"><div class="container"><div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Pertanyaan Umum</h2><p>Informasi awal untuk membantu Anda memulai konsultasi.</p></div><div class="faq-list">
+<div class="faq-item reveal"><button class="faq-question">Berapa harga plafon PVC per meter? <i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Harga material mengikuti motif, seri, spesifikasi, dan volume. Untuk paket pemasangan terima jadi tersedia pilihan Flat Minimalis Rp185.000/m², Drop Ceiling 1 Trap Rp250.000/m², dan Luxury Drop Ceiling Rp350.000/m². Hubungi tim kami untuk penawaran terbaru.</p></div></div>
+<div class="faq-item reveal"><button class="faq-question">Apakah tersedia jasa pemasangan? <i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Tersedia opsi dukungan jasa pemasangan sebagai layanan pelengkap distribusi material, sesuai kebutuhan dan lingkup proyek.</p></div></div>
+<div class="faq-item reveal"><button class="faq-question">Apakah plafon PVC tahan air? <i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Panel PVC memiliki karakter tahan air dan tahan lembap. Namun sumber rembesan dari atap tetap perlu diperbaiki agar kondisi bangunan terjaga.</p></div></div>
+<div class="faq-item reveal"><button class="faq-question">Berapa lama waktu pemasangan? <i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Durasi bergantung pada luas ruangan, model plafon, kondisi rangka, dan kompleksitas pekerjaan. Kirim detail lokasi dan ukuran untuk konsultasi estimasi.</p></div></div>
+<div class="faq-item reveal"><button class="faq-question">Apakah bisa survei lokasi? <i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Survei dapat dikonsultasikan untuk area layanan Solo Raya. Jadwal dan cakupan lokasi dikonfirmasi oleh tim.</p></div></div>
+<div class="faq-item reveal"><button class="faq-question">Apakah tersedia banyak pilihan motif? <i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Tersedia referensi motif polos, serat kayu, marmer, laminate, serta aksen modern. Ketersediaan motif dan SKU aktual perlu dikonfirmasi.</p></div></div>
+</div></div></section>
+<section class="cta" id="konsultasi-whatsapp"><div class="container cta-inner"><div><span class="eyebrow">Konsultasi &amp; Penawaran</span><h2>Siap Membuat Rumah Anda Lebih Mewah?</h2><p>Konsultasikan kebutuhan plafon PVC dan material interior Anda. Kirim ukuran ruang, kode motif, atau volume proyek untuk mendapatkan informasi penawaran.</p></div><a class="btn gold" href="#" data-wa="Halo Griya Alfath, saya ingin konsultasi dan meminta penawaran kebutuhan plafon PVC/material interior."><i class="fa-brands fa-whatsapp"></i> Konsultasi Sekarang</a></div></section>
+</main>
+<footer class="footer"><div class="container"><div class="footer-grid">
+<div><a class="brand" href="#home"><img src="/assets/images/logo/logo-griya-alfath.webp" alt="Logo Griya Alfath" width="42" height="42" style="border-radius:10px;object-fit:cover;flex-shrink:0"><span>GRIYA ALFATH<small>MATERIAL PLAFON & INTERIOR</small></span></a><p>Supplier & distributor material plafon dan interior untuk hunian maupun proyek konstruksi di area Solo Raya dan sekitarnya. Layanan pemasangan tersedia sebagai dukungan pelengkap.</p>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+  <a href="https://www.instagram.com/griyaalfath_plafonpvc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Griya Alfath" style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg></a>
+  <a href="https://www.tiktok.com/@griyaalfath" target="_blank" rel="noopener noreferrer" aria-label="TikTok Griya Alfath" style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+  <a href="https://www.facebook.com/griyaalfathplafonpvc/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Griya Alfath" style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"/></svg></a>
+  <a href="https://www.youtube.com/@griyaalfath" target="_blank" rel="noopener noreferrer" aria-label="YouTube Griya Alfath" style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg></a>
+</div></div>
+<div><h4>Kategori Material</h4><ul><li><a href="#produk">Plafon PVC</a></li><li><a href="#produk">Aksesoris Plafon</a></li><li><a href="#produk">Wall Panel & WPC</a></li><li><a href="#produk">Wall Moulding</a></li><li><a href="#produk">Gypsum</a></li><li><a href="#produk">Baja Ringan & Galvalum</a></li></ul></div>
+<div><h4>Navigasi</h4><ul><li><a href="#keunggulan">Keunggulan</a></li><li><a href="#portfolio">Galeri Referensi</a></li><li><a href="#tentang">Tentang Kami</a></li><li><a href="#pemesanan">Cara Pemesanan</a></li><li><a href="#faq">FAQ</a></li><li><a href="/blog/">Artikel &amp; Panduan</a></li></ul></div>
+<div><h4>Operasional & Konsultasi</h4><div class="contact-line"><i class="fa-solid fa-location-dot"></i><span>Jl. Mondokaki No. 330, Karang, Delanggu, Klaten, Jawa Tengah</span></div><div class="contact-line"><i class="fa-brands fa-whatsapp"></i><span>Mas Otello: 0821-5724-9454<br>Mbak Evita: 0821-3451-6288</span></div><div class="contact-line"><i class="fa-solid fa-map-location-dot"></i><span>Cabang Kartasura & Bulusulur, Wonogiri</span></div><a href="#" data-wa="Halo Griya Alfath, saya ingin konsultasi." class="btn gold" style="margin-top:10px">Hubungi Kami</a></div>
+</div><div class="copyright"><span>© <span id="year">2026</span> Griya Alfath — Supplier & Distributor Material Plafon dan Interior.</span><span>Domain resmi: griyaalfath.com</span></div></div></footer>
+<a href="#" class="wa-float" data-wa="Halo Griya Alfath, saya ingin konsultasi kebutuhan material." aria-label="Chat WhatsApp Griya Alfath"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.04.89 2.19.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.74-.86.94-1.16.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg></a><button class="back-top" id="backTop" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan gambar galeri"><button class="lightbox-close" id="lightboxClose" aria-label="Tutup lightbox">&times;</button><img id="lightboxImage" src="" alt=""></div>
+<script is:inline>
+/* Konfigurasi utama: ubah nomor ini sekali untuk semua CTA WhatsApp. */
+const WHATSAPP_NUMBER = "6282157249454";
+const whatsappURL = message => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+document.querySelectorAll("[data-wa]").forEach(el=>{el.href=whatsappURL(el.dataset.wa);el.target="_blank";el.rel="noopener noreferrer"});
+document.querySelectorAll("[data-product]").forEach(el=>{el.href=whatsappURL(`Halo Griya Alfath, saya ingin menanyakan harga dan ketersediaan produk: ${el.dataset.product}.`);el.target="_blank";el.rel="noopener noreferrer"});
+// Mobile navigation toggle + close on selection
+const hamburger=document.getElementById("hamburger"),navLinks=document.getElementById("navLinks");
+hamburger.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");hamburger.setAttribute("aria-expanded",open);hamburger.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>'});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");hamburger.setAttribute("aria-expanded","false");hamburger.innerHTML='<i class="fa-solid fa-bars"></i>'}));
+// FAQ accordion: single item open at a time
+document.querySelectorAll(".faq-question").forEach(btn=>btn.addEventListener("click",()=>{const item=btn.closest(".faq-item");document.querySelectorAll(".faq-item").forEach(other=>{if(other!==item)other.classList.remove("active")});item.classList.toggle("active")}));
+// Testimonial carousel with profile photo, internal arrows, and auto-swipe (no contrib link or time label)
+const testimonials=JSON.parse(document.getElementById("reviewsData")?.textContent||"[]");
+let testimonialIndex=0;let autoSwipeTimer=null;let touchStartX=0;
+const testimonialWrap=document.getElementById("testimonialWrap");
+const testimonialBox=document.getElementById("testimonial");
+const testimonialDots=document.getElementById("testimonialDots");
+function escHtml(str){return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function renderDots(){if(!testimonialDots)return;testimonialDots.innerHTML=testimonials.map((_,i)=>`<button type="button" class="slider-dot${i===testimonialIndex?" active":""}" aria-label="Lihat ulasan ${i+1}" data-dot="${i}"></button>`).join("");testimonialDots.querySelectorAll("[data-dot]").forEach(btn=>btn.addEventListener("click",()=>{testimonialIndex=Number(btn.dataset.dot);renderTestimonial();restartAutoSwipe()}))}
+function renderTestimonial(){if(!testimonials.length||!testimonialBox)return;const t=testimonials[testimonialIndex];testimonialBox.classList.add("is-swiping");setTimeout(()=>{const stars="★".repeat(t.rating||5);const avatarHtml=t.photo?`<img src="${escHtml(t.photo)}" alt="Foto ${escHtml(t.name)}" width="64" height="64" loading="lazy" referrerpolicy="no-referrer">`:`<span>${escHtml((t.name||"GA").slice(0,2).toUpperCase())}</span>`;testimonialBox.innerHTML=`<div class="avatar">${avatarHtml}</div><div class="stars" aria-label="Rating ${t.rating||5} dari 5 bintang">${stars}</div><blockquote>“${escHtml(t.text)}”</blockquote><strong>${escHtml(t.name)}</strong><small>Ulasan Pelanggan</small>`;testimonialBox.classList.remove("is-swiping");renderDots()},180)}
+function nextReview(){if(!testimonials.length)return;testimonialIndex=(testimonialIndex+1)%testimonials.length;renderTestimonial()}
+function prevReview(){if(!testimonials.length)return;testimonialIndex=(testimonialIndex-1+testimonials.length)%testimonials.length;renderTestimonial()}
+function startAutoSwipe(){if(autoSwipeTimer||testimonials.length<2)return;autoSwipeTimer=setInterval(nextReview,5000)}
+function stopAutoSwipe(){if(autoSwipeTimer){clearInterval(autoSwipeTimer);autoSwipeTimer=null}}
+function restartAutoSwipe(){stopAutoSwipe();startAutoSwipe()}
+document.getElementById("prevTestimonial")?.addEventListener("click",()=>{prevReview();restartAutoSwipe()});
+document.getElementById("nextTestimonial")?.addEventListener("click",()=>{nextReview();restartAutoSwipe()});
+testimonialWrap?.addEventListener("mouseenter",stopAutoSwipe);
+testimonialWrap?.addEventListener("mouseleave",startAutoSwipe);
+testimonialWrap?.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].screenX;stopAutoSwipe()},{passive:true});
+testimonialWrap?.addEventListener("touchend",e=>{const diff=e.changedTouches[0].screenX-touchStartX;if(Math.abs(diff)>40){diff<0?nextReview():prevReview()}startAutoSwipe()},{passive:true});
+renderDots();
+startAutoSwipe();
+// Portfolio lightbox
+const lightbox=document.getElementById("lightbox"),lightboxImage=document.getElementById("lightboxImage");
+document.querySelectorAll("[data-lightbox]").forEach(item=>item.addEventListener("click",()=>{const img=item.querySelector("img");lightboxImage.src=img.src;lightboxImage.alt=img.alt;lightbox.classList.add("open");document.body.style.overflow="hidden"}));
+function closeLightbox(){lightbox.classList.remove("open");document.body.style.overflow="";lightboxImage.src=""}
+document.getElementById("lightboxClose").addEventListener("click",closeLightbox);lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});
+// Scroll reveal; fallback visible if observer unsupported
+if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el))}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+// Back to top + year
+const backTop=document.getElementById("backTop");window.addEventListener("scroll",()=>backTop.classList.toggle("show",window.scrollY>450),{passive:true});backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

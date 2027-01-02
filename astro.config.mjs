@@ -11,9 +11,27 @@ function syncDistAstroSitemap() {
       'astro:build:done': ({ dir, pages }) => {
         const outDir = fileURLToPath(dir);
         const siteOrigin = 'https://griyaalfath.com';
+
+        const legacyPath = path.resolve(process.cwd(), 'src/data/legacy-redirects.ts');
+        let legacySet = new Set();
+        if (fs.existsSync(legacyPath)) {
+          const raw = fs.readFileSync(legacyPath, 'utf8');
+          const m = raw.match(/=\s*(\{[\s\S]*\});\s*$/);
+          if (m) {
+            legacySet = new Set(Object.keys(JSON.parse(m[1])).map((s) => `/${s}/`));
+          }
+        }
+
         const urls = pages
-          .map((p) => (p.pathname ? `/${p.pathname.replace(/^\/+/, '')}` : '/'))
-          .filter((route) => !route.includes('gypsum'))
+          .map((p) => {
+            const r = p.pathname ? `/${p.pathname.replace(/^\/+|\/+$/g, '')}/` : '/';
+            return r === '//' ? '/' : r;
+          })
+          .filter((route) => !route.includes('gypsum') && !legacySet.has(route));
+
+        const uniqueUrls = Array.from(new Set(urls));
+        const mainUrls = uniqueUrls
+          .filter((route) => !route.startsWith('/blog/') || route === '/blog/')
           .sort((a, b) => {
             if (a === '/') return -1;
             if (b === '/') return 1;
@@ -21,14 +39,16 @@ function syncDistAstroSitemap() {
             if (b === '/produk/') return 1;
             return a.localeCompare(b);
           });
+        const articleUrls = uniqueUrls
+          .filter((route) => route.startsWith('/blog/') && route !== '/blog/')
+          .sort();
 
-        const uniqueUrls = Array.from(new Set(urls));
-        const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+        const renderXml = (routes, defaultPriority) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${uniqueUrls
+${routes
   .map((route) => {
     const loc = new URL(route, siteOrigin).toString();
-    const priority = route === '/' ? '1.0' : route === '/produk/' ? '0.9' : '0.8';
+    const priority = route === '/' ? '1.0' : route === '/produk/' ? '0.9' : defaultPriority;
     return `  <url>
     <loc>${loc}</loc>
     <changefreq>weekly</changefreq>
@@ -43,9 +63,11 @@ ${uniqueUrls
 Allow: /
 
 Sitemap: ${siteOrigin}/sitemap.xml
+Sitemap: ${siteOrigin}/sitemap-articles.xml
 `;
 
-        fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf8');
+        fs.writeFileSync(path.join(outDir, 'sitemap.xml'), renderXml(mainUrls, '0.8'), 'utf8');
+        fs.writeFileSync(path.join(outDir, 'sitemap-articles.xml'), renderXml(articleUrls, '0.8'), 'utf8');
         fs.writeFileSync(path.join(outDir, 'robots.txt'), robotsTxt, 'utf8');
       },
     },

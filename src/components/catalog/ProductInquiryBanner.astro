@@ -1,5 +1,4 @@
 ---
-import { SITE_CONFIG } from '../../data/siteConfig';
 import BentoCard from '../foundation/BentoCard.astro';
 import Button from '../foundation/Button.astro';
 import Container from '../foundation/Container.astro';
@@ -43,7 +42,7 @@ const {
           </Typography>
           <div class="ga-cta-group">
             <Button href={whatsappHref} variant="whatsapp" size="lg" external>
-              {ctaLabel} ({SITE_CONFIG.whatsappDisplay})
+              {ctaLabel}
             </Button>
             {
               secondaryHref && secondaryLabel && (

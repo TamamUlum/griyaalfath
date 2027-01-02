@@ -1,0 +1,55 @@
+---
+import type { SidebarGuideItem } from '../../data/articleSidebar';
+import RelatedGuidesCard from './RelatedGuidesCard.astro';
+import SidebarCtaCard from './SidebarCtaCard.astro';
+import TableOfContents from './TableOfContents.astro';
+
+interface TocItem {
+  id: string;
+  text: string;
+  level: number;
+}
+
+interface Props {
+  toc: TocItem[];
+  ctaTitle: string;
+  ctaDescription: string;
+  articleTitle: string;
+  canonicalUrl: string;
+  relatedGuides: SidebarGuideItem[];
+}
+
+const { toc, ctaTitle, ctaDescription, articleTitle, canonicalUrl, relatedGuides } = Astro.props;
+---
+
+<aside class="ga-article-sidebar" aria-label="Navigasi dan Konsultasi Artikel">
+  <div class="ga-article-sidebar__toc-desktop">
+    <TableOfContents items={toc} />
+  </div>
+  <SidebarCtaCard
+    title={ctaTitle}
+    description={ctaDescription}
+    articleTitle={articleTitle}
+    canonicalUrl={canonicalUrl}
+  />
+  <RelatedGuidesCard items={relatedGuides} />
+</aside>
+
+<style>
+  .ga-article-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    position: sticky;
+    top: 96px;
+  }
+  @media (max-width: 900px) {
+    .ga-article-sidebar {
+      position: static;
+      margin-top: 0.5rem;
+    }
+    .ga-article-sidebar__toc-desktop {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import type { SidebarGuideItem } from '../../data/articleSidebar';
+
+interface Props {
+  items: SidebarGuideItem[];
+  heading?: string;
+}
+
+const { items, heading = 'PANDUAN TERKAIT' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <aside class="ga-related-guides" aria-label="Panduan dan Layanan Terkait">
+    <h2 class="ga-related-guides__header">{heading}</h2>
+    <ul class="ga-related-guides__list">
+      {items.map((item) => (
+        <li>
+          <a href={item.href} class="ga-related-guides__card">
+            <span class="ga-related-guides__cat">{item.category}</span>
+            <span class="ga-related-guides__title">{item.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .ga-related-guides {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 16px rgba(16, 29, 53, 0.04);
+  }
+  .ga-related-guides__header {
+    margin: 0 0 0.85rem;
+    padding-left: 0.65rem;
+    border-left: 3px solid #c39a66;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #101d35;
+  }
+  .ga-related-guides__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+  .ga-related-guides__card {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    text-decoration: none;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  }
+  .ga-related-guides__card:hover {
+    border-color: #c39a66;
+    background: #ffffff;
+    transform: translateY(-1px);
+  }
+  .ga-related-guides__cat {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8c6635;
+  }
+  .ga-related-guides__title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #101d35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

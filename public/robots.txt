@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://plafonpvcsolo.com/sitemap.xml
+Sitemap: https://griyaalfath.com/sitemap.xml
+Sitemap: https://griyaalfath.com/sitemap-articles.xml

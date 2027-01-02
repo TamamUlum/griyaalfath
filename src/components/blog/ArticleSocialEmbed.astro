@@ -1,0 +1,110 @@
+---
+import type { SocialEmbedItem } from '../../data/socialEmbeds';
+
+interface Props {
+  embed: SocialEmbedItem;
+}
+
+const { embed } = Astro.props;
+
+const platformLabel: Record<SocialEmbedItem['platform'], string> = {
+  youtube: 'YouTube Griya Alfath',
+  tiktok: 'TikTok Griya Alfath',
+  instagram: 'Instagram Griya Alfath',
+  facebook: 'Facebook Reels Griya Alfath',
+};
+---
+
+<section class="ga-social-embed" aria-label="Dokumentasi Sosial Media Griya Alfath">
+  <div class="ga-social-embed__head">
+    <span class="ga-social-embed__badge">{platformLabel[embed.platform]}</span>
+    <h2 class="ga-social-embed__title">{embed.title}</h2>
+  </div>
+
+  <div class:list={['ga-social-embed__frame-wrap', embed.isVertical && 'is-vertical', embed.platform === 'tiktok' && 'is-tiktok']}>
+    <iframe
+      src={embed.embedUrl}
+      title={embed.title}
+      width={embed.platform === 'tiktok' ? '325' : undefined}
+      height={embed.platform === 'tiktok' ? '578' : undefined}
+      frameborder="0"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+
+  <div class="ga-social-embed__foot">
+    <a href={embed.url} target="_blank" rel="noopener noreferrer" class="ga-social-embed__link">
+      Lihat Postingan &rarr;
+    </a>
+  </div>
+</section>
+
+<style>
+  .ga-social-embed {
+    margin: 2.25rem 0;
+    padding: 1.25rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #c39a66;
+    border-radius: 14px;
+  }
+  .ga-social-embed__head {
+    margin-bottom: 0.9rem;
+  }
+  .ga-social-embed__badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9a7446;
+    margin-bottom: 0.3rem;
+  }
+  .ga-social-embed__title {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #101d35;
+  }
+  .ga-social-embed__frame-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f172a;
+  }
+  .ga-social-embed__frame-wrap.is-vertical {
+    max-width: 360px;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+  }
+  .ga-social-embed__frame-wrap.is-tiktok {
+    max-width: 325px;
+    aspect-ratio: 325 / 578;
+  }
+  .ga-social-embed__frame-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .ga-social-embed__foot {
+    margin-top: 0.75rem;
+    text-align: right;
+  }
+  .ga-social-embed__link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #101d35;
+    text-decoration: none;
+  }
+  .ga-social-embed__link:hover {
+    color: #9a7446;
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,208 @@
+---
+import { featuredMapsReviews, mapsReviews } from '../../data/mapsReviews';
+import BentoCard from '../foundation/BentoCard.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import OfficialIcon from '../foundation/OfficialIcon.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+
+const googleMapsAllUrl =
+  'https://www.google.com/maps/search/?api=1&query=Griya+Alfath+Plafon+PVC+Solo+Delanggu';
+---
+
+<Section id="ulasan-maps" surface="subtle" labelledBy="ulasan-maps-heading">
+  <Container>
+    <Stack gap={6}>
+      <Grid variant="bento">
+        <BentoCard variant="dark" padding="lg" desktopSpan={8} tabletSpan={6}>
+          <Stack gap={3}>
+            <Typography variant="eyebrow-dark">Ulasan Terverifikasi Google Maps</Typography>
+            <Typography as="h2" id="ulasan-maps-heading" variant="h2">
+              Kepercayaan Pelanggan &amp; Aplikator di Solo Raya
+            </Typography>
+            <Typography variant="body" measure>
+              Testimoni asli pelanggan rumah tinggal, kontraktor, dan mitra proyek dari Google Maps resmi Griya Alfath ({mapsReviews.length} ulasan teks terverifikasi).
+            </Typography>
+          </Stack>
+        </BentoCard>
+
+        <BentoCard variant="highlight" padding="lg" desktopSpan={4} tabletSpan={6}>
+          <Stack gap={3}>
+            <div class="maps-summary-top">
+              <OfficialIcon name="google-maps" size={24} />
+              <span class="maps-score-badge">Rating 5.0 ★</span>
+            </div>
+            <Typography as="h3" variant="h3">
+              Ulasan Google Maps Resmi
+            </Typography>
+            <Typography variant="muted">
+              Klik kartu di bawah untuk membuka profil kontributor dan ulasan asli langsung di Google Maps.
+            </Typography>
+            <div>
+              <Button href={googleMapsAllUrl} variant="secondary" size="sm" external>
+                <OfficialIcon name="google-maps" size={16} />
+                <span>Semua Ulasan</span>
+              </Button>
+            </div>
+          </Stack>
+        </BentoCard>
+      </Grid>
+
+      <Grid variant="bento">
+        {featuredMapsReviews.map((review, index) => (
+          <BentoCard
+            variant="default"
+            padding="md"
+            desktopSpan={index === 0 || index === 5 ? 6 : 3}
+            tabletSpan={3}
+          >
+            <article class="review-bento-card">
+              <header class="review-bento-header">
+                <div class="review-avatar-wrap">
+                  {review.photo ? (
+                    <img
+                      src={review.photo}
+                      alt={`Foto ${review.name}`}
+                      width="44"
+                      height="44"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="review-avatar-img"
+                    />
+                  ) : (
+                    <span class="review-avatar-fallback" aria-hidden="true">
+                      {review.name.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
+                </div>
+                <div class="review-author-meta">
+                  <h3 class="review-author-name">{review.name}</h3>
+                  <div class="review-rating-row">
+                    <span class="review-stars" aria-label={`Rating ${review.rating} dari 5 bintang`}>
+                      {'★'.repeat(review.rating)}
+                    </span>
+                    {review.time && <span class="review-time">{review.time}</span>}
+                  </div>
+                </div>
+              </header>
+
+              <p class="review-quote">“{review.text}”</p>
+
+              <footer class="review-footer">
+                <a
+                  href={review.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="review-maps-link"
+                >
+                  <OfficialIcon name="google-maps" size={15} />
+                  <span>Lihat Ulasan di Google Maps &nearr;</span>
+                </a>
+              </footer>
+            </article>
+          </BentoCard>
+        ))}
+      </Grid>
+    </Stack>
+  </Container>
+</Section>
+
+<style>
+  .maps-summary-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+  }
+  .maps-score-badge {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .review-bento-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 0.85rem;
+  }
+  .review-bento-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .review-avatar-wrap {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--ga-surface-muted, #e2e8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .review-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .review-avatar-fallback {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--ga-primary, #202c35);
+  }
+  .review-author-meta {
+    min-width: 0;
+  }
+  .review-author-name {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ga-text, #1e293b);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .review-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    margin-top: 0.15rem;
+  }
+  .review-stars {
+    color: #d97706;
+    letter-spacing: 0.05em;
+  }
+  .review-time {
+    color: var(--ga-text-muted, #64748b);
+  }
+  .review-quote {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ga-text-muted, #334155);
+    flex: 1;
+  }
+  .review-footer {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--ga-border, #e2e8f0);
+  }
+  .review-maps-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ga-primary, #202c35);
+    text-decoration: none;
+  }
+  .review-maps-link:hover {
+    text-decoration: underline;
+  }
+</style>

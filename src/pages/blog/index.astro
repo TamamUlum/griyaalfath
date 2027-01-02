@@ -1,0 +1,481 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/foundation/Breadcrumb.astro';
+import { migratedPosts } from '../../data/migratedPosts';
+import { SITE_CONFIG } from '../../data/siteConfig';
+
+const breadcrumbItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Artikel & Panduan', href: '/blog/' },
+];
+
+const categories = ['Semua Artikel', 'Plafon PVC', 'Gypsum', 'Baja Ringan', 'Interior', 'Pengadaan & Harga'];
+const featuredPost =
+  migratedPosts.find((p) => p.slug === 'panduan-memilih-plafon-pvc') ?? migratedPosts[0];
+const gridPosts = migratedPosts.filter((p) => p.slug !== featuredPost.slug).slice(0, 24);
+
+const blogWaHref = `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(
+  'Halo Griya Alfath, saya ingin konsultasi kebutuhan material plafon dan interior.'
+)}`;
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Artikel & Panduan Material Plafon — Griya Alfath',
+      description: `Kumpulan ${migratedPosts.length} artikel panduan material plafon PVC, gypsum, GRC, baja ringan, wall panel, dan interior dari Griya Alfath.`,
+      url: `${SITE_CONFIG.canonicalOrigin}/blog/`,
+    },
+    {
+      '@type': 'Blog',
+      name: 'Insight & Inspiration Griya Alfath',
+      url: `${SITE_CONFIG.canonicalOrigin}/blog/`,
+      publisher: {
+        '@type': 'Organization',
+        name: 'Griya Alfath',
+        url: SITE_CONFIG.canonicalOrigin,
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Artikel & Panduan Material Plafon — Griya Alfath"
+  description={`Panduan lengkap pemilihan material plafon PVC, wall panel WPC, wall moulding, gypsum, dan rangka baja ringan untuk rumah hingga proyek di Solo Raya (${migratedPosts.length} artikel).`}
+  canonicalPath="/blog/"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
+  </Fragment>
+
+  <Breadcrumb slot="breadcrumb" items={breadcrumbItems} />
+
+  <section class="blog-hero">
+    <div class="ga-container">
+      <div class="blog-hero__inner">
+        <span class="blog-eyebrow">Insight &amp; Inspiration</span>
+        <h1>Ide Interior yang Tepat, Dimulai dari Informasi yang Baik.</h1>
+        <p>
+          Temukan artikel seputar plafon PVC, material interior, konstruksi, dan panduan renovasi
+          untuk membantu Anda merencanakan kebutuhan hunian maupun proyek ({migratedPosts.length} artikel).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ga-section">
+    <div class="ga-container">
+      <article class="blog-featured">
+        <img
+          src={featuredPost.image}
+          alt={featuredPost.title}
+          width="1100"
+          height="740"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div>
+          <span class="blog-category">{featuredPost.category} &middot; Artikel Unggulan</span>
+          <h2>{featuredPost.title}</h2>
+          <p class="blog-excerpt">{featuredPost.excerpt}</p>
+          <div class="blog-meta">
+            <span>{featuredPost.date}</span>
+            <span>{featuredPost.readTime}</span>
+          </div>
+          <a class="blog-btn-gold" href={`/blog/${featuredPost.slug}/`}>Baca Artikel &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ga-section blog-paper">
+    <div class="ga-container">
+      <span class="blog-eyebrow">Jelajahi Wawasan</span>
+      <h2 class="blog-section-title">Artikel &amp; Panduan</h2>
+
+      <div class="blog-toolbar">
+        <div class="blog-filters" role="group" aria-label="Filter kategori artikel">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class="blog-filter-btn"
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              data-category={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <label class="blog-search-wrap">
+          <span class="sr-only">Cari artikel</span>
+          <input
+            class="blog-search-input"
+            id="articleSearch"
+            type="search"
+            placeholder="Cari artikel atau topik..."
+          />
+        </label>
+      </div>
+
+      <div class="blog-grid" id="articleGrid">
+        {gridPosts.map((post) => (
+          <article
+            class="blog-card"
+            data-category={post.category}
+            data-search={`${post.title} ${post.category} ${post.excerpt}`.toLowerCase()}
+          >
+            <a href={`/blog/${post.slug}/`} class="blog-card__img-wrap">
+              <img
+                src={post.image}
+                alt={post.title}
+                loading="lazy"
+                width="640"
+                height="400"
+              />
+            </a>
+            <span class="blog-category">{post.category}</span>
+            <h3>
+              <a href={`/blog/${post.slug}/`}>{post.title}</a>
+            </h3>
+            <p>{post.excerpt}</p>
+            <div class="blog-meta">
+              <span>{post.date}</span>
+              <span>{post.readTime}</span>
+            </div>
+            <a href={`/blog/${post.slug}/`} class="blog-read-link">Baca Artikel &rarr;</a>
+          </article>
+        ))}
+        <p class="blog-empty" id="emptyState" hidden>
+          Tidak ada artikel yang cocok. Coba kata kunci atau kategori lain.
+        </p>
+      </div>
+
+      <details class="blog-archive-details">
+        <summary>Indeks Lengkap Seluruh {migratedPosts.length} Artikel Panduan</summary>
+        <ul class="blog-archive-list">
+          {migratedPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}/`}>{post.title}</a>
+              <span class="blog-archive-cat"> ({post.category})</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="blog-cta">
+    <div class="ga-container blog-cta__inner">
+      <div>
+        <h2>Sedang Merencanakan Renovasi atau Pembangunan?</h2>
+        <p>Temukan material plafon dan interior yang sesuai dengan kebutuhan rumah maupun proyek Anda.</p>
+      </div>
+      <a class="blog-btn-gold" href={blogWaHref} target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.04.89 2.19.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.74-.86.94-1.16.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
+        </svg>
+        <span>Konsultasi Sekarang</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  const filterButtons = [...document.querySelectorAll('.blog-filter-btn')];
+  const searchInput = document.getElementById('articleSearch');
+  const articleCards = [...document.querySelectorAll('#articleGrid .blog-card')];
+  const emptyState = document.getElementById('emptyState');
+  let activeCategory = 'Semua Artikel';
+
+  function applyBlogFilter() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+    articleCards.forEach((card) => {
+      const cat = (card.getAttribute('data-category') || '').toLowerCase();
+      const haystack = card.getAttribute('data-search') || '';
+      const matchCat =
+        activeCategory === 'Semua Artikel' || cat.includes(activeCategory.toLowerCase());
+      const matchQuery = !query || haystack.includes(query);
+      const show = matchCat && matchQuery;
+      card.hidden = !show;
+      if (show) visibleCount++;
+    });
+    if (emptyState) emptyState.hidden = visibleCount !== 0;
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.getAttribute('data-category') || 'Semua Artikel';
+      filterButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === btn)));
+      applyBlogFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyBlogFilter);
+  }
+</script>
+
+<style>
+  .blog-hero {
+    background: #101d35;
+    color: #fff;
+    padding: 4.5rem 0 4rem;
+  }
+  .blog-hero__inner {
+    max-width: 780px;
+  }
+  .blog-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: #c7a66a;
+    text-transform: uppercase;
+  }
+  .blog-hero .blog-eyebrow {
+    color: #e4cc9b;
+  }
+  .blog-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3.35rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    margin: 0.9rem 0;
+    color: #fff;
+  }
+  .blog-hero p {
+    max-width: 680px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1rem;
+    margin: 0;
+  }
+  .blog-featured {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .blog-featured img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+  }
+  .blog-category {
+    display: inline-block;
+    color: #9c773d;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    margin-top: 0.65rem;
+  }
+  .blog-featured h2 {
+    font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+    line-height: 1.25;
+    color: #101d35;
+    margin: 0.75rem 0;
+  }
+  .blog-excerpt {
+    color: #475569;
+    margin: 0;
+  }
+  .blog-meta {
+    font-size: 0.78rem;
+    color: #64748b;
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin: 0.85rem 0 1.25rem;
+  }
+  .blog-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.35rem;
+    border-radius: 8px;
+    background: #c7a66a;
+    color: #101d35;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .blog-btn-gold:hover {
+    background: #e4cc9b;
+    transform: translateY(-1px);
+  }
+  .blog-paper {
+    background: #f7f7f5;
+  }
+  .blog-section-title {
+    color: #101d35;
+    font-size: 2rem;
+    margin: 0.45rem 0 0;
+  }
+  .blog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1.15rem 0;
+    margin: 1rem 0 2rem;
+    flex-wrap: wrap;
+  }
+  .blog-filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .blog-filter-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+  }
+  .blog-filter-btn[aria-pressed='true'] {
+    background: #101d35;
+    color: #fff;
+    border-color: #101d35;
+  }
+  .blog-search-input {
+    width: min(300px, 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0.65rem 0.85rem;
+    font: inherit;
+    font-size: 0.84rem;
+    background: #fff;
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 1.35rem;
+  }
+  .blog-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .blog-card__img-wrap img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f1f5f9;
+    display: block;
+  }
+  .blog-card h3 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #101d35;
+    margin: 0.5rem 0;
+  }
+  .blog-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .blog-card h3 a:hover {
+    text-decoration: underline;
+  }
+  .blog-card p {
+    font-size: 0.84rem;
+    color: #475569;
+    margin: 0;
+    flex: 1;
+  }
+  .blog-read-link {
+    display: inline-block;
+    color: #99763b;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .blog-empty {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    color: #64748b;
+  }
+  .blog-archive-details {
+    margin-top: 2.5rem;
+    padding: 1.25rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .blog-archive-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #101d35;
+  }
+  .blog-archive-list {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.45rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  .blog-archive-cat {
+    color: #64748b;
+    font-size: 0.8rem;
+  }
+  .blog-cta {
+    background: #101d35;
+    color: #fff;
+    padding: 3.5rem 0;
+  }
+  .blog-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .blog-cta h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    margin: 0 0 0.5rem;
+    color: #fff;
+  }
+  .blog-cta p {
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .blog-featured {
+      grid-template-columns: 1fr;
+    }
+    .blog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+    .blog-search-wrap,
+    .blog-search-input {
+      width: 100%;
+    }
+  }
+</style>

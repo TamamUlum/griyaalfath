@@ -133,7 +133,7 @@ const structuredData = {
               {category.heroCtaLabel}
             </Button>
             <Button href={category.whatsappHref} variant="whatsapp" size="lg" external>
-              Konsultasi {category.name}
+              Konsultasi Sekarang
             </Button>
           </div>
         </Stack>
@@ -148,12 +148,12 @@ const structuredData = {
           </Typography>
           <div class="ga-catalog-metrics">
             <div>
-              <span class="ga-catalog-metric__label">Entitas Terverifikasi</span>
+              <span class="ga-catalog-metric__label">Pilihan Seri</span>
               <span class="ga-catalog-metric__value">{category.records.length} Grup / Seri</span>
             </div>
             <div>
-              <span class="ga-catalog-metric__label">Status Harga &amp; Stok</span>
-              <span class="ga-catalog-metric__value">Konfirmasi Sales</span>
+              <span class="ga-catalog-metric__label">Layanan Pengadaan</span>
+              <span class="ga-catalog-metric__value">Retail &amp; Proyek</span>
             </div>
           </div>
         </aside>
@@ -242,11 +242,11 @@ const structuredData = {
                 <div style="display: flex; flex-direction: column; gap: var(--space-2);">
                   {rel.href ? (
                     <Button href={rel.href} variant="primary" size="sm" fullWidth>
-                      Buka Katalog {rel.name}
+                      Lihat Katalog
                     </Button>
                   ) : null}
-                  <Button href={rel.whatsappHref} variant="secondary" size="sm" fullWidth external>
-                    Tanya {rel.name} via WhatsApp
+                  <Button href={rel.whatsappHref} variant="whatsapp" size="sm" fullWidth external>
+                    Tanya Produk
                   </Button>
                 </div>
               </article>
@@ -303,8 +303,8 @@ const structuredData = {
     title={category.bannerTitle}
     description={category.bannerDescription}
     whatsappHref={category.whatsappHref}
-    ctaLabel={category.bannerCtaLabel}
+    ctaLabel="Konsultasi Sekarang"
     secondaryHref="/produk/"
-    secondaryLabel="Kembali ke Semua Kategori"
+    secondaryLabel="Semua Kategori"
   />
 </BaseLayout>

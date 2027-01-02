@@ -1,0 +1,171 @@
+---
+import BentoCard from '../foundation/BentoCard.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+
+const featureOutcomes = [
+  {
+    feature: 'Panel PVC Berongga (7–8 mm) & Sambungan Interlock',
+    outcome: 'Tahan lembap, tidak mudah lapuk akibat rembesan atap, dan garis sambungan tetap rapi.',
+  },
+  {
+    feature: 'Rangka Hollow Galvalum & Baja Ringan SNI',
+    outcome: 'Struktur penopang lebih stabil, bebas rayap, dan tidak melengkung seperti kayu basah.',
+  },
+  {
+    feature: 'Pilihan Motif Kayu, Marmer, & Doff Siap Pakai',
+    outcome: 'Tidak perlu proses plamir atau pengecatan ulang setelah pemasangan selesai.',
+  },
+  {
+    feature: 'Stok Gudang Lokal (Delanggu, Kartasura, Wonogiri)',
+    outcome: 'Pengadaan eceran maupun volume proyek lebih cepat tanpa menunggu kirim dari luar kota.',
+  },
+];
+
+const comparisonRows = [
+  {
+    dimension: 'Ketahanan Lembap & Bocor',
+    pvc: 'Tahan air dan mudah dilap bila terkena rembesan',
+    konvensional: 'Rentan bernoda cokelat, lapuk, atau berjamur',
+  },
+  {
+    dimension: 'Serangan Rayap',
+    pvc: 'Aman dari rayap (material polimer PVC & rangka galvalum)',
+    konvensional: 'Rangka kayu atau triplek berisiko dimakan rayap',
+  },
+  {
+    dimension: 'Finishing Akhir',
+    pvc: 'Sudah bermotif dan berlapis laminasi, langsung bersih',
+    konvensional: 'Butuh kompon, pengamplasan, dan pengecatan ulang',
+  },
+  {
+    dimension: 'Catatan Pengecatan Ulang',
+    pvc: 'Warna mengikuti motif pabrik, tidak untuk dicat ulang bebas',
+    konvensional: 'Lebih mudah dicat ulang jika ingin mengganti warna polos',
+  },
+];
+---
+
+<Section id="keunggulan-material" surface="default" labelledBy="outcomes-heading">
+  <Container>
+    <Stack gap={6}>
+      <Grid variant="bento">
+        <BentoCard variant="subtle" padding="lg" desktopSpan={5} tabletSpan={6}>
+          <Stack gap={3}>
+            <Typography variant="eyebrow">Masalah Umum Plafon Bangunan</Typography>
+            <Typography as="h2" id="outcomes-heading" variant="h2">
+              Plafon Cepat Kusam, Rembes, dan Rapuh Dimakan Rayap?
+            </Typography>
+            <Typography variant="body">
+              Di iklim tropis Solo Raya yang lembap, langit-langit triplek atau rangka kayu sering
+              berjamur saat atap mulai merembes. Memilih material yang salah membuat pemilik rumah
+              dan kontraktor harus menanggung biaya bongkar pasang berulang.
+            </Typography>
+            <div class="ga-cta-group" style="margin-top: 0.5rem;">
+              <Button href="/kalkulator/" variant="primary" size="md">
+                Hitung Biaya
+              </Button>
+              <Button href="/blog/" variant="secondary" size="md">
+                Baca Panduan
+              </Button>
+            </div>
+          </Stack>
+        </BentoCard>
+
+        <BentoCard variant="default" padding="lg" desktopSpan={7} tabletSpan={6}>
+          <Stack gap={4}>
+            <Typography variant="eyebrow">Solusi Material Terukur</Typography>
+            <Typography as="h3" variant="h3">
+              Dari Spesifikasi Material ke Manfaat Nyata di Lapangan
+            </Typography>
+            <div class="ga-outcomes-table-wrap">
+              <table class="ga-outcomes-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Spesifikasi Material</th>
+                    <th scope="col">Hasil untuk Hunian &amp; Proyek</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {featureOutcomes.map((row) => (
+                    <tr>
+                      <td><strong>{row.feature}</strong></td>
+                      <td>{row.outcome}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Stack>
+        </BentoCard>
+      </Grid>
+
+      <BentoCard variant="default" padding="lg" desktopSpan={12} tabletSpan={6}>
+        <Stack gap={4}>
+          <div class="ga-flex-between">
+            <Stack gap={2}>
+              <Typography variant="eyebrow">Perbandingan Objektif</Typography>
+              <Typography as="h3" variant="h3">
+                Plafon PVC vs Plafon Konvensional (Triplek / Kayu)
+              </Typography>
+            </Stack>
+          </div>
+          <div class="ga-outcomes-table-wrap">
+            <table class="ga-outcomes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Aspek Evaluasi</th>
+                  <th scope="col">Plafon PVC + Rangka Galvalum</th>
+                  <th scope="col">Plafon Konvensional</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr>
+                    <td><strong>{row.dimension}</strong></td>
+                    <td>{row.pvc}</td>
+                    <td>{row.konvensional}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Stack>
+      </BentoCard>
+    </Stack>
+  </Container>
+</Section>
+
+<style>
+  .ga-outcomes-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .ga-outcomes-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+  .ga-outcomes-table th,
+  .ga-outcomes-table td {
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid var(--color-border, #e6e3dc);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .ga-outcomes-table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted, #6c747a);
+    background: var(--color-bg, #f7f6f2);
+  }
+  .ga-outcomes-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+</style>

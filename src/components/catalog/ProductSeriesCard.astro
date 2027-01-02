@@ -54,10 +54,7 @@ const [primaryImage, ...secondaryImages] = item.images;
   <div class="ga-product-card__content">
     <Stack gap={3}>
       <div class="ga-flex-between">
-        <Badge variant={item.brandVerification === 'verified' ? 'brand' : 'accent'}>
-          {item.brandVerification === 'verified' ? 'Seri Merek Terkonfirmasi' : 'Kode Seri / Sampel'}
-        </Badge>
-        <Badge variant="neutral">{item.brandLabel}</Badge>
+        <Badge variant="brand">{item.brandLabel}</Badge>
       </div>
 
       <Typography as="h3" variant="h3">
@@ -91,7 +88,7 @@ const [primaryImage, ...secondaryImages] = item.images;
       </div>
 
       <Button href={item.whatsappHref} variant="whatsapp" size="md" external>
-        Tanya {item.brandLabel} via WhatsApp
+        Tanya Produk
       </Button>
     </div>
   </div>

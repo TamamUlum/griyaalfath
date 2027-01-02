@@ -1,0 +1,349 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/foundation/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../data/siteConfig';
+
+const title = 'Galeri & Inspirasi Plafon PVC Solo | Griya Alfath';
+const description =
+  'Galeri inspirasi desain plafon PVC: minimalis, ruang tamu, motif kayu, LED, kamar tidur, dapur, wall panel, dan partisi gypsum dari Griya Alfath Solo Raya.';
+
+const breadcrumbItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Galeri & Inspirasi', href: '/gallery/' },
+];
+
+const galleryWaHref = `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(
+  'Halo Griya Alfath, saya melihat galeri inspirasi plafon PVC di website dan ingin konsultasi pemasangan. Mohon info lebih lanjut.'
+)}`;
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/gallery/">
+  <Breadcrumb slot="breadcrumb" items={breadcrumbItems} />
+
+  <section class="gal-shell">
+    <header class="gal-hero">
+      <div class="ga-container">
+        <div class="gal-tag">Griya Alfath &middot; Solo Raya</div>
+        <h1>Galeri &amp; Inspirasi Plafon PVC</h1>
+        <p>
+          Kumpulan referensi desain plafon, pencahayaan, motif, wall panel, dan partisi untuk
+          membantu Anda memilih tampilan interior rumah.
+        </p>
+      </div>
+    </header>
+
+    <div class="gal-bar">
+      <div class="ga-container">
+        <div class="gal-tabs" id="tabs" role="tablist"></div>
+        <div class="gal-ctrl">
+          <label>Sumber
+            <select id="srcSel">
+              <option value="all">Semua sumber</option>
+              <option value="unsplash">Unsplash</option>
+              <option value="pexels">Pexels</option>
+              <option value="pixabay">Pixabay</option>
+              <option value="commons">Wikimedia Commons</option>
+            </select>
+          </label>
+          <label>Kata kunci
+            <select id="kwSel"></select>
+          </label>
+          <label>Ketepatan
+            <select id="modeSel">
+              <option value="exact" selected>Exact (semua kata)</option>
+              <option value="balanced">Seimbang</option>
+              <option value="loose">Longgar</option>
+            </select>
+          </label>
+          <label class="gal-chk"><input type="checkbox" id="pvcChk" /> Wajib kata &ldquo;PVC&rdquo;</label>
+          <label>Jumlah per sumber
+            <select id="perSel">
+              <option>4</option>
+              <option selected>6</option>
+              <option>10</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="gal-main">
+      <div class="ga-container">
+        <div id="notice"></div>
+        <div class="gal-sec-h">
+          <div>
+            <h2 id="catTitle"></h2>
+            <small id="catSlug"></small>
+          </div>
+          <small id="count"></small>
+        </div>
+        <div class="gal-grid" id="grid"></div>
+        <div class="gal-cta">
+          <a id="waBtn" href={galleryWaHref} target="_blank" rel="noopener noreferrer" aria-label="Konsultasi via WhatsApp">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.04.89 2.19.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.74-.86.94-1.16.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
+            </svg>
+            <span>Konsultasi Sekarang</span>
+          </a>
+        </div>
+        <p class="gal-source-note">
+          Referensi visual dimuat dari sumber foto berlisensi terbuka untuk inspirasi desain interior. Untuk dokumentasi proyek nyata Griya Alfath, kunjungi halaman <a href="/portofolio/">Portofolio</a>.
+        </p>
+      </div>
+    </div>
+
+    <dialog id="dlg" class="gal-dlg">
+      <button id="x" aria-label="Tutup">&times;</button>
+      <button id="prev" class="nav" aria-label="Foto sebelumnya">&lsaquo;</button>
+      <button id="next" class="nav" aria-label="Foto berikutnya">&rsaquo;</button>
+      <img id="big" alt="" />
+      <div class="cap" id="cap"></div>
+    </dialog>
+  </section>
+
+  <script is:inline>
+    const API_KEYS = {
+      UNSPLASH_ACCESS_KEY: "vhd-PxrOzGXv9ayxmUwKlaVrEyS6WujSbXSRaCr8RNA",
+      PEXELS_API_KEY: "P0KKQbUCZHkHUy3HvqrBBpXLlbIjNhCuugnRSoLBpGJzJgXwbu30sHLt",
+      PIXABAY_API_KEY: "55087789-77c8c50c6b801f69af218b7cb"
+    };
+    const NEGATIVE_KEYWORDS = [
+      "microphone","mic","mixer","mixing","console","audio","studio","recording",
+      "headphone","headphones","speaker","guitar","piano","music","dj",
+      "cable","cables","wire","wires","laptop","computer","keyboard","phone","smartphone",
+      "car","cars","vehicle","automotive","steering","dashboard","truck",
+      "motorcycle","engine","airplane","aircraft","cockpit","headliner","sunroof",
+      "tattoo","food","portrait","wedding","fashion","model",
+      "cathedral","church","mosque","fresco","museum","stage","concert","nightclub",
+      "horror","horrific","scary","creepy","haunted","haunting","ghost","ghosts","demon","demons",
+      "monster","monsters","zombie","zombies","skeleton","skull","nightmare","blood","bloody",
+      "vampire","witch","witchcraft","occult","paranormal","fantasy","fiction","sci-fi",
+      "science fiction","game","gaming","video game","anime","cartoon","comic","illustration",
+      "character","concept art","digital art","3d character","avatar","spaceship","castle","dungeon",
+      "forest","jungle","mountain","waterfall","ocean","sea","beach","river","lake","landscape",
+      "sunset","sunrise","sky","clouds","trees","wildlife","animals","desert","cave","underwater",
+      "clothing","shoes","dress","jewelry","makeup","cosmetics","boat","ship","train","sports",
+      "football","basketball","weapon","gun","knife","military","logo","poster","banner",
+      "wallpaper download","mockup","template","vector","clipart","icon","sketch","drawing",
+      "watercolor","oil painting","abstract art","pixel art","low poly","blurry","low resolution",
+      "pixelated","watermarked","text overlay","collage","meme"
+    ];
+    const BLOCKED_PAGES = [
+      "https://pixabay.com/photos/microphone-mixer-cable-626618/",
+      "https://pixabay.com/photos/car-vehicle-steering-wheel-8031261/"
+    ];
+    const BLOCKED_IDS = ["626618", "8031261"];
+    const GENERIC_WORDS = ["design","interior","with","and","of","the","idea","ideas"];
+    const SYNONYMS = {
+      ceiling:["ceiling","plafon"],
+      led:["led","light","lights","lighting","lamp","illuminated","cove","recessed"],
+      lighting:["lighting","light","lights","led","illuminated","cove","recessed"],
+      wood:["wood","wooden","timber","oak"],
+      wooden:["wooden","wood","timber","oak"],
+      oak:["oak","wood","wooden"],
+      illuminated:["illuminated","light","lighting","led"],
+      installer:["installer","installation","worker","workers","installing"],
+      installation:["installation","installing","installer","worker"],
+      close:["close","closeup","macro"],
+      up:["up","closeup","macro"],
+      texture:["texture","textured","pattern","grain"],
+      grain:["grain","texture","wood"],
+      moulding:["moulding","molding","wall moulding","decorative wall trim","wall trim"],
+      molding:["molding","moulding","wall moulding","decorative wall trim"],
+      wpc:["wpc","wood plastic composite","wpc wall panel","wpc ceiling"],
+      panel:["panel","panels","wall panel","decorative panel"],
+      gypsum:["gypsum","gypsum board","gypsum partition","drywall"],
+      drywall:["drywall","gypsum board","gypsum partition"],
+      partition:["partition","room divider","gypsum partition","drywall partition"],
+      truss:["truss","roof truss","steel roof truss","roof framing"],
+      "baja ringan":["baja ringan","light steel","light gauge steel","steel roof framing"],
+      steel:["steel","light steel","steel framing","roof truss"]
+    };
+    const UTM = "utm_source=griyaalfath&utm_medium=referral";
+    const CATS = [
+      {id:"minimalis",name:"Plafon PVC Minimalis",slug:"/gallery/plafon-pvc-minimalis/",kw:["modern PVC ceiling design","minimalist PVC ceiling design","modern PVC ceiling panels","white PVC ceiling interior","simple PVC ceiling design","contemporary PVC ceiling","elegant PVC ceiling design","minimalist ceiling interior"]},
+      {id:"ruangtamu",name:"Plafon PVC Ruang Tamu",slug:"/gallery/plafon-pvc-ruang-tamu/",kw:["PVC ceiling living room design","modern living room PVC ceiling","minimalist living room ceiling","small living room PVC ceiling","modern living room ceiling interior","white ceiling living room design","contemporary living room ceiling","luxury living room ceiling design"]},
+      {id:"kayu",name:"Plafon PVC Motif Kayu",slug:"/gallery/plafon-pvc-motif-kayu/",kw:["wood effect PVC ceiling","wood grain PVC ceiling panels","wooden PVC ceiling design","PVC wood ceiling interior","natural wood ceiling design","light oak PVC ceiling","brown wood ceiling panels","wood texture ceiling interior"]},
+      {id:"led",name:"Plafon PVC LED",slug:"/gallery/plafon-pvc-led/",kw:["PVC ceiling LED lighting","modern ceiling LED strip lighting","PVC ceiling with recessed lights","LED cove ceiling design","indirect ceiling lighting","layered PVC ceiling design","modern illuminated ceiling","ceiling perimeter LED lighting"]},
+      {id:"kamar",name:"Plafon PVC Kamar Tidur",slug:"/gallery/plafon-pvc-kamar-tidur/",kw:["PVC bedroom ceiling design","modern bedroom ceiling","minimalist bedroom ceiling","bedroom ceiling LED lighting","luxury bedroom ceiling design","white bedroom ceiling interior","wood effect bedroom ceiling"]},
+      {id:"dapur",name:"Plafon PVC Dapur",slug:"/gallery/plafon-pvc-dapur/",kw:["modern kitchen interior design","minimalist kitchen design","luxury kitchen design","modern kitchen cabinets","small kitchen interior","contemporary kitchen design","modern kitchen island","elegant kitchen interior","PVC kitchen ceiling design","modern kitchen PVC ceiling"]},
+      {id:"wall-panel",name:"Wall Panel",slug:"/gallery/wall-panel/",kw:["modern wall panel design","PVC wall panel interior","decorative wall panels","minimalist wall panel design","wooden wall panel interior","3D wall panel design","luxury living room wall panels","modern bedroom wall panels"]},
+      {id:"gypsum-partition",name:"Gypsum Partition",slug:"/gallery/gypsum-partition/",kw:["modern gypsum partition design","gypsum room divider","gypsum partition wall interior","minimalist gypsum partition","modern drywall partition design","gypsum partition living room","decorative gypsum partition","gypsum partition office interior"]}
+    ];
+    const $ = s => document.querySelector(s);
+    const enc = encodeURIComponent;
+    const SRC_LABEL = {unsplash:"Unsplash",pexels:"Pexels",pixabay:"Pixabay",commons:"Wikimedia Commons"};
+    const adapters = {
+      async unsplash(q,n){
+        if(!API_KEYS.UNSPLASH_ACCESS_KEY) throw new Error("NO_KEY");
+        const r = await fetch(`https://api.unsplash.com/search/photos?query=${enc(q)}&per_page=${Math.min(30,n*4)}&orientation=landscape&client_id=${API_KEYS.UNSPLASH_ACCESS_KEY}`);
+        if(!r.ok) throw new Error("HTTP "+r.status);
+        return (await r.json()).results.map(p=>({img:p.urls.regular,full:p.urls.regular,page:`${p.links.html}?${UTM}`,rawPage:p.links.html,author:p.user.name,authorUrl:`${p.user.links.html}?${UTM}`,license:"Unsplash License",source:"unsplash",alt:p.alt_description||q,text:[p.alt_description,p.description,...(p.tags||[]).map(t=>t.title)].filter(Boolean).join(" ")}));
+      },
+      async pexels(q,n){
+        if(!API_KEYS.PEXELS_API_KEY) throw new Error("NO_KEY");
+        const r = await fetch(`https://api.pexels.com/v1/search?query=${enc(q)}&per_page=${Math.min(80,n*4)}`,{headers:{Authorization:API_KEYS.PEXELS_API_KEY}});
+        if(!r.ok) throw new Error("HTTP "+r.status);
+        return (await r.json()).photos.map(p=>({img:p.src.large,full:p.src.large2x,page:p.url,rawPage:p.url,author:p.photographer,authorUrl:p.photographer_url,license:"Pexels License",source:"pexels",alt:p.alt||q,text:p.alt||""}));
+      },
+      async pixabay(q,n){
+        if(!API_KEYS.PIXABAY_API_KEY) throw new Error("NO_KEY");
+        const r = await fetch(`https://pixabay.com/api/?key=${API_KEYS.PIXABAY_API_KEY}&q=${enc(q.slice(0,100))}&image_type=photo&per_page=${Math.min(200,Math.max(3,n*6))}&safesearch=true`);
+        if(!r.ok) throw new Error("HTTP "+r.status);
+        return (await r.json()).hits.map(p=>({img:p.webformatURL,full:p.largeImageURL,page:p.pageURL,rawPage:p.pageURL,author:p.user,authorUrl:`https://pixabay.com/users/${p.user}-${p.user_id}/`,license:"Pixabay Content License",source:"pixabay",alt:p.tags||q,text:p.tags||""}));
+      },
+      async commons(q,n,exact){
+        const term = exact?`"${q}"`:q;
+        const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=${Math.min(50,n*4)}&gsrsearch=${enc(term+" filetype:bitmap")}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=700`;
+        const r = await fetch(u); if(!r.ok) throw new Error("HTTP "+r.status);
+        const d = await r.json(); const pages = d.query?Object.values(d.query.pages):[];
+        const strip = s=>(s||"").replace(/<[^>]*>/g," ").replace(/\|/g," ");
+        return pages.filter(p=>p.imageinfo).map(p=>{const i=p.imageinfo[0],m=i.extmetadata||{};
+          const name=strip(m.ObjectName?.value)||p.title.replace(/^File:/,"");
+          return {img:i.thumburl||i.url,full:i.url,page:i.descriptionurl,rawPage:i.descriptionurl,author:strip(m.Artist?.value)||"Lihat halaman file",authorUrl:i.descriptionurl,license:strip(m.LicenseShortName?.value)||"Cek halaman file",licenseUrl:m.LicenseUrl?.value,source:"commons",alt:name,text:[p.title,name,strip(m.ImageDescription?.value),strip(m.Categories?.value)].join(" ")};});
+      }
+    };
+    const esc = s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    const wordRe = w=>new RegExp(`(^|[^a-z0-9])${esc(w)}(s|es)?([^a-z0-9]|$)`,"i");
+    const negRes = NEGATIVE_KEYWORDS.map(w=>[w,wordRe(w.toLowerCase())]);
+    const norm = t=>(t||"").toLowerCase().replace(/[_\-,.;:/()]+/g," ");
+    function sigTokens(kw){return norm(kw).split(/\s+/).filter(t=>t&&!GENERIC_WORDS.includes(t));}
+    function hasTok(text,tok){return (SYNONYMS[tok]||[tok]).some(w=>wordRe(w).test(text));}
+    function judge(p,kw,mode,needPvc){
+      const idHit = BLOCKED_IDS.find(id=>(p.rawPage||"").includes(id));
+      if(idHit||BLOCKED_PAGES.includes(p.rawPage)) return "diblokir manual";
+      const text = norm(p.text+" "+p.alt);
+      const neg = negRes.find(([,re])=>re.test(text));
+      if(neg) return `negative keyword: ${neg[0]}`;
+      if(mode==="loose") return null;
+      if(!text.trim()) return "tanpa teks deskripsi/tag";
+      if(!hasTok(text,"ceiling")) return "tidak memuat kata ceiling/plafon";
+      let toks = sigTokens(kw); if(!needPvc) toks = toks.filter(t=>t!=="pvc");
+      const hit = toks.filter(t=>hasTok(text,t)), miss = toks.filter(t=>!hit.includes(t));
+      if(mode==="exact"){ if(miss.length) return `kata belum cocok: ${miss.join(", ")}`; }
+      else if(hit.length < Math.ceil(toks.length/2)) return `kecocokan rendah (${hit.length}/${toks.length})`;
+      return null;
+    }
+    let cat = CATS[0], token = 0, gList = [], gIdx = 0;
+    function buildTabs(){
+      const t = $("#tabs");
+      CATS.forEach(c=>{const b=document.createElement("button");b.className="tab"+(c===cat?" on":"");b.textContent=c.name;b.setAttribute("role","tab");
+        b.onclick=()=>{cat=c;[...t.children].forEach(x=>x.classList.toggle("on",x===b));load();};t.appendChild(b);});
+    }
+    function fillKw(){
+      const s=$("#kwSel");s.innerHTML="";
+      const all=document.createElement("option");all.value="__all";all.textContent="Semua kata kunci (kategori ini)";s.appendChild(all);
+      cat.kw.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k;s.appendChild(o);});
+    }
+    function lnk(href,txt){const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=txt;return a;}
+    function credit(p){
+      const frag=document.createDocumentFragment();
+      frag.append("Foto: ",lnk(p.authorUrl,p.author));
+      if(p.source==="commons") frag.append(" · ",lnk(p.page,p.license));
+      else frag.append(" di ",lnk(p.page,SRC_LABEL[p.source]));
+      return frag;
+    }
+    function card(p){
+      const f=document.createElement("figure");f.className="gal-card";
+      const im=document.createElement("img");im.loading="lazy";im.src=p.img;im.alt=p.alt;im.referrerPolicy="no-referrer";
+      im.onclick=()=>openBox(p);
+      f.appendChild(im);return f;
+    }
+    function showAt(i){
+      if(!gList.length)return;
+      gIdx=(i+gList.length)%gList.length;
+      const p=gList[gIdx];
+      $("#big").src=p.full;$("#big").alt=p.alt;
+      const c=$("#cap");c.textContent="";c.appendChild(credit(p));
+      const multi=gList.length>1;$("#prev").hidden=!multi;$("#next").hidden=!multi;
+    }
+    function openBox(p){gIdx=Math.max(0,gList.indexOf(p));showAt(gIdx);$("#dlg").showModal();}
+    async function load(){
+      $("#catTitle").textContent=cat.name;$("#catSlug").textContent=cat.slug;
+      fillKw();
+      ["kwSel","srcSel","perSel","modeSel"].forEach(i=>$("#"+i).onchange=run);
+      $("#pvcChk").onchange=run;
+      return run();
+    }
+    async function run(){
+      const my=++token, grid=$("#grid"), notice=$("#notice");
+      const kwv=$("#kwSel").value, kws=kwv==="__all"?cat.kw.slice(0,3):[kwv];
+      const srcs=$("#srcSel").value==="all"?Object.keys(adapters):[$("#srcSel").value];
+      const n=+$("#perSel").value, mode=$("#modeSel").value, needPvc=$("#pvcChk").checked;
+      grid.innerHTML="";for(let i=0;i<8;i++){const d=document.createElement("div");d.className="gal-skel";d.style.height=(160+(i*37)%120)+"px";grid.appendChild(d);}
+      notice.innerHTML="";
+      const jobs=[];kws.forEach(k=>srcs.forEach(s=>jobs.push(adapters[s](k,n,mode==="exact").then(r=>({ok:1,k,s,r}),e=>({ok:0,s,e:e.message})))));
+      const res=await Promise.all(jobs);
+      if(my!==token)return;
+      const accepted=[],seen=new Set();
+      res.filter(x=>x.ok).forEach(x=>{
+        let taken=0;
+        x.r.forEach(p=>{
+          if(seen.has(p.page))return; seen.add(p.page);
+          const why=judge(p,x.k,mode,needPvc);
+          if(!why && taken<n){accepted.push(p);taken++;}
+        });
+      });
+      const failed=[...new Set(res.filter(x=>!x.ok&&x.e!=="NO_KEY").map(x=>SRC_LABEL[x.s]))];
+      if(failed.length){const d=document.createElement("div");d.className="gal-notice";d.textContent=`Gagal memuat dari: ${failed.join(", ")}.`;notice.appendChild(d);}
+      grid.innerHTML="";
+      gList=accepted;
+      if(!accepted.length){const e=document.createElement("div");e.className="gal-empty";e.textContent="Tidak ada gambar yang lolos filter. Coba mode \"Seimbang\", matikan \"Wajib kata PVC\", atau ganti kata kunci.";grid.appendChild(e);$("#count").textContent="";return;}
+      accepted.forEach(p=>grid.appendChild(card(p)));
+      $("#count").textContent=`${accepted.length} gambar`;
+    }
+    $("#x").onclick=()=>$("#dlg").close();
+    $("#prev").onclick=e=>{e.stopPropagation();showAt(gIdx-1);};
+    $("#next").onclick=e=>{e.stopPropagation();showAt(gIdx+1);};
+    $("#dlg").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();showAt(gIdx-1);}else if(e.key==="ArrowRight"){e.preventDefault();showAt(gIdx+1);}});
+    let tx=null;
+    $("#big").addEventListener("touchstart",e=>{tx=e.changedTouches[0].clientX;},{passive:true});
+    $("#big").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)showAt(dx<0?gIdx+1:gIdx-1);},{passive:true});
+    $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")e.target.close();});
+    buildTabs();load();
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .gal-shell { background: #0f1115; color: #e8eaf0; min-height: 75vh; }
+  .gal-hero { padding: 3.5rem 0 2rem; text-align: center; background: radial-gradient(900px 300px at 50% -50px, #2a2214, transparent); }
+  .gal-tag { color: #e4cc9b; letter-spacing: 0.18em; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+  .gal-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0.5rem 0; color: #ffffff; }
+  .gal-hero p { color: #cbd5e1; max-width: 640px; margin: 0 auto; text-align: center !important; }
+  .gal-bar { position: sticky; top: 72px; z-index: 5; background: rgba(15, 17, 21, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid #262b36; padding: 12px 0; }
+  .gal-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .gal-tabs::-webkit-scrollbar { display: none; }
+  .gal-tabs .tab { white-space: nowrap; border: 1px solid #334155; background: #171a21; color: #e2e8f0; padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem; }
+  .gal-tabs .tab.on { background: #d4a24c; color: #14110a; border-color: #d4a24c; font-weight: 700; }
+  .gal-ctrl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+  .gal-ctrl select { background: #171a21; border: 1px solid #334155; color: #f8fafc; padding: 7px 10px; border-radius: 8px; font-size: 0.84rem; }
+  .gal-ctrl label { font-size: 0.82rem; color: #cbd5e1; display: inline-flex; align-items: center; gap: 6px; }
+  .gal-main { padding: 28px 0 60px; }
+  .gal-sec-h { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 16px; }
+  .gal-sec-h h2 { margin: 0; font-size: 1.45rem; color: #ffffff; }
+  .gal-sec-h small { color: #cbd5e1; }
+  .gal-grid { columns: 4 260px; column-gap: 16px; }
+  .gal-card { break-inside: avoid; margin: 0 0 16px; background: #171a21; border: 1px solid #262b36; border-radius: 14px; overflow: hidden; }
+  .gal-card img { display: block; width: 100%; height: auto; cursor: zoom-in; background: #222; }
+  .gal-meta { padding: 10px 12px; font-size: 0.78rem; color: #cbd5e1; }
+  .gal-meta a { color: #e4cc9b; text-decoration: underline; }
+  .gal-notice { background: #1d1a12; border: 1px solid #4a3b1a; color: #f5e6ba; padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; margin-bottom: 16px; }
+  .gal-empty { color: #cbd5e1; padding: 30px; text-align: center; border: 1px dashed #334155; border-radius: 14px; }
+  .gal-skel { height: 220px; border-radius: 14px; background: linear-gradient(90deg, #171a21, #20242d, #171a21); background-size: 200% 100%; animation: galSkel 1.2s infinite; margin-bottom: 16px; break-inside: avoid; }
+  @keyframes galSkel { to { background-position: -200% 0; } }
+  .gal-cta { text-align: center; margin-top: 36px; }
+  .gal-cta a { display: inline-flex; align-items: center; gap: 10px; background: #16a34a; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .gal-cta a:hover { background: #15803d; }
+  .gal-source-note { text-align: center !important; font-size: 0.82rem; color: #cbd5e1; margin-top: 16px; }
+  .gal-source-note a { color: #e4cc9b; text-decoration: underline; }
+  .gal-dlg { border: 0; background: transparent; max-width: 92vw; max-height: 92vh; padding: 0; }
+  .gal-dlg::backdrop { background: rgba(0, 0, 0, 0.88); }
+  .gal-dlg img { max-width: 92vw; max-height: 80vh; border-radius: 12px; display: block; margin: auto; }
+  .gal-dlg .cap { color: #f1f5f9; text-align: center; font-size: 0.85rem; margin-top: 8px; }
+  .gal-dlg .cap a { color: #e4cc9b; }
+  .gal-dlg button { position: fixed; top: 14px; right: 18px; background: rgba(0, 0, 0, 0.72); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; width: 38px; height: 38px; cursor: pointer; }
+  .gal-dlg button.nav { top: 50%; right: auto; transform: translateY(-50%); width: 46px; height: 46px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; }
+  .gal-dlg button.nav[hidden] { display: none; }
+  .gal-dlg #prev { left: 14px; }
+  .gal-dlg #next { right: 14px !important; left: auto; }
+</style>

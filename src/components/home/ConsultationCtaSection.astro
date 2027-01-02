@@ -21,6 +21,9 @@ import Typography from '../foundation/Typography.astro';
           <Typography variant="body" measure>
             {FINAL_CTA_DATA.description}
           </Typography>
+          <p class="ga-trust-strip-line">
+            Pusat Delanggu: Jl. Mondokaki No. 330, Karang, Klaten &bull; Cabang: Kartasura &amp; Wonogiri &bull; Mas Otello (0821-5724-9454) / Mbak Evita (0821-3451-6288)
+          </p>
           <div class="ga-cta-group">
             <Button
               href={FINAL_CTA_DATA.primaryCtaHref}
@@ -30,8 +33,11 @@ import Typography from '../foundation/Typography.astro';
             >
               {FINAL_CTA_DATA.primaryCtaLabel}
             </Button>
+            <Button href="/kalkulator/" variant="secondary" size="lg">
+              Hitung Biaya
+            </Button>
             <Button href="#kategori-material" variant="ghost-dark" size="lg">
-              Lihat Kembali Kategori Material
+              Lihat Kategori
             </Button>
           </div>
         </Stack>

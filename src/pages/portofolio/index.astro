@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/foundation/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../data/siteConfig';
+import rawEmbeds from '../../data/socialEmbeds.json';
+
+const title = 'Portofolio Resmi Sosial Media Griya Alfath | Solo Raya';
+const description =
+  'Dokumentasi video pemasangan plafon PVC, wall panel, baja ringan, dan aktivitas gudang langsung dari akun sosial media resmi Griya Alfath Group.';
+
+const breadcrumbItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Portofolio', href: '/portofolio/' },
+];
+
+const allEmbeds = rawEmbeds as Array<{
+  platform: 'youtube' | 'tiktok' | 'instagram' | 'facebook';
+  url: string;
+  embedUrl: string;
+  title: string;
+  keywords: string;
+  isVertical: boolean;
+}>;
+
+const portfolioEmbeds = [
+  ...allEmbeds.filter((e) => e.platform === 'youtube').slice(0, 3),
+  ...allEmbeds.filter((e) => e.platform === 'tiktok').slice(0, 3),
+  ...allEmbeds.filter((e) => e.platform === 'instagram').slice(0, 3),
+  ...allEmbeds.filter((e) => e.platform === 'facebook').slice(0, 3),
+];
+
+const platformLabel: Record<string, string> = {
+  youtube: 'YouTube Resmi',
+  tiktok: 'TikTok Resmi',
+  instagram: 'Instagram Resmi',
+  facebook: 'Facebook Reels Resmi',
+};
+
+const portofolioWaHref = `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(
+  'Halo Griya Alfath, saya melihat portofolio video pemasangan dan ingin konsultasi kebutuhan material.'
+)}`;
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/portofolio/">
+  <Breadcrumb slot="breadcrumb" items={breadcrumbItems} />
+
+  <section class="pf-hero">
+    <div class="ga-container">
+      <div class="pf-hero__inner">
+        <span class="pf-eyebrow">Portofolio Resmi Griya Alfath Group</span>
+        <h1>Dokumentasi Pekerjaan &amp; Distribusi Material</h1>
+        <p>
+          Seluruh video dan postingan berikut bersumber langsung dari kanal resmi YouTube, TikTok,
+          Instagram, dan Facebook Griya Alfath (Plafon PVC Solo).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ga-section">
+    <div class="ga-container">
+      <div class="pf-head">
+        <span class="pf-eyebrow pf-eyebrow--dark">Dokumentasi Sosial Media</span>
+        <h2>Hasil Pemasangan &amp; Aktivitas Gudang</h2>
+        <p>
+          Tinjau proyek pemasangan rumah tinggal, bangunan komersial, serta stok material kami di
+          Solo Raya.
+        </p>
+      </div>
+
+      <div class="pf-grid">
+        {portfolioEmbeds.map((item) => (
+          <article class="pf-card">
+            <div class:list={['pf-frame', item.isVertical && 'is-vertical']}>
+              <iframe
+                src={item.embedUrl}
+                title={item.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+            <div class="pf-body">
+              <span class="pf-badge">{platformLabel[item.platform] ?? item.platform}</span>
+              <h3>{item.title}</h3>
+              <a href={item.url} target="_blank" rel="noopener noreferrer" class="pf-link">
+                Lihat Postingan &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-cta">
+    <div class="ga-container pf-cta__inner">
+      <div>
+        <h2>Siap Konsultasi Material atau Pemasangan?</h2>
+        <p>
+          Kirim ukuran ruang atau kebutuhan proyek Anda via WhatsApp untuk mendapatkan rekomendasi
+          produk dan penawaran terbaik.
+        </p>
+      </div>
+      <a class="pf-cta__btn" href={portofolioWaHref} target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.04.89 2.19.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.74-.86.94-1.16.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
+        </svg>
+        <span>Konsultasi Sekarang</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pf-hero {
+    background: #101d35;
+    color: #ffffff;
+    padding: 4rem 0 3.5rem;
+  }
+  .pf-hero__inner {
+    max-width: 780px;
+  }
+  .pf-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e4cc9b;
+  }
+  .pf-eyebrow--dark {
+    color: #8c6635;
+  }
+  .pf-hero h1 {
+    color: #ffffff;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin: 0.65rem 0;
+  }
+  .pf-hero p {
+    color: #e2e8f0;
+    margin: 0;
+  }
+  .pf-head {
+    max-width: 700px;
+    margin-bottom: 2rem;
+  }
+  .pf-head h2 {
+    color: #101d35;
+    margin: 0.45rem 0;
+  }
+  .pf-head p {
+    color: #334155;
+    margin: 0;
+  }
+  .pf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .pf-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px rgba(16, 29, 53, 0.05);
+  }
+  .pf-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0f172a;
+  }
+  .pf-frame.is-vertical {
+    aspect-ratio: 9 / 14;
+  }
+  .pf-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .pf-body {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .pf-badge {
+    align-self: flex-start;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: #f0e6d3;
+    color: #101d35;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .pf-body h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: #101d35;
+  }
+  .pf-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #8c6635;
+    text-decoration: none;
+  }
+  .pf-link:hover {
+    text-decoration: underline;
+  }
+  .pf-cta {
+    background: #101d35;
+    color: #ffffff;
+    padding: 3.5rem 0;
+  }
+  .pf-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .pf-cta h2 {
+    margin: 0 0 0.4rem;
+    color: #ffffff;
+  }
+  .pf-cta p {
+    margin: 0;
+    color: #e2e8f0;
+  }
+  .pf-cta__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    background: #16a34a;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pf-cta__btn:hover {
+    background: #15803d;
+  }
+  @media (max-width: 980px) {
+    .pf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .pf-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

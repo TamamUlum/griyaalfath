@@ -13,8 +13,8 @@ import Typography from '../../components/foundation/Typography.astro';
 import {
   CATALOG_CATEGORIES,
   CATALOG_HUB_META,
-  VERIFIED_SERIES_OVERVIEW,
 } from '../../data/productCatalog';
+import { CATALOG_PDF_DOWNLOADS, griyaProducts } from '../../data/griyaProducts';
 import { SITE_CONFIG } from '../../data/siteConfig';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -114,32 +114,32 @@ const structuredData = {
 
           <div class="ga-cta-group">
             <Button href="#daftar-kategori" variant="primary" size="lg">
-              Lihat 8 Kategori Material
+              Lihat Kategori
             </Button>
             <Button href="/produk/plafon-pvc/" variant="secondary" size="lg">
-              Buka Katalog Plafon PVC
+              Lihat Katalog
             </Button>
           </div>
         </Stack>
 
-        <aside class="ga-catalog-summary-box" aria-label="Ringkasan struktur katalog terverifikasi">
+        <aside class="ga-catalog-summary-box" aria-label="Ringkasan pengadaan katalog material">
           <Badge variant="dark-gold">{SITE_CONFIG.hqLabel}</Badge>
           <Typography as="h2" variant="h3">
-            Struktur Katalog Berbasis Data Aktual
+            Pengadaan Material Eceran &amp; Proyek
           </Typography>
           <Typography variant="body">
-            Setiap kategori dan seri yang tampil di sini bersumber langsung dari inventaris brosur
-            serta sampel gudang terkurasi, tanpa klaim stok atau harga rekaan.
+            Konsultasikan kebutuhan plafon PVC, wall panel, hingga rangka atap bersama tim kami
+            untuk mendapatkan pilihan motif, estimasi volume, dan jadwal pengiriman ke lokasi Anda.
           </Typography>
 
           <div class="ga-catalog-metrics">
             <div>
-              <span class="ga-catalog-metric__label">Kategori Halaman Aktif</span>
-              <span class="ga-catalog-metric__value">{liveCategoriesCount} / {CATALOG_CATEGORIES.length} Kategori</span>
+              <span class="ga-catalog-metric__label">Kategori Material</span>
+              <span class="ga-catalog-metric__value">{CATALOG_CATEGORIES.length} Kategori Lengkap</span>
             </div>
             <div>
-              <span class="ga-catalog-metric__label">Aset Katalog Terdata</span>
-              <span class="ga-catalog-metric__value">{totalInventoryAssets} Aset</span>
+              <span class="ga-catalog-metric__label">Layanan Pengiriman</span>
+              <span class="ga-catalog-metric__value">Solo Raya &amp; Sekitarnya</span>
             </div>
           </div>
         </aside>
@@ -152,12 +152,12 @@ const structuredData = {
       <Stack gap={6}>
         <div class="ga-flex-between">
           <Stack gap={2}>
-            <Typography variant="eyebrow">Taksonomi Katalog</Typography>
+            <Typography variant="eyebrow">Kategori Produk</Typography>
             <Typography as="h2" id="kategori-list-heading" variant="h2">
               Delapan Kategori Material Griya Alfath
             </Typography>
           </Stack>
-          <Badge variant="accent">{liveCategoriesCount} Kategori Aktif · 1 Dalam Kurasi</Badge>
+          <Badge variant="accent">Retail &amp; Proyek</Badge>
         </div>
 
         <div class="ga-cat-directory-grid">
@@ -171,33 +171,108 @@ const structuredData = {
     <Container>
       <Stack gap={6}>
         <Stack gap={2}>
-          <Typography variant="eyebrow">Audit Entitas Produk &amp; Merek</Typography>
+          <Typography variant="eyebrow">Koleksi Produk Unggulan</Typography>
           <Typography as="h2" id="seri-overview-heading" variant="h2">
-            Ringkasan Seri &amp; Kelompok Kode Teridentifikasi
+            Daftar Produk &amp; Merek Material Griya Alfath
           </Typography>
           <Typography variant="muted" measure>
-            Griya Alfath membedakan secara jelas antara lini merek terkonfirmasi pada brosur dengan
-            kelompok kode motif atau sampel fisik yang masih menunggu konfirmasi pabrikan.
+            Jelajahi 17 lini produk utama plafon PVC, gypsum, baja ringan, galvalum, wall panel,
+            dan lis interior yang siap dikirim untuk kebutuhan rumah tinggal maupun proyek di Solo Raya.
           </Typography>
         </Stack>
 
-        <div class="ga-series-overview-grid">
+        <div class="ga-grid ga-grid--cols-3" style="gap: 1.25rem;">
           {
-            VERIFIED_SERIES_OVERVIEW.map((series) => (
-              <div class="ga-series-overview-item">
-                <div class="ga-flex-between">
-                  <Badge variant="neutral">{series.categoryName}</Badge>
+            griyaProducts.map((item) => (
+              <article class="ga-card ga-card--pad-md" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+                <div>
+                  <div style="aspect-ratio:16/10;overflow:hidden;border-radius:10px;margin-bottom:0.85rem;background:#f1f5f9;">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      width="480"
+                      height="300"
+                      style="width:100%;height:100%;object-fit:cover;display:block;"
+                    />
+                  </div>
+                  <div class="ga-flex-between" style="margin-bottom:0.5rem;">
+                    <Badge variant="neutral">{item.brand}</Badge>
+                    <span class="ga-text-xs" style="color:var(--color-text-muted);font-weight:600;">{item.category}</span>
+                  </div>
+                  <div style="margin-bottom:0.4rem;">
+                    <Typography as="h3" variant="h4">
+                      {item.name}
+                    </Typography>
+                  </div>
+                  <Typography variant="muted" class="ga-text-sm">
+                    {item.summary}
+                  </Typography>
                 </div>
-                <Typography as="h3" variant="h4">
-                  {series.seriesName}
-                </Typography>
-                <Typography variant="muted" class="ga-text-sm">
-                  {series.verificationLabel}
-                </Typography>
-                <Typography variant="body" class="ga-text-sm">
-                  {series.note}
-                </Typography>
-              </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <Button href={`/produk/${item.slug}/`} variant="secondary" size="sm">
+                    Lihat Detail
+                  </Button>
+                  <Button
+                    href={`https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(item.waText)}`}
+                    variant="whatsapp"
+                    size="sm"
+                    external
+                  >
+                    Tanya Produk
+                  </Button>
+                  {item.catalogPdfUrl && (
+                    <Button href={item.catalogPdfUrl} variant="primary" size="sm" external>
+                      Download Katalog
+                    </Button>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+
+  <Section id="download-katalog" surface="subtle" labelledBy="download-katalog-heading">
+    <Container>
+      <Stack gap={6}>
+        <Stack gap={2}>
+          <Typography variant="eyebrow">Brosur &amp; E-Catalog PDF</Typography>
+          <Typography as="h2" id="download-katalog-heading" variant="h2">
+            Download Katalog Produk Resmi
+          </Typography>
+          <Typography variant="muted" measure>
+            Unduh brosur dan katalog PDF untuk melihat kode motif, profil ukuran, serta pilihan seri
+            material sebelum berkonsultasi dengan tim kami.
+          </Typography>
+        </Stack>
+
+        <div class="ga-grid ga-grid--cols-3" style="gap: 1.25rem;">
+          {
+            CATALOG_PDF_DOWNLOADS.map((pdf) => (
+              <article class="ga-card ga-card--pad-md" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.85rem;">
+                <div>
+                  <Badge variant="accent">{pdf.brand}</Badge>
+                  <div style="margin:0.55rem 0 0.35rem;">
+                    <Typography as="h3" variant="h4">
+                      {pdf.title}
+                    </Typography>
+                  </div>
+                  <Typography variant="muted" class="ga-text-sm">
+                    {pdf.description}
+                  </Typography>
+                </div>
+                <Button href={pdf.url} variant="secondary" size="sm" external>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Download Katalog</span>
+                </Button>
+              </article>
             ))
           }
         </div>
@@ -209,8 +284,8 @@ const structuredData = {
     title="Butuh Penawaran Harga Eceran atau Proyek?"
     description="Sampaikan kategori material yang Anda butuhkan melalui WhatsApp resmi Griya Alfath untuk memperoleh konfirmasi harga terkini dan ketersediaan motif."
     whatsappHref={catalogWaHref}
-    ctaLabel="Konsultasi Katalog via WhatsApp"
+    ctaLabel="Konsultasi Sekarang"
     secondaryHref="/produk/plafon-pvc/"
-    secondaryLabel="Buka Kategori Plafon PVC"
+    secondaryLabel="Plafon PVC"
   />
 </BaseLayout>

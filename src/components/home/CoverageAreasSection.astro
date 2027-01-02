@@ -1,0 +1,147 @@
+---
+import BentoCard from '../foundation/BentoCard.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import OfficialIcon from '../foundation/OfficialIcon.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+
+const areas = [
+  {
+    city: 'Solo / Surakarta',
+    districts: 'Banjarsari, Jebres, Laweyan, Pasar Kliwon, Serengan, Manahan, Solo Baru.',
+    badge: 'Respon Cepat 24 Jam',
+    ctaLabel: 'Konsultasi Solo',
+  },
+  {
+    city: 'Sukoharjo',
+    districts: 'Kartasura, Grogol, Baki, Mojolaban, Sukoharjo Kota, Tawangsari, Nguter.',
+    badge: 'Cabang Kartasura & Survei Gratis',
+    ctaLabel: 'Konsultasi Sukoharjo',
+  },
+  {
+    city: 'Karanganyar',
+    districts: 'Colomadu, Jaten, Karanganyar Kota, Tasikmadu, Kebakkramat, Gondangrejo.',
+    badge: 'Gratis Survei Lokasi',
+    ctaLabel: 'Konsultasi Karanganyar',
+  },
+  {
+    city: 'Klaten',
+    districts: 'Delanggu, Klaten Utara, Klaten Tengah, Ceper, Polanharjo, Juwiring, Pedan.',
+    badge: 'Pusat Gudang Delanggu',
+    ctaLabel: 'Konsultasi Klaten',
+  },
+  {
+    city: 'Boyolali',
+    districts: 'Boyolali Kota, Ngemplak, Banyudono, Mojosongo, Teras, Sawit, Sambi.',
+    badge: 'Gratis Survei Lokasi',
+    ctaLabel: 'Konsultasi Boyolali',
+  },
+  {
+    city: 'Sragen',
+    districts: 'Sragen Kota, Masaran, Sidoharjo, Gemolong, Kalijambe, Karangmalang.',
+    badge: 'Gratis Survei Lokasi',
+    ctaLabel: 'Konsultasi Sragen',
+  },
+  {
+    city: 'Wonogiri',
+    districts: 'Wonogiri Kota, Selogiri, Ngadirojo, Wuryantoro, Pracimantoro.',
+    badge: 'Cabang Bulusulur & Survei Gratis',
+    ctaLabel: 'Konsultasi Wonogiri',
+  },
+];
+
+const buildWaUrl = (city: string) =>
+  `https://wa.me/6282157249454?text=${encodeURIComponent(
+    `Halo Mas Otello (Griya Alfath), saya berada di wilayah ${city} dan ingin konsultasi kebutuhan material/pemasangan plafon PVC.`
+  )}`;
+---
+
+<Section id="jangkauan-wilayah" surface="default" labelledBy="wilayah-heading">
+  <Container>
+    <Stack gap={6}>
+      <div class="ga-section-header">
+        <Typography variant="eyebrow">Jangkauan Wilayah Solo Raya</Typography>
+        <Typography as="h2" id="wilayah-heading" variant="h2">
+          Distribusi Material &amp; Dukungan Pemasangan Se-Solo Raya
+        </Typography>
+        <Typography variant="body" measure>
+          Pengiriman material dari gudang Delanggu, Kartasura, dan Wonogiri langsung ke lokasi proyek maupun rumah tinggal di seluruh Solo Raya.
+        </Typography>
+      </div>
+
+      <Grid variant="bento">
+        {areas.map((item, idx) => (
+          <BentoCard
+            variant={idx === 0 || idx === 3 ? 'subtle' : 'default'}
+            padding="md"
+            desktopSpan={idx < 3 ? 4 : 3}
+            tabletSpan={3}
+          >
+            <div class="coverage-card-inner">
+              <div class="coverage-head">
+                <h3 class="coverage-city">
+                  <OfficialIcon name="google-maps" size={18} />
+                  <span>{item.city}</span>
+                </h3>
+                <span class="coverage-badge">{item.badge}</span>
+              </div>
+              <p class="coverage-districts">{item.districts}</p>
+              <div class="coverage-cta">
+                <Button href={buildWaUrl(item.city)} variant="whatsapp" size="sm" fullWidth external>
+                  <span>{item.ctaLabel}</span>
+                </Button>
+              </div>
+            </div>
+          </BentoCard>
+        ))}
+      </Grid>
+    </Stack>
+  </Container>
+</Section>
+
+<style>
+  .coverage-card-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 0.75rem;
+  }
+  .coverage-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .coverage-city {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ga-primary, #202c35);
+  }
+  .coverage-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #047857;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+  }
+  .coverage-districts {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ga-text-muted, #475569);
+    flex: 1;
+  }
+  .coverage-cta {
+    margin-top: 0.25rem;
+  }
+</style>

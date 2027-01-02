@@ -1,5 +1,6 @@
 ---
 import type { ButtonSize, ButtonVariant } from '../../types/foundation';
+import OfficialIcon from './OfficialIcon.astro';
 
 interface Props {
   href?: string;
@@ -9,6 +10,7 @@ interface Props {
   fullWidth?: boolean;
   external?: boolean;
   disabled?: boolean;
+  hideIcon?: boolean;
   ariaLabel?: string;
   class?: string;
 }
@@ -21,6 +23,7 @@ const {
   fullWidth = false,
   external = false,
   disabled = false,
+  hideIcon = false,
   ariaLabel,
   class: className = '',
 } = Astro.props;
@@ -44,6 +47,7 @@ const classes = [
       aria-label={ariaLabel}
       aria-disabled={disabled ? 'true' : undefined}
     >
+      {variant === 'whatsapp' && !hideIcon && <OfficialIcon name="whatsapp" size={18} />}
       <slot />
     </a>
   ) : (
@@ -53,6 +57,7 @@ const classes = [
       disabled={disabled}
       aria-label={ariaLabel}
     >
+      {variant === 'whatsapp' && !hideIcon && <OfficialIcon name="whatsapp" size={18} />}
       <slot />
     </button>
   )

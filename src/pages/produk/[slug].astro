@@ -1,0 +1,257 @@
+---
+import Breadcrumb from '../../components/foundation/Breadcrumb.astro';
+import Button from '../../components/foundation/Button.astro';
+import Container from '../../components/foundation/Container.astro';
+import Section from '../../components/foundation/Section.astro';
+import Stack from '../../components/foundation/Stack.astro';
+import Typography from '../../components/foundation/Typography.astro';
+import { griyaProducts, type GriyaProductItem } from '../../data/griyaProducts';
+import { SITE_CONFIG } from '../../data/siteConfig';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return griyaProducts.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: GriyaProductItem;
+}
+
+const { product } = Astro.props;
+const canonicalPath = `/produk/${product.slug}/`;
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.canonicalOrigin).toString();
+const ogImageUrl = new URL(product.image, SITE_CONFIG.canonicalOrigin).toString();
+const isGypsumBlocked = product.slug.includes('gypsum');
+
+const breadcrumbItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Produk', href: '/produk/' },
+  { label: product.name, href: canonicalPath },
+];
+
+const relatedProducts = griyaProducts
+  .filter((p) => p.slug !== product.slug)
+  .slice(0, 3);
+
+const waHref = `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(product.waText)}`;
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.summary,
+  image: ogImageUrl,
+  brand: {
+    '@type': 'Brand',
+    name: product.brand,
+  },
+  url: canonicalUrl,
+};
+---
+
+<BaseLayout
+  title={`${product.name} — Griya Alfath Solo Raya`}
+  description={product.summary}
+  canonicalPath={canonicalPath}
+  robots={isGypsumBlocked ? 'noindex, follow' : 'index, follow'}
+  ogImage={ogImageUrl}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+  </Fragment>
+
+  <Breadcrumb slot="breadcrumb" items={breadcrumbItems} />
+
+  <Section surface="default" labelledBy="product-title">
+    <Container>
+      <div class="ga-prod-detail-grid">
+        <div class="ga-prod-media">
+          <img
+            src={product.image}
+            alt={`${product.name} — Griya Alfath`}
+            width="960"
+            height="640"
+            class="ga-prod-img"
+            loading="eager"
+          />
+          {product.gallery && product.gallery.length > 1 && (
+            <div class="ga-prod-gallery">
+              {product.gallery.map((imgSrc, idx) => (
+                <img
+                  src={imgSrc}
+                  alt={`${product.name} gambar ${idx + 1}`}
+                  width="180"
+                  height="120"
+                  loading="lazy"
+                  class="ga-prod-thumb"
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        <Stack gap={4}>
+          <div class="ga-prod-badges">
+            <span class="ga-badge">{product.category}</span>
+            <span class="ga-badge">Merek: {product.brand}</span>
+          </div>
+          <Typography as="h1" id="product-title" variant="display">
+            {product.name}
+          </Typography>
+          <Typography variant="body">{product.summary}</Typography>
+
+          <ul class="ga-prod-specs">
+            {product.specs.map((spec) => (
+              <li>{spec}</li>
+            ))}
+          </ul>
+
+          <p class="ga-prod-trust">Material Berkualitas, Layanan Aplikator Ahli</p>
+
+          <div class="ga-cta-group">
+            <Button href={waHref} variant="whatsapp" size="lg" external>
+              Tanya Produk
+            </Button>
+            <Button href="/kalkulator/" variant="secondary" size="lg">
+              Hitung Biaya
+            </Button>
+            {
+              product.catalogPdfUrl && (
+                <Button href={product.catalogPdfUrl} variant="secondary" size="lg" external>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Download Katalog</span>
+                </Button>
+              )
+            }
+          </div>
+        </Stack>
+      </div>
+    </Container>
+  </Section>
+
+  <Section surface="subtle" labelledBy="related-prod-heading">
+    <Container>
+      <Stack gap={6}>
+        <Typography as="h2" id="related-prod-heading" variant="h2">
+          Produk Material Terkait Lainnya
+        </Typography>
+        <div class="ga-grid ga-grid--cols-3" style="gap: 1.25rem;">
+          {relatedProducts.map((rel) => (
+            <article class="ga-card ga-rel-card">
+              <img
+                src={rel.image}
+                alt={rel.name}
+                width="640"
+                height="400"
+                loading="lazy"
+                class="ga-rel-img"
+              />
+              <div class="ga-rel-body">
+                <span class="ga-badge">{rel.brand}</span>
+                <h3>{rel.name}</h3>
+                <p>{rel.summary}</p>
+                <Button href={`/produk/${rel.slug}/`} variant="secondary" size="sm" fullWidth>
+                  Lihat Produk
+                </Button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Stack>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  .ga-prod-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .ga-prod-detail-grid {
+      grid-template-columns: 1.05fr 1fr;
+      gap: 3rem;
+    }
+  }
+  .ga-prod-media {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--color-border, #e6e3dc);
+    background: #fff;
+  }
+  .ga-prod-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+  .ga-prod-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 0.65rem;
+    padding: 0.85rem;
+    background: #f8fafc;
+    border-top: 1px solid var(--color-border, #e6e3dc);
+  }
+  .ga-prod-thumb {
+    width: 100%;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--color-border, #e6e3dc);
+    display: block;
+  }
+  .ga-prod-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ga-prod-specs {
+    list-style: disc;
+    padding-left: 1.35rem;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .ga-prod-trust {
+    font-weight: 700;
+    color: var(--color-primary, #202c35);
+    margin: 0;
+  }
+  .ga-rel-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+  }
+  .ga-rel-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+  .ga-rel-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+  }
+  .ga-rel-body h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .ga-rel-body p {
+    font-size: 0.88rem;
+    flex: 1;
+  }
+</style>

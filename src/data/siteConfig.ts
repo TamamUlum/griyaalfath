@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   businessTitle: 'Supplier & Distributor Material Plafon dan Interior',
   shortTagline: 'Material Plafon & Interior',
   canonicalOrigin: 'https://griyaalfath.com',
-  hqLabel: 'HQ Delanggu (Solo Raya)',
+  hqLabel: 'Solo Raya (Delanggu · Kartasura · Wonogiri)',
   serviceRegion: 'Solo Raya & sekitarnya',
   whatsappDisplay: '0821-5724-9454',
   whatsappE164: '6282157249454',
@@ -45,47 +45,30 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
     label: 'Produk',
     href: '/produk/',
     children: PRODUCT_CATEGORIES.map((category) => ({
-      label: category.isLiveRoute ? category.name : `${category.name} (Konsultasi)`,
+      label: category.name,
       href: category.navHref,
       description: category.shortDesc,
     })),
   },
   {
-    id: 'brand',
-    label: 'Merek & Seri',
-    href: '/produk/#seri-terdata',
+    id: 'gallery',
+    label: 'Galeri & Inspirasi',
+    href: '/gallery/',
   },
   {
-    id: 'layanan',
-    label: 'Layanan',
-    href: '/#layanan-pemasangan',
-    children: [
-      {
-        label: 'Dukungan Jasa Pemasangan',
-        href: '/#layanan-pemasangan',
-        description: 'Dukungan pemasangan profesional sebagai layanan pelengkap distribusi material.',
-      },
-      {
-        label: 'Galeri Proyek & Operasional',
-        href: '/#galeri-visual',
-        description: 'Dokumentasi hasil aplikasi interior, stok gudang, dan sampel profil.',
-      },
-      {
-        label: 'Konsultasi Proyek B2B & Retail',
-        href: '/#konsultasi-whatsapp',
-        description: 'Diskusikan kebutuhan volume proyek atau eceran langsung via WhatsApp.',
-      },
-    ],
+    id: 'portofolio',
+    label: 'Portofolio',
+    href: '/portofolio/',
   },
   {
-    id: 'faq',
-    label: 'FAQ',
-    href: '/#faq',
+    id: 'kalkulator',
+    label: 'Kalkulator',
+    href: '/kalkulator/',
   },
   {
-    id: 'profil',
-    label: 'Profil',
-    href: '/#keunggulan-layanan',
+    id: 'blog',
+    label: 'Artikel & Panduan',
+    href: '/blog/',
   },
   {
     id: 'kontak',
@@ -96,15 +79,15 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
 
 export const FOOTER_COLUMNS = {
   materialLinks: PRODUCT_CATEGORIES.map((c) => ({
-    label: c.isLiveRoute ? c.name : `${c.name} (Konsultasi WA)`,
+    label: c.name,
     href: c.navHref,
   })),
   companyLinks: [
     { label: 'Semua Katalog Produk', href: '/produk/' },
-    { label: 'Merek & Seri Terdata', href: '/produk/#seri-terdata' },
-    { label: 'Layanan Pemasangan', href: '/#layanan-pemasangan' },
-    { label: 'Galeri & Sampel', href: '/#galeri-visual' },
-    { label: 'Pertanyaan Umum (FAQ)', href: '/#faq' },
-    { label: 'Konsultasi & Penawaran', href: '/#konsultasi-whatsapp' },
+    { label: 'Galeri & Inspirasi', href: '/gallery/' },
+    { label: 'Portofolio Pemasangan', href: '/portofolio/' },
+    { label: 'Kalkulator Estimasi', href: '/kalkulator/' },
+    { label: 'Artikel & Panduan', href: '/blog/' },
+    { label: 'Konsultasi WhatsApp', href: '/#konsultasi-whatsapp' },
   ],
 } as const;

@@ -1,0 +1,94 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  articleTitle: string;
+  canonicalUrl: string;
+}
+
+const { title, description, articleTitle, canonicalUrl } = Astro.props;
+
+const waMessage = `Halo Tim Teknis Griya Alfath, saya membaca artikel "${articleTitle}" (${canonicalUrl}) dan ingin konsultasi kebutuhan material serta estimasi pemasangan.`;
+const waOtelloHref = `https://wa.me/6282157249454?text=${encodeURIComponent(waMessage)}`;
+const waEvitaHref = `https://wa.me/6282134516288?text=${encodeURIComponent(waMessage)}`;
+---
+
+<aside class="ga-sidebar-cta" aria-label="Konsultasi WhatsApp Griya Alfath">
+  <h2 class="ga-sidebar-cta__title">{title}</h2>
+  <p class="ga-sidebar-cta__desc">{description}</p>
+  <a
+    href={waOtelloHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="ga-sidebar-cta__btn"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.04.89 2.19.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.74-.86.94-1.16.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
+    </svg>
+    <span>Tanya Tim Teknis</span>
+  </a>
+  <div class="ga-sidebar-cta__admins">
+    <a href={waOtelloHref} target="_blank" rel="noopener noreferrer">Mas Otello: 0821-5724-9454</a>
+    <a href={waEvitaHref} target="_blank" rel="noopener noreferrer">Mbak Evita: 0821-3451-6288</a>
+  </div>
+</aside>
+
+<style>
+  .ga-sidebar-cta {
+    background: #101d35;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 10px 26px rgba(16, 29, 53, 0.14);
+  }
+  .ga-sidebar-cta__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: #e4cc9b;
+  }
+  .ga-sidebar-cta__desc {
+    margin: 0 0 1rem;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+    text-align: justify;
+    text-justify: inter-word;
+  }
+  .ga-sidebar-cta__btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1rem;
+    border-radius: 10px;
+    background: #16a34a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .ga-sidebar-cta__btn:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+  }
+  .ga-sidebar-cta__admins {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.78);
+    text-align: center;
+  }
+  .ga-sidebar-cta__admins a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ga-sidebar-cta__admins a:hover {
+    color: #e4cc9b;
+    text-decoration: underline;
+  }
+</style>

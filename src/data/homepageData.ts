@@ -63,9 +63,9 @@ function makeWhatsappLink(topic: string): string {
 }
 
 export const HOMEPAGE_META = {
-  title: 'Griya Alfath — Supplier & Distributor Plafon PVC & Material Interior Solo Raya',
+  title: 'Griya Alfath — Supplier Plafon PVC & Material Solo Raya',
   description:
-    'Supplier dan distributor material plafon PVC, wall panel, WPC, wall moulding, gypsum, baja ringan, dan galvalum dari HQ Delanggu untuk kebutuhan rumah hingga proyek di Solo Raya.',
+    'Supplier dan distributor plafon PVC, wall panel WPC, wall moulding, gypsum, dan baja ringan di Solo Raya. Melayani pembelian material hingga proyek.',
   canonicalPath: '/',
   ogImage: 'https://griyaalfath.com/assets/images/hero/plafon-pvc-interior-pemasangan-056-1280w.webp',
 } as const;
@@ -73,15 +73,15 @@ export const HOMEPAGE_META = {
 export const HERO_DATA = {
   eyebrow: 'Supplier & Distributor Material Plafon dan Interior',
   hqBadge: SITE_CONFIG.hqLabel,
-  headline: 'Material Plafon PVC, Wall Decor & Rangka Interior untuk Rumah hingga Proyek',
+  headline: 'Supplier Plafon PVC & Material Interior Solo Raya',
   supportingCopy:
-    'Griya Alfath berfokus pada penyediaan material plafon dan interior untuk pembelian eceran maupun kebutuhan pengadaan proyek, dilengkapi dukungan layanan pemasangan yang dapat disesuaikan.',
+    'Griya Alfath adalah supplier dan distributor plafon PVC, wall panel WPC, wall moulding, gypsum, dan rangka baja ringan di Solo Raya untuk pemilik rumah maupun kontraktor agar pengadaan material lebih cepat dan siap pasang.',
   primaryCta: {
-    label: 'Jelajahi 8 Kategori Material',
+    label: 'Lihat Katalog',
     href: '#kategori-material',
   },
   secondaryCta: {
-    label: `Konsultasi WhatsApp (${SITE_CONFIG.whatsappDisplay})`,
+    label: 'Konsultasi Sekarang',
     href: makeWhatsappLink('kebutuhan material plafon dan interior'),
   },
   quickSpecs: [
@@ -256,11 +256,11 @@ export const INSTALLATION_SUPPORT_DATA = {
     },
   ] satisfies InstallationScopeItem[],
   ctaMaterialOnly: {
-    label: 'Konsultasi Material Saja',
+    label: 'Beli Material',
     href: makeWhatsappLink('pembelian material saja tanpa pemasangan'),
   },
   ctaWithInstall: {
-    label: 'Konsultasi Paket Terpasang',
+    label: 'Paket Terpasang',
     href: makeWhatsappLink('informasi material dan jasa pemasangan'),
   },
 } as const;
@@ -357,22 +357,27 @@ export const FAQ_ITEMS: FaqEntry[] = [
   {
     question: 'Apakah Griya Alfath melayani pembelian material saja tanpa jasa pemasangan?',
     answer:
-      'Ya. Fokus utama Griya Alfath adalah sebagai supplier dan distributor material plafon PVC, aksesoris, wall panel, wall moulding, WPC, gypsum, baja ringan, dan galvalum. Layanan pemasangan tersedia sebagai dukungan pelengkap apabila pelanggan juga membutuhkan eksekusi pemasangan.',
+      'Ya. Griya Alfath berfokus sebagai supplier dan distributor plafon PVC, aksesoris, wall panel, wall moulding, WPC, gypsum, baja ringan, dan galvalum. Jasa pemasangan tersedia sebagai layanan pelengkap sesuai kebutuhan.',
   },
   {
     question: 'Kategori material apa saja yang tersedia di Griya Alfath?',
     answer:
-      'Katalog material mencakup 8 kategori utama: Plafon PVC, Aksesoris Plafon, Wall Panel, Wall Moulding, WPC, Gypsum, Baja Ringan, dan Galvalum.',
+      'Katalog kami mencakup 8 kategori utama: Plafon PVC, Aksesoris Plafon, Wall Panel, Wall Moulding, WPC, Gypsum, Baja Ringan, dan Galvalum.',
   },
   {
-    question: 'Bagaimana cara menanyakan harga terbaru, ketersediaan motif, atau kebutuhan proyek?',
+    question: 'Berapa kisaran paket pemasangan plafon PVC terima jadi?',
     answer:
-      'Informasi harga eceran maupun pengadaan proyek serta ketersediaan motif aktual dapat dikonfirmasikan langsung kepada tim Griya Alfath melalui WhatsApp resmi di 0821-5724-9454.',
+      'Tersedia Paket Flat Minimalis Biasa (Rp 185.000/m²), Paket Drop Ceiling 1 Trap (Rp 250.000/m²), dan Paket Luxury Drop Ceiling (Rp 350.000/m²). Simulasi awal dapat dihitung melalui halaman kalkulator.',
   },
   {
-    question: 'Di mana lokasi pusat operasional Griya Alfath?',
+    question: 'Bagaimana cara menanyakan harga terbaru, motif, atau kebutuhan proyek B2B?',
     answer:
-      'Pusat operasional Griya Alfath berlokasi di HQ Delanggu dan melayani konsultasi kebutuhan material maupun pemasangan untuk area Solo Raya dan sekitarnya melalui WhatsApp 0821-5724-9454.',
+      'Konfirmasi harga eceran, pengadaan proyek, dan stok motif aktual dapat dilakukan langsung via WhatsApp Mas Otello (0821-5724-9454) atau Mbak Evita (0821-3451-6288).',
+  },
+  {
+    question: 'Di mana lokasi pusat dan cabang Griya Alfath?',
+    answer:
+      'Pusat operasional berada di Jl. Mondokaki No. 330, Karang, Delanggu, Klaten, didukung cabang Kartasura (Sukoharjo) dan Bulusulur (Wonogiri) untuk melayani seluruh wilayah Solo Raya.',
   },
 ];
 
@@ -381,6 +386,6 @@ export const FINAL_CTA_DATA = {
   title: 'Diskusikan Kebutuhan Material Plafon & Interior Anda Sekarang',
   description:
     'Kirimkan gambaran kebutuhan ukuran ruang, kode motif pilihan, atau kebutuhan volume proyek melalui WhatsApp resmi Griya Alfath (HQ Delanggu).',
-  primaryCtaLabel: `Chat WhatsApp (${SITE_CONFIG.whatsappDisplay})`,
+  primaryCtaLabel: 'Hubungi Kami',
   primaryCtaHref: makeWhatsappLink('permintaan informasi produk atau penawaran material'),
 } as const;

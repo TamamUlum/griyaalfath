@@ -1,0 +1,96 @@
+---
+import { SITE_CONFIG } from '../../data/siteConfig';
+import BentoCard from '../foundation/BentoCard.astro';
+import Button from '../foundation/Button.astro';
+import Container from '../foundation/Container.astro';
+import Grid from '../foundation/Grid.astro';
+import Section from '../foundation/Section.astro';
+import Stack from '../foundation/Stack.astro';
+import Typography from '../foundation/Typography.astro';
+
+const steps = [
+  {
+    num: '01',
+    title: 'Konsultasi & Pilih Motif',
+    desc: 'Kirim ukuran ruang atau jenis material yang dibutuhkan (eceran maupun partai proyek), lalu pilih motif panel, wall decor, atau rangka.',
+  },
+  {
+    num: '02',
+    title: 'Hitung Estimasi & Survei',
+    desc: 'Gunakan kalkulator biaya online untuk simulasi awal atau jadwalkan survei pengukuran lokasi di wilayah Solo Raya.',
+  },
+  {
+    num: '03',
+    title: 'Pengiriman dari Gudang',
+    desc: 'Material disiapkan dari jaringan stok Delanggu, Kartasura, atau Wonogiri agar pengiriman ke lokasi proyek tepat waktu.',
+  },
+  {
+    num: '04',
+    title: 'Pasang Sendiri atau Tim Kami',
+    desc: 'Gunakan tukang pilihan Anda untuk pembelian material lepas, atau pilih layanan pemasangan terima jadi dari aplikator Griya Alfath.',
+  },
+];
+---
+
+<Section id="cara-pemesanan" surface="subtle" labelledBy="workflow-heading">
+  <Container>
+    <Stack gap={6}>
+      <div class="ga-flex-between">
+        <Stack gap={2}>
+          <Typography variant="eyebrow">Alur Pengadaan Material &amp; Proyek</Typography>
+          <Typography as="h2" id="workflow-heading" variant="h2">
+            Cara Kerja Pemesanan di Griya Alfath
+          </Typography>
+          <Typography variant="muted" measure>
+            Proses pengadaan yang jelas dari tahap pemilihan motif hingga pengiriman material dan opsi pemasangan di lokasi.
+          </Typography>
+        </Stack>
+        <div class="ga-cta-group">
+          <Button href="/kalkulator/" variant="primary" size="md">
+            Hitung Biaya
+          </Button>
+          <Button href={SITE_CONFIG.whatsappHref} variant="whatsapp" size="md" external>
+            Konsultasi Sekarang
+          </Button>
+        </div>
+      </div>
+
+      <Grid variant="bento">
+        {steps.map((step, idx) => (
+          <BentoCard
+            variant={idx === 0 ? 'highlight' : 'default'}
+            padding="md"
+            desktopSpan={3}
+            tabletSpan={3}
+          >
+            <Stack gap={2}>
+              <span class="ga-step-num">{step.num}</span>
+              <Typography as="h3" variant="h4">
+                {step.title}
+              </Typography>
+              <Typography variant="muted" class="ga-text-sm">
+                {step.desc}
+              </Typography>
+            </Stack>
+          </BentoCard>
+        ))}
+      </Grid>
+    </Stack>
+  </Container>
+</Section>
+
+<style>
+  .ga-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--color-primary, #202c35);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+</style>

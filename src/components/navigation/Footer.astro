@@ -1,6 +1,15 @@
 ---
 import { FOOTER_COLUMNS, SITE_CONFIG } from '../../data/siteConfig';
 import Button from '../foundation/Button.astro';
+import OfficialIcon from '../foundation/OfficialIcon.astro';
+
+const socialLinks = [
+  { name: 'instagram' as const, label: 'Instagram Griya Alfath (@plafonpvcsolo)', href: 'https://www.instagram.com/plafonpvcsolo/' },
+  { name: 'tiktok' as const, label: 'TikTok Griya Alfath (@plafonpvcsolo)', href: 'https://www.tiktok.com/@plafonpvcsolo' },
+  { name: 'facebook' as const, label: 'Facebook Plafon PVC Solo', href: 'https://www.facebook.com/plavonpvcsolo/' },
+  { name: 'youtube' as const, label: 'YouTube Plafon PVC Alfath', href: 'https://www.youtube.com/@PlafonPVCAlfath' },
+  { name: 'google-maps' as const, label: 'Google Maps Griya Alfath Delanggu', href: 'https://www.google.com/maps/search/?api=1&query=Griya+Alfath+Plafon+PVC+Solo+Delanggu' },
+];
 ---
 
 <footer class="ga-footer">
@@ -52,8 +61,22 @@ import Button from '../foundation/Button.astro';
           WhatsApp Resmi: <strong>{SITE_CONFIG.whatsappDisplay}</strong>
         </p>
         <Button href={SITE_CONFIG.whatsappHref} variant="whatsapp" size="sm" external>
-          Hubungi WhatsApp
+          Hubungi Kami
         </Button>
+        <div class="ga-footer__socials" aria-label="Media Sosial Resmi Griya Alfath">
+          {socialLinks.map((soc) => (
+            <a
+              href={soc.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={soc.label}
+              title={soc.label}
+              class="ga-footer__social-link"
+            >
+              <OfficialIcon name={soc.name} size={18} />
+            </a>
+          ))}
+        </div>
       </div>
     </div>
 
@@ -66,3 +89,27 @@ import Button from '../foundation/Button.astro';
     </div>
   </div>
 </footer>
+
+<style>
+  .ga-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+  .ga-footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: inherit;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .ga-footer__social-link:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+  }
+</style>

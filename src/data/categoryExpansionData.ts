@@ -397,7 +397,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     bannerTitle: 'Butuh Paket Aksesoris untuk Proyek Plafon atau Atap?',
     bannerDescription:
       'Kirimkan rincian kode List PVC, ukuran Ornamen, atau tipe Baut SDS/Waferhead agar tim Griya Alfath membantu penghitungan ketersediaan stok.',
-    bannerCtaLabel: 'Konsultasi Aksesoris via WhatsApp',
+    bannerCtaLabel: 'Konsultasi Sekarang',
     whatsappHref: makeWaLink('kategori Aksesoris Plafon (List, Ornamen, Baut, Wire Mesh)'),
   },
   {
@@ -413,7 +413,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     heroHeading: 'Katalog Wall Panel & Wallboard PVC Interior',
     heroLead:
       'Material panel dinding berbasis polimer PVC untuk aksen ruang tamu, ruang kerja, kamar, maupun area komersial—tersedia dalam format Wallboard lebar 40 cm serta JANUR Wallpanel beralur nat selebar 30 cm.',
-    heroCtaLabel: 'Lihat Seri Wall Panel',
+    heroCtaLabel: 'Lihat Seri',
     guideEyebrow: 'Panduan Profil Panel',
     guideHeading: 'Membandingkan Wallboard 40 cm & Wallpanel 30 cm',
     guideText:
@@ -707,7 +707,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     bannerTitle: 'Perlu Hitung Kebutuhan Lembar Wall Panel untuk Bidang Dinding?',
     bannerDescription:
       'Sampaikan panjang dan tinggi dinding beserta pilihan seri (Wallboard 40 cm atau JANUR 30 cm) agar kami bantu siapkan rincian penawaran material.',
-    bannerCtaLabel: 'Hitung Kebutuhan Wall Panel via WhatsApp',
+    bannerCtaLabel: 'Hitung Kebutuhan',
     whatsappHref: makeWaLink('pengadaan Wall Panel dan Wallboard PVC'),
   },
   {
@@ -723,7 +723,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     heroHeading: 'Katalog Wall Moulding & Lis Pigura JANUR',
     heroLead:
       'Profil lis dekoratif bermerek JANUR untuk pembingkaian panel dinding gaya klasik-modern maupun penutup sudut interior—tersedia mulai ukuran ramping 3 cm hingga profil lebar 12 cm.',
-    heroCtaLabel: 'Lihat Profil & Ukuran Lis',
+    heroCtaLabel: 'Lihat Profil',
     guideEyebrow: 'Panduan Ukuran Profil',
     guideHeading: 'Memilih Lebar Lis & Panjang Batang JANUR',
     guideText:
@@ -1005,7 +1005,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     bannerTitle: 'Siapkan Estimasi Batang Wall Moulding Sesuai Pola Dinding Anda',
     bannerDescription:
       'Kirimkan sketsa kotak bingkai atau ukuran bidang dinding agar tim Griya Alfath bantu menghitung jumlah batang 3 meter maupun 4 meter.',
-    bannerCtaLabel: 'Konsultasi Wall Moulding via WhatsApp',
+    bannerCtaLabel: 'Konsultasi Sekarang',
     whatsappHref: makeWaLink('kategori Wall Moulding dan Lis Pigura JANUR'),
   },
   {
@@ -1021,7 +1021,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     heroHeading: 'Katalog WPC Panel Dinding & Kisi-Kisi JANUR',
     heroLead:
       'Panel komposit Wood Plastic Composite (WPC) berprofil kisi-kisi (fluted) untuk aksen dinding modern, backdrop TV, partisi, dan plint bawah dinding—didukung seri JANUR J-Series serta foto aplikasi ruangan.',
-    heroCtaLabel: 'Lihat Seri & Ukuran WPC',
+    heroCtaLabel: 'Lihat Seri',
     guideEyebrow: 'Panduan Ukuran WPC',
     guideHeading: 'Memilih Profil WPC & Plint Dinding',
     guideText:
@@ -1306,7 +1306,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     bannerTitle: 'Ingin Cek Warna & Jumlah Batang WPC untuk Dinding Anda?',
     bannerDescription:
       'Sebutkan kode J WP160 atau seri WPC pilihan beserta dimensi lebar-tinggi bidang dinding agar tim kami siapkan rincian penawarannya.',
-    bannerCtaLabel: 'Konsultasi WPC via WhatsApp',
+    bannerCtaLabel: 'Konsultasi Sekarang',
     whatsappHref: makeWaLink('kategori WPC Wall Panel JANUR'),
   },
   {
@@ -1646,7 +1646,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     bannerTitle: 'Siapkan Daftar Kebutuhan Batang Kanal C, Reng, atau Hollow Anda',
     bannerDescription:
       'Kirimkan rincian panjang bentang atap, ketebalan yang diinginkan (0,65–1,00 mm), atau BOQ proyek Anda kepada tim Griya Alfath.',
-    bannerCtaLabel: 'Minta Penawaran Baja Ringan',
+    bannerCtaLabel: 'Cek Harga',
     whatsappHref: makeWaLink('pengadaan Baja Ringan Kanal C, Reng & Hollow'),
   },
   {
@@ -1662,7 +1662,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     heroHeading: 'Katalog Atap Galvalum & Genteng Metal Kencana',
     heroLead:
       'Solusi penutup atap baja lapis aluminium-seng Zinium bermerek Kencana untuk hunian, kanopi, maupun bangunan gudang—meliputi sistem atap kunci tanpa baut (boltless) Ecoclip & Ecosnap serta Genteng Metal dan Genteng Rocky.',
-    heroCtaLabel: 'Lihat Pilihan Atap Kencana',
+    heroCtaLabel: 'Lihat Produk',
     guideEyebrow: 'Panduan Pemilihan Atap',
     guideHeading: 'Atap Bentang Panjang vs Genteng Metal Lembaran',
     guideText:
@@ -1930,7 +1930,7 @@ export const EXPANDED_CATEGORIES: ExpandedCategoryPageData[] = [
     bannerTitle: 'Butuh Hitungan Lembaran Atap Galvalum + Nok + Rangkanya?',
     bannerDescription:
       'Kirimkan ukuran denah atap (panjang, lebar bentang, atau tipe atap limas/pelana) agar tim sales Griya Alfath siapkan estimasi material.',
-    bannerCtaLabel: 'Hitung Kebutuhan Atap via WhatsApp',
+    bannerCtaLabel: 'Hitung Kebutuhan',
     whatsappHref: makeWaLink('Atap Galvalum dan Genteng Metal Kencana'),
   },
 ];

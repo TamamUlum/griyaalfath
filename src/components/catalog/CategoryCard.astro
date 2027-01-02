@@ -36,11 +36,6 @@ const { category } = Astro.props;
         <Badge variant={category.isLiveRoute ? 'brand' : 'neutral'}>
           {category.groupLabel}
         </Badge>
-        {category.isLiveRoute ? (
-          <Badge variant="accent">Halaman Kategori Aktif</Badge>
-        ) : (
-          <Badge variant="neutral">Data Dalam Kurasi</Badge>
-        )}
       </div>
 
       <Typography as="h3" variant="h3">
@@ -54,17 +49,17 @@ const { category } = Astro.props;
 
     <Stack gap={3}>
       <p class="ga-cat-dir-card__meta">
-        {category.verifiedBrandsNote} ({category.assetCountInInventory} aset terdata)
+        {category.verifiedBrandsNote}
       </p>
 
       <div class="ga-cta-group">
         {category.isLiveRoute ? (
           <Button href={category.href} variant="primary" size="sm">
-            Lihat Katalog {category.name} &rarr;
+            Lihat Katalog
           </Button>
         ) : (
-          <Button href={category.whatsappHref} variant="secondary" size="sm" external>
-            Konsultasi {category.name} via WhatsApp
+          <Button href={category.whatsappHref} variant="whatsapp" size="sm" external>
+            Konsultasi Sekarang
           </Button>
         )}
       </div>
