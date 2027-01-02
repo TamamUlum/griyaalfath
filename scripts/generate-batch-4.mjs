@@ -232,7 +232,7 @@ Struktur drop ceiling 1 trap pada dasarnya terdiri dari empat elemen rangka terp
 ## 2. Standar Dimensi Penurunan dan Proporsi Ruangan
 
 Menentukan dimensi trap drop ceiling harus memperhatikan proporsi ketinggian ruangan:
-* **Tinggi Penurunan Trap yang Ideal**: Selisih penurunan standar berkisar antara **10 cm hingga 15 cm**. 
+* **Tinggi Penurunan Trap yang Ideal**: Selisih penurunan standar berkisar antara **10 cm hingga 15 cm**.
   * Penurunan kurang dari 8 cm membuat efek drop ceiling kurang terlihat tegas dari bawah.
   * Penurunan lebih dari 20 cm pada ruangan dengan plafon rendah (< 3 meter) akan membuat ruangan terasa sempit dan menyesakkan.
 * **Lebar Sayap Trap Perimeter**: Lebar bidang sayap bawah yang mengelilingi dinding idealnya berukuran **40 cm hingga 60 cm**, cukup lapang untuk penempatan rumah lampu downlight berdiameter 3–4 inch.
@@ -409,7 +409,7 @@ Meskipun sebagian tukang terkadang menggunakan pisau cutter manual, standar mutu
 
 Sebelum bor dinyalakan, pastikan koordinat titik lubang aman dari halangan struktur:
 1. **Tarik Benang Ukur Simetris**: Ukur jarak titik lampu dari dinding secara simetris dan tandai titik pusat (*center point*) menggunakan spidol kecil.
-2. **Pemeriksaan Detektor Rangka (*Stud Finder / Magnet*)**: 
+2. **Pemeriksaan Detektor Rangka (*Stud Finder / Magnet*)**:
    * **Hal Kritis**: Pastikan titik rencana lubang **tidak menabrak batangan hollow galvalum 2x4 atau 4x4 cm di baliknya!**
    * Jika titik lampu tepat berada di bawah batangan hollow, fitting lampu downlight tidak akan bisa masuk ke dalam rongga atap.
    * Gunakan magnet kecil atau ketuk perlahan dengan jari. Titik yang memiliki rangka di baliknya akan berbunyi padat, sedangkan titik yang bebas berbunyi nyaring berongga. Jika menabrak rangka, geser titik koordinat sejauh 5–10 cm ke area yang bebas.
@@ -636,7 +636,7 @@ Keselamatan penghuni rumah adalah prioritas tertinggi dalam setiap pekerjaan kon
     isLocal: 'Non-local',
     status: 'draft',
     content: `
-Ketika langit-langit rumah telah tertutup rapat oleh hamparan plafon PVC yang rapi dan memikat, seluruh jaringan infrastruktur vital bangunan tersembunyi di atasnya: instalasi pipa kabel listrik, jalur pipa air toren, ducting exhaust fan, unit pendingin AC, hingga struktur kuda-kuda penutup atap. 
+Ketika langit-langit rumah telah tertutup rapat oleh hamparan plafon PVC yang rapi dan memikat, seluruh jaringan infrastruktur vital bangunan tersembunyi di atasnya: instalasi pipa kabel listrik, jalur pipa air toren, ducting exhaust fan, unit pendingin AC, hingga struktur kuda-kuda penutup atap.
 
 Namun, bagaimana jika suatu saat Anda perlu memeriksa instalasi kabel yang bermasalah, memperbaiki genteng yang bergeser diterpa angin badai, atau menyervis tangki air di atas plafon? Jika rumah tidak dilengkapi dengan pintu akses servis atau **manhole plafon**, teknisi terpaksa harus membongkar lembaran plafon yang sudah terpasang rapi, menimbulkan kerusakan material dan biaya perbaikan yang mahal. Artikel ini menyajikan panduan teknis cara membuat pintu manhole pada plafon PVC yang fungsional, aman, dan tersamarkan secara rapi (*concealed inspection hatch*).
 

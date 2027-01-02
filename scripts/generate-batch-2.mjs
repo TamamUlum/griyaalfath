@@ -439,7 +439,7 @@ Dalam peristiwa kebakaran bangunan, manajemen asap menjadi faktor krusial bagi k
 
 Dalam pengujian laboratorium internasional material polimer:
 * **Uji UL 94 (Underwriters Laboratories)**: Sebagian besar produk lembaran PVC kaku (*rigid PVC*) memenuhi klasifikasi **V-0**, yang berarti pembakaran padam sendiri dalam waktu kurang dari 10 detik tanpa meneteskan partikel api yang menyala (*no flaming drips*).
-* **Mitigasi Praktis untuk Rumah Tinggal**: 
+* **Mitigasi Praktis untuk Rumah Tinggal**:
   1. Pastikan seluruh sambungan kabel listrik menggunakan isolasi bakar dan terminal lasdop standar, lalu dimasukkan ke dalam boks persimpangan (*junction box*).
   2. Gunakan lampu downlight LED berkualitas dengan sirip pendingin aluminium (*heatsink*) yang baik agar panas lampu tidak merambat langsung ke lembaran plafon PVC.
   3. Hindari penggunaan lampu halogen atau pijar berdaya watt tinggi di atas 50 Watt tanpa rumah lampu pelindung, karena lampu jenis ini memancarkan panas radiasi terkonsentrasi yang dapat melunakkan permukaan PVC di sekitar fitting.
@@ -474,7 +474,7 @@ Plafon PVC aman digunakan untuk hunian tempat tinggal karena memiliki sifat alam
     isLocal: 'Non-local',
     status: 'draft',
     content: `
-Pemasangan plafon PVC sering kali dinilai hanya dari segi keindahan visual permukaan bawah yang dilihat dari ruang tamu atau kamar tidur. Padahal, memasang plafon pada dasarnya adalah membagi ruangan menjadi dua zona terpisah: zona ruang hidup di bawah plafon dan zona rongga atap (*attic cavity*) di atas plafon. 
+Pemasangan plafon PVC sering kali dinilai hanya dari segi keindahan visual permukaan bawah yang dilihat dari ruang tamu atau kamar tidur. Padahal, memasang plafon pada dasarnya adalah membagi ruangan menjadi dua zona terpisah: zona ruang hidup di bawah plafon dan zona rongga atap (*attic cavity*) di atas plafon.
 
 Di wilayah tropis seperti Indonesia, rongga atap menerima beban radiasi panas matahari yang luar biasa besar sepanjang siang hari. Tanpa sistem ventilasi rongga atap yang memadai, panas ekstrem akan terperangkap di atas plafon PVC dan memengaruhi kenyamanan termal seluruh isi rumah. Artikel ini membahas aspek penting ventilasi sirkulasi udara rongga atap untuk memaksimalkan performa dan keawetan plafon PVC Anda.
 
@@ -571,7 +571,7 @@ Plafon PVC sering dipromosikan memiliki ketahanan "seumur hidup" atau "bebas per
 
 Berdasarkan pengujian material polimer sintetik dan observasi lapangan pada bangunan hunian:
 * **Umur Pakai Rata-Rata**: Plafon PVC berkualitas standar dengan ketebalan 8 mm yang dipasang di area interior terlindung memiliki masa pakai efektif antara **15 hingga 20 tahun**, bahkan bisa lebih lama.
-* **Perbandingan dengan Material Konvensional**: 
+* **Perbandingan dengan Material Konvensional**:
   * Triplek kayu biasanya mulai lapuk, melendut, atau dimakan rayap dalam kurun waktu **3 hingga 7 tahun**.
   * Plafon gipsum standar di area yang rawan bocor atap umumnya mengalami noda bercak cokelat atau kerapuhan dalam **5 hingga 10 tahun** jika tidak dilakukan pengecatan ulang berkala.
   * Plafon PVC tidak mengalami degradasi akibat kelembapan air dan tidak lapuk dimakan serangga, menjadikannya salah satu material plafon dengan rasio biaya terhadap usia pakai paling menguntungkan.

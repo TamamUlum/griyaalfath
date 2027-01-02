@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-astro/
+.astro/
+.wrangler/
+package-lock.json
+public/assets/
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.xlsx
+*.log
+src/data/migrated-posts.json
